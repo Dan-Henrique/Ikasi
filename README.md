@@ -1,29 +1,103 @@
-# Ikasi — Flashcards EN / ES / KO
+# Ikasi — Flashcards de inglês, espanhol e coreano
 
 Site estático de flashcards para brasileiros aprenderem inglês, espanhol e coreano
-natural e útil, organizado pelos níveis A1–C2 do CEFR (estimativas pedagógicas,
-sem certificação). Interface em português brasileiro, funciona no celular e no computador.
+natural e útil, organizado pelos níveis A1–C2. Os níveis são estimativas
+pedagógicas para organizar o estudo, sem certificação oficial.
 
-## Conteúdo
+Site publicado: https://dan-henrique.github.io/Ikasi/
 
-- **1.800 cards iniciais**: 600 por idioma (inglês, espanhol, coreano),
-  100 por nível (A1, A2, B1, B2, C1, C2), 20 por categoria em cada nível.
+## Páginas
+
+| Página | Endereço |
+|---|---|
+| Início e apresentação | `index.html` |
+| Inglês | `ingles.html` |
+| Espanhol | `espanhol.html` |
+| Coreano | `coreano.html` |
+
+Cada idioma tem página, progresso, favoritos, revisões e cards pessoais separados.
+A página inicial apresenta o Ikasi, mostra o progresso resumido de cada idioma e
+permite continuar de onde a pessoa parou.
+
+## Conteúdo e recursos
+
+- **1.800 cards**: 600 por idioma, 100 por nível e 20 por categoria em cada nível.
 - Categorias: Conversas do dia a dia · Planos e compromissos ·
   Comida, cafés e compras · Trabalho e mensagens · Ajuda e imprevistos.
-- Cada card: situação prática, frase, tradução natural, explicação de uso,
-  minidiálogo com tradução, tom (neutro/informal/educado), alternativa e observação.
-- Dois modos: **Como dizer?** e **Entender o idioma**. Sessões de 5, 10 ou 20 cards;
-  cards marcados "Preciso revisar" voltam primeiro nas próximas sessões.
+- Cada card tem situação prática, frase, tradução, explicação de uso,
+  minidiálogo com tradução, tom, alternativa e observação quando úteis.
+- Três modos: **Como dizer?**, **Entender o idioma** e **Escutar**.
+- Áudio em velocidade normal ou devagar, incluindo o minidiálogo.
+- Revisão inteligente com intervalos crescentes e fila de “revisar hoje”.
+- Desfazer avaliação, retomar sessão interrompida, meta diária e sequência de dias.
+- Busca de frases, favoritos e botão para reportar erro em um card.
+- Cards pessoais, backup privado do progresso e importação do backup.
+- Tema escuro por padrão, com tema claro opcional.
+- PWA: pode ser instalado na tela inicial e funciona offline depois da primeira visita.
+- Sem cadastro e sem envio de dados pessoais para servidor.
 
-## Arquivos
+## Estrutura de arquivos
 
-| Arquivo | O que é |
-|---|---|
-| `index.html` | O site inteiro (visual + lógica). Não precisa editar para adicionar cards. |
-| `cards.json` | A base de cards, carregada por caminho relativo (`./cards.json`). |
+```text
+index.html                 página inicial
+ingles.html                página de inglês
+espanhol.html              página de espanhol
+coreano.html               página de coreano
+assets/ikasi.css           visual compartilhado
+assets/common.js           tema, compartilhar, instalação e offline
+assets/home.js             progresso resumido da página inicial
+assets/language.js         lógica das páginas de idioma
+data/cards-en.json         600 cards de inglês
+data/cards-es.json         600 cards de espanhol
+data/cards-ko.json         600 cards de coreano
+cards.json                 cópia completa dos 1.800 cards
+manifest.webmanifest       instalação como aplicativo
+sw.js                      cache e funcionamento offline
+icons/                     ícones do aplicativo
+og-image.png               imagem de compartilhamento
+```
 
-Formato de cada card no `cards.json` (campos `id`, `categoria`, `frente`, `verso`
-sempre presentes; os demais enriquecem o verso do card):
+As páginas de idioma carregam apenas o arquivo de cards daquele idioma.
+O `cards.json` completo é mantido como cópia de referência e compatibilidade.
+
+## Publicar ou atualizar no GitHub Pages
+
+1. Extraia o `ikasi-site.zip`.
+2. Copie **todos os arquivos e pastas** para a raiz do repositório, substituindo
+   os arquivos antigos quando o sistema perguntar.
+3. Confira se `index.html`, `ingles.html`, `espanhol.html`, `coreano.html`,
+   `assets`, `data`, `icons`, `manifest.webmanifest` e `sw.js` ficaram na raiz.
+4. No GitHub Desktop, faça commit e depois **Push origin**.
+5. Aguarde o GitHub Pages atualizar e recarregue com **Ctrl+F5**.
+
+Não coloque os arquivos dentro de uma pasta extra. O `index.html` precisa ficar
+diretamente na raiz do repositório.
+
+## Testar localmente
+
+Abrir os arquivos direto do disco pode bloquear a leitura dos cards.
+Na pasta do projeto, rode:
+
+```bash
+python3 -m http.server 8000
+```
+
+Depois abra `http://localhost:8000`.
+
+## Cards pessoais e backup
+
+No botão **“Adicionar cards”** de cada idioma:
+
+- **Um card**: adiciona uma frase por vez.
+- **Vários de uma vez**: cola uma lista simples ou JSON.
+- **Meus cards**: edita ou exclui cards pessoais daquele idioma.
+- **Meus dados**: exporta/importa backup privado e apaga dados locais.
+
+O backup contém progresso, favoritos, preferências, atividade e cards pessoais.
+Ele não publica nada. A opção avançada de baixar `cards.json` completo existe
+apenas para quem quiser publicar cards pessoais no site.
+
+## Formato dos cards
 
 ```json
 {
@@ -31,56 +105,17 @@ sempre presentes; os demais enriquecem o verso do card):
   "idioma": "en",
   "nivel": "A1",
   "categoria": "Conversas do dia a dia",
-  "frente": "Situação/pergunta em português",
+  "frente": "Situação ou pergunta em português",
   "verso": "I'm running late. — Estou atrasado.",
-  "situacao": "...", "frase": "I'm running late.", "traducao": "Estou atrasado.",
-  "explicacao": "...", "dialogo": [["...","..."],["...","..."]],
-  "tom": "neutro", "alternativa": "", "nota": ""
+  "situacao": "Você vai chegar depois do horário combinado. Como avisar?",
+  "frase": "I'm running late.",
+  "traducao": "Estou atrasado.",
+  "explicacao": "Use para avisar que vai chegar depois do combinado.",
+  "dialogo": [["I'm running late.", "Estou atrasado."]],
+  "tom": "neutro",
+  "alternativa": "",
+  "nota": ""
 }
 ```
 
-`idioma`: `en`, `es` ou `ko`. `nivel`: `A1`…`C2`.
-
-## Publicar no GitHub Pages
-
-1. Crie um repositório e envie `index.html` e `cards.json` para a raiz.
-2. Em **Settings → Pages**, escolha a branch `main` e a pasta `/ (root)`.
-3. Pronto: o site abre em `https://SEU-USUARIO.github.io/SEU-REPO/`.
-
-> Abrir o `index.html` direto do disco (`file://`) não carrega o `cards.json`
-> (bloqueio do navegador). Para testar localmente: `python3 -m http.server`
-> na pasta e abra `http://localhost:8000`.
-
-## Adicionar cards novos (sem mexer no código)
-
-Botão **"+ Adicionar cards"** no topo do site:
-
-1. **Um por vez** — frente, verso, categoria, nível e idioma.
-2. **Vários de uma vez** — cole CSV com ponto e vírgula
-   (`frente;verso;categoria;nivel;idioma`, os três últimos opcionais)
-   ou JSON (lista de objetos com `id`, `categoria`, `frente`, `verso` e,
-   se quiser, `frase`, `traducao`, `explicacao`, `dialogo`, `tom`, `alternativa`, `nota`).
-   Ideal para colar o que você gerar com IA.
-3. Os cards novos ficam salvos no **localStorage** do navegador e entram nas
-   sessões na hora (mesclados com o `cards.json`, sem duplicar pelo `id`).
-4. **Sincronizar para todos os dispositivos**: clique em
-   **"Baixar cards.json atualizado"** (cards antigos + novos) e substitua o
-   arquivo no GitHub. Quem abrir o site passa a ver os cards novos.
-
-Cards pessoais podem ser editados e excluídos no mesmo painel.
-O progresso de estudo também fica no navegador, separado por idioma e nível
-(site estático não tem contas — a sincronização é pelo `cards.json` baixado).
-
-## Prompt para gerar cards novos com IA
-
-```
-Gere 20 flashcards de [inglês americano / espanhol neutro latino-americano /
-coreano educado 해요체] nível [A1..C2] do CEFR, categoria [categoria],
-para brasileiros. Frases naturais e úteis em situações reais, sem exercícios
-artificiais nem tradução literal. Responda só com JSON: lista de objetos com
-id, idioma, nivel, categoria, frente (situação em português), verso
-(frase + tradução), frase, traducao, explicacao, dialogo (2 falas com tradução),
-tom, alternativa, nota.
-```
-
-Cole o JSON no painel "Adicionar cards → Colar vários de uma vez".
+`idioma`: `en`, `es` ou `ko`. `nivel`: `A1` a `C2`.

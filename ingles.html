@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inglês no Ikasi — Flashcards práticos A1 a C2</title>
+<meta name="description" content="Estude inglês americano natural com 600 flashcards práticos para brasileiros, áudio, busca, favoritos e revisão inteligente.">
+<meta name="theme-color" content="#0d1915">
+<link rel="canonical" href="https://dan-henrique.github.io/Ikasi/ingles.html">
+<link rel="icon" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Inglês no Ikasi — Flashcards práticos A1 a C2">
+<meta property="og:description" content="Estude inglês americano natural com 600 flashcards práticos para brasileiros, áudio, busca, favoritos e revisão inteligente.">
+<meta property="og:url" content="https://dan-henrique.github.io/Ikasi/ingles.html">
+<meta property="og:image" content="https://dan-henrique.github.io/Ikasi/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{var t=localStorage.getItem("ikasi_theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="./assets/ikasi.css">
+</head>
+<body data-lang="en">
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="logo" href="./index.html" aria-label="Ikasi, página inicial">Ika<span>si</span></a>
+    <nav class="main-nav" aria-label="Idiomas">
+      <a href="./index.html">Início</a>
+      <a href="./ingles.html" aria-current="page">Inglês</a>
+      <a href="./espanhol.html">Espanhol</a>
+      <a href="./coreano.html">Coreano</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn ghost small hidden" type="button" data-install>Instalar</button>
+      <button class="btn ghost small" type="button" data-share>Compartilhar</button>
+      <button class="btn ghost small" type="button" data-theme-toggle>☀️ Tema claro</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="conteudo">
+  <div id="homeView">
+    <section class="language-hero">
+      <div>
+        <p class="eyebrow">🇺🇸 Inglês · 600 cards · A1 a C2</p>
+        <h1>Inglês para falar sem traduzir palavra por palavra.</h1>
+        <p class="lead">Frases naturais do inglês americano contemporâneo para conversas, trabalho, cafés, compras, planos e imprevistos.</p>
+        <p class="note" id="totalInfo">Carregando cards…</p>
+        <div class="hero-actions">
+          <button class="btn accent" id="quickStart" type="button">Começar agora</button>
+          <button class="btn ghost" type="button" data-open-add>+ Adicionar cards</button>
+        </div>
+      </div>
+      <aside class="quick-panel" aria-label="Seu estudo hoje">
+        <p class="eyebrow">Seu estudo hoje</p>
+        <p class="note" style="margin-top:0">Exemplo do dia</p>
+        <p style="font-size:1.35rem;font-weight:850;line-height:1.25;margin:6px 0">Could we move this to tomorrow?</p>
+        <p class="note">Podemos passar isso para amanhã?</p>
+        <div class="row" style="margin-top:18px">
+          <button class="btn blue" id="dueBtn" type="button">Revisar hoje</button>
+          <button class="btn ghost" id="favoritesBtn" type="button">Favoritos</button>
+        </div>
+      </aside>
+    </section>
+
+    <div id="loadError" class="alert hidden" role="alert"></div>
+    <p id="retryWrap" class="hidden"><button class="btn ghost small" id="retryLoad" type="button">Tentar carregar de novo</button></p>
+    <div id="resumeBanner" class="panel hidden"></div>
+
+    <section class="stats" aria-label="Seu progresso neste idioma">
+      <div class="stat"><b id="statDue">0</b><span>para revisar hoje</span></div>
+      <div class="stat"><b id="statKnown">0</b><span>cards que já sei</span></div>
+      <div class="stat"><b id="statStudied">0</b><span>cards estudados</span></div>
+      <div class="stat"><b id="statStreak">0</b><span>dias seguidos</span></div>
+    </section>
+    <div class="panel" style="padding:18px 22px">
+      <div class="row spread"><strong id="goalText">Meta de hoje: 0 de 10 cards</strong><span class="note">Poucos minutos por dia vencem uma maratona rara.</span></div>
+      <div class="bar" id="goalBarWrap" role="progressbar" aria-label="Meta diária" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><i id="goalBar" style="width:0%"></i></div>
+    </div>
+
+    <section class="panel" aria-labelledby="levelTitle">
+      <h2 id="levelTitle">1. Escolha o nível</h2>
+      <p class="note">Nada fica bloqueado. Os níveis organizam a dificuldade; eles não são uma certificação.</p>
+      <div class="levels" id="levels"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="categoryTitle">
+      <h2 id="categoryTitle">2. Escolha a categoria</h2>
+      <div class="chips" id="categories"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="sessionTitle">
+      <h2 id="sessionTitle">3. Monte sua sessão</h2>
+      <h3>Modo de estudo</h3>
+      <div class="mode-grid" id="modes">
+        <button class="mode-card" type="button" data-mode="say" aria-pressed="true"><strong>Como dizer?</strong><span>Você vê a situação em português e tenta produzir a frase.</span></button>
+        <button class="mode-card" type="button" data-mode="understand" aria-pressed="false"><strong>Entender o idioma</strong><span>Você vê a frase e tenta descobrir o significado.</span></button>
+        <button class="mode-card" type="button" data-mode="listen" aria-pressed="false"><strong>Escutar</strong><span>Você ouve primeiro, sem ler, e treina o ouvido.</span></button>
+      </div>
+      <h3 style="margin-top:24px">Quantidade de cards</h3>
+      <div class="chips" id="sizes">
+        <button class="chip" type="button" data-size="5" aria-pressed="true">5 cards</button>
+        <button class="chip" type="button" data-size="10" aria-pressed="false">10 cards</button>
+        <button class="chip" type="button" data-size="20" aria-pressed="false">20 cards</button>
+      </div>
+      <div class="row spread" style="margin-top:22px">
+        <p class="note" id="poolInfo" style="margin:0"></p>
+        <button class="btn accent" id="startBtn" type="button">Começar a estudar</button>
+      </div>
+      <p class="note">Seu progresso fica salvo neste navegador. Para levar a outro aparelho, use “Adicionar cards → Meus dados → Exportar backup”.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="searchTitle">
+      <h2 id="searchTitle">Buscar uma frase</h2>
+      <p class="note" id="searchInfo">Procure por uma palavra em português ou no idioma que você está estudando.</p>
+      <div class="search-row">
+        <input type="search" id="searchInput" placeholder="Ex.: atraso, conta, reunião, obrigado…" aria-label="Buscar cards">
+        <button class="btn ghost" id="favOnlyBtn" type="button" aria-pressed="false">Só favoritos</button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </section>
+  </div>
+
+  <section id="studyView" class="study hidden" aria-label="Sessão de estudo">
+    <div class="row spread">
+      <button class="btn ghost small" id="quitBtn" type="button">← Sair da sessão</button>
+      <span class="note" id="sessionInfo"></span>
+      <button class="btn ghost small" id="undoBtn" type="button" disabled>↩ Desfazer</button>
+    </div>
+    <div class="progressline"><span id="progressText"></span><span id="progressPct"></span></div>
+    <div class="bar" id="progressBarWrap" role="progressbar" aria-label="Progresso da sessão" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="progressBar" style="width:0%"></i></div>
+    <article class="study-card" id="cardBox" aria-live="polite"></article>
+    <div class="row center" style="margin-top:16px">
+      <button class="btn accent" id="flipBtn" type="button">Ver resposta</button>
+    </div>
+    <div class="eval hidden" id="evalBtns">
+      <button id="btnReview" type="button">↻ Preciso revisar</button>
+      <button id="btnKnown" type="button">✓ Já sei</button>
+    </div>
+    <p class="note" style="text-align:center">Teclado: <code>Espaço</code> mostra a resposta · <code>1</code> preciso revisar · <code>2</code> já sei · <code>U</code> desfaz</p>
+  </section>
+
+  <section id="summaryView" class="summary hidden" aria-live="polite"></section>
+
+  <footer>
+    <div class="footer-grid">
+      <div><strong>Ikasi · Inglês</strong><br>600 cards práticos, do A1 ao C2.</div>
+      <nav class="main-nav" aria-label="Rodapé">
+        <a href="./index.html">Início</a><a href="./ingles.html">Inglês</a><a href="./espanhol.html">Espanhol</a><a href="./coreano.html">Coreano</a>
+      </nav>
+    </div>
+    <details class="more">
+      <summary>Detalhes técnicos e privacidade</summary>
+      <p>Esta página carrega só os cards deste idioma e guarda uma cópia no aparelho para uso offline. Progresso, favoritos, preferências e cards pessoais ficam no armazenamento local do navegador. O Ikasi não envia esses dados para servidor. O áudio usa a voz disponível no seu aparelho, por isso a pronúncia pode variar.</p>
+    </details>
+  </footer>
+</main>
+
+<div class="overlay hidden" id="addOverlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="addTitle">
+    <div class="row spread">
+      <h2 id="addTitle">Meus cards e dados</h2>
+      <button class="btn ghost small" id="closeAdd" type="button">Fechar ✕</button>
+    </div>
+    <p class="note">Cards adicionados aqui ficam neste navegador e entram nas suas sessões de Inglês na hora.</p>
+    <div id="addMsg"></div>
+    <div class="chips" role="group" aria-label="Opções de cards e dados" style="margin:16px 0">
+      <button class="chip" type="button" data-panel="one" aria-pressed="true">Um card</button>
+      <button class="chip" type="button" data-panel="bulk" aria-pressed="false">Vários de uma vez</button>
+      <button class="chip" type="button" data-panel="mine" aria-pressed="false">Meus cards</button>
+      <button class="chip" type="button" data-panel="data" aria-pressed="false">Meus dados</button>
+    </div>
+
+    <section id="panel-one">
+      <h3 id="manualTitle">Um card por vez</h3>
+      <div class="grid2">
+        <div><label for="fLevel">Nível</label><select id="fLevel"><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select></div>
+        <div><label for="fCat">Categoria</label><select id="fCat"></select></div>
+      </div>
+      <label for="fFront">Situação ou pergunta em português</label>
+      <input type="text" id="fFront">
+      <label for="fBack">Frase em Inglês</label>
+      <input type="text" id="fBack">
+      <label for="fTranslation">Tradução em português</label>
+      <input type="text" id="fTranslation">
+      <label for="fExplain">Explicação de uso (opcional)</label>
+      <input type="text" id="fExplain">
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="saveManual" type="button">Salvar card</button>
+        <button class="btn ghost hidden" id="cancelEdit" type="button">Cancelar edição</button>
+      </div>
+    </section>
+
+    <section id="panel-bulk" class="hidden">
+      <h3>Colar vários de uma vez</h3>
+      <p class="note">Para quem já tem uma lista pronta ou gera cards com ajuda de IA.</p>
+      <details class="more">
+        <summary>Ver formatos aceitos</summary>
+        <p class="note"><strong>Lista simples</strong>, um card por linha, com ponto e vírgula:<br>
+        <code>frente;verso;categoria;nivel;idioma</code><br>
+        Categoria, nível e idioma são opcionais. A linha de cabeçalho do modelo é ignorada.<br><br>
+        <strong>JSON</strong>: lista de objetos com <code>frente</code>, <code>verso</code> e, se quiser, <code>categoria</code>, <code>nivel</code>, <code>idioma</code>, <code>frase</code>, <code>traducao</code> e <code>explicacao</code>.</p>
+      </details>
+      <label for="bulkText">Cole aqui a lista</label>
+      <textarea id="bulkText" placeholder="Situação em português;Frase no idioma — tradução;Categoria;A1;en"></textarea>
+      <div class="row" style="margin-top:12px">
+        <button class="btn blue" id="saveBulk" type="button">Adicionar todos</button>
+        <button class="btn ghost" id="downloadTemplate" type="button">Baixar modelo</button>
+      </div>
+    </section>
+
+    <section id="panel-mine" class="hidden">
+      <h3>Meus cards pessoais de Inglês (<span id="personalCount">0</span>)</h3>
+      <div id="personalList"></div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn ghost" id="deleteAllPersonal" type="button">Apagar todos deste idioma</button>
+      </div>
+      <p class="note" id="deleteAllNote"></p>
+    </section>
+
+    <section id="panel-data" class="hidden">
+      <h3>Backup privado</h3>
+      <p>Exporte progresso, favoritos, preferências e cards pessoais para guardar ou levar a outro aparelho. Nada é publicado.</p>
+      <div class="row">
+        <button class="btn" id="exportBackup" type="button">Exportar backup</button>
+        <button class="btn ghost" id="importBackupBtn" type="button">Importar backup</button>
+        <input class="hidden" type="file" id="importBackupFile" accept="application/json,.json">
+      </div>
+      <h3 style="margin-top:28px">Apagar dados</h3>
+      <div class="row">
+        <button class="btn ghost" id="resetLangProgress" type="button">Apagar progresso deste idioma</button>
+        <button class="btn ghost" id="resetAllData" type="button">Apagar todos os dados locais</button>
+      </div>
+      <details class="more">
+        <summary>Opção avançada: publicar cards pessoais no site</summary>
+        <p class="note" id="downloadInfo"></p>
+        <button class="btn" id="downloadJson" type="button">Baixar cards.json completo</button>
+        <p class="note">Depois, o arquivo precisa ser colocado no repositório do site. Use só se você realmente quiser tornar os cards pessoais públicos.</p>
+      </details>
+    </section>
+  </div>
+</div>
+
+<div class="overlay hidden" id="reportOverlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+    <div class="row spread">
+      <h2 id="reportTitle">Reportar erro neste card</h2>
+      <button class="btn ghost small" id="closeReport" type="button">Fechar ✕</button>
+    </div>
+    <p id="reportCardInfo"></p>
+    <label for="reportText">O que está errado ou poderia melhorar?</label>
+    <textarea id="reportText" placeholder="Ex.: a tradução está estranha; esta frase não é usada assim; a pronúncia está errada…"></textarea>
+    <div class="row" style="margin-top:14px">
+      <button class="btn" id="copyReport" type="button">Copiar relato</button>
+      <a class="btn ghost" id="githubReport" href="https://github.com/dan-henrique/Ikasi/issues/new" target="_blank" rel="noopener">Abrir sugestão no GitHub</a>
+    </div>
+    <p class="note">O GitHub pede uma conta gratuita para enviar a sugestão. Se preferir, copie o relato e envie por onde você já fala com o dono do site.</p>
+  </div>
+</div>
+
+<script src="./assets/common.js"></script>
+<script src="./assets/language.js"></script>
+</body>
+</html>

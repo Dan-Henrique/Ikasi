@@ -4,745 +4,190 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ikasi — Flashcards de inglês, espanhol e coreano</title>
-<meta name="description" content="Flashcards de inglês, espanhol e coreano natural e útil para brasileiros, organizados pelos níveis A1 a C2 do CEFR.">
-<meta name="theme-color" content="#0e1a17">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230e9f6e'/%3E%3Ctext x='50' y='70' font-size='58' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EI%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Aprenda inglês, espanhol e coreano com 1.800 flashcards práticos para brasileiros, do A1 ao C2, com áudio, revisão inteligente e sessões curtas.">
+<meta name="theme-color" content="#0d1915">
+<link rel="canonical" href="https://dan-henrique.github.io/Ikasi/">
+<link rel="icon" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<link rel="manifest" href="./manifest.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ikasi — Flashcards de inglês, espanhol e coreano">
-<meta property="og:description" content="1.800 flashcards práticos para brasileiros, do A1 ao C2. Sem cadastro: é só escolher e estudar.">
+<meta property="og:description" content="1.800 flashcards práticos para brasileiros, do A1 ao C2. Sem cadastro: escolha um idioma e comece.">
 <meta property="og:url" content="https://dan-henrique.github.io/Ikasi/">
 <meta property="og:image" content="https://dan-henrique.github.io/Ikasi/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <script>try{var t=localStorage.getItem("ikasi_theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
-<style>
-:root{
-  color-scheme:light;
-  --bg:#f4f8f7; --surface:#ffffff; --ink:#16302b; --muted:#5a726c;
-  --blue:#1d6fd1; --blue-dark:#155aab; --green:#0e9f6e; --green-dark:#0b7d57;
-  --line:#dce9e4; --chip:#eaf3f0; --warn:#b45309; --warn-bg:#fef3c7;
-  --radius:16px; --shadow:0 10px 30px rgba(22,48,43,.10);
-  --input-bg:#ffffff; --dialogue-bg:#f4f8f7; --badge-level-bg:#dbeafe; --badge-level-ink:#1e40af;
-  --review-bg:#fff7ed; --known-bg:#ecfdf5; --hover-bg:#f0faf5;
-  --btn-bg:#0b7d57; --btn-bg-hover:#09684a; --btn-blue-bg:#1d6fd1; --btn-blue-hover:#155aab;
-  --selected-bg:#0b7d57; --selected-hover:#09684a; --selected-border:#0b7d57; --on-solid:#ffffff;
-}
-html[data-theme="dark"]{
-  color-scheme:dark;
-  --bg:#0e1a17; --surface:#16241f; --ink:#e8f2ee; --muted:#a7beb6;
-  --blue:#3b93e8; --blue-dark:#7db9f2; --green:#14b87f; --green-dark:#3dd69c;
-  --line:#2a3f37; --chip:#1e332b; --warn:#fbbf24; --warn-bg:#3a2c10;
-  --shadow:0 10px 30px rgba(0,0,0,.45);
-  --input-bg:#101d19; --dialogue-bg:#101d19; --badge-level-bg:#1c3550; --badge-level-ink:#a9cdf5;
-  --review-bg:#33240f; --known-bg:#0f2e22; --hover-bg:#1b2f28;
-  --btn-bg:#0b7d57; --btn-bg-hover:#09684a; --btn-blue-bg:#1d6fd1; --btn-blue-hover:#155aab;
-  --selected-bg:#0b7d57; --selected-hover:#09684a; --selected-border:#3dd69c; --on-solid:#ffffff;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{transition:background .25s ease,color .25s ease;margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
-button{font:inherit;cursor:pointer;color:var(--ink);background:var(--surface)}
-:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
-.wrap{max-width:980px;margin:0 auto;padding:0 16px 64px}
-header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 6px;flex-wrap:wrap}
-.logo{font-weight:800;font-size:1.25rem;letter-spacing:-.02em}
-.logo span{color:var(--green-dark)}
-.btn{border:0;border-radius:999px;padding:12px 22px;font-weight:700;background:var(--btn-bg);color:var(--on-solid);min-height:48px}
-.btn:hover{background:var(--btn-bg-hover);color:var(--on-solid)}
-.btn.blue{background:var(--btn-blue-bg);color:var(--on-solid)} .btn.blue:hover{background:var(--btn-blue-hover);color:var(--on-solid)}
-.btn.ghost{background:transparent;color:var(--blue-dark);border:2px solid var(--blue)}
-.btn.small{padding:8px 16px;min-height:40px;font-size:.92rem}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-.hero{padding:18px 0 8px}
-.hero h1{font-size:clamp(1.7rem,4.5vw,2.6rem);line-height:1.15;margin:.2em 0;letter-spacing:-.02em}
-.hero p{color:var(--muted);max-width:42em;margin:.4em 0}
-.tabs{display:flex;gap:8px;margin:22px 0 6px;flex-wrap:wrap}
-.tab{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:12px 24px;font-weight:700;font-size:1.05rem;min-height:52px}
-.tab[aria-selected="true"]{background:var(--btn-blue-bg);border-color:var(--btn-blue-bg);color:var(--on-solid)}
-.tab small{display:block;font-weight:500;font-size:.78rem;opacity:.85}
-h2{font-size:1.2rem;margin:28px 0 10px}
-.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-@media(max-width:700px){.levels{grid-template-columns:repeat(2,1fr)}}
-.level{text-align:left;background:var(--surface);color:var(--ink);border:2px solid var(--line);border-radius:var(--radius);padding:16px;min-height:120px}
-.level:hover,.level:focus-visible{border-color:var(--green);background:var(--hover-bg);color:var(--ink)}
-.tab:hover,.chip:hover{background:var(--chip);color:var(--ink)}
-.tab[aria-selected="true"]:hover{background:var(--btn-blue-hover);border-color:var(--btn-blue-hover);color:var(--on-solid)}
-.chip[aria-pressed="true"]:hover{background:var(--selected-hover);border-color:var(--selected-border);color:var(--on-solid)}
-.level[aria-pressed="true"]{border-color:var(--green);box-shadow:0 0 0 3px rgba(14,159,110,.25)}
-.level .code{font-size:1.6rem;font-weight:800;color:var(--blue-dark)}
-.level .name{font-weight:700}
-.level .desc{color:var(--muted);font-size:.86rem;margin-top:4px}
-.level .meta{font-size:.82rem;margin-top:8px;color:var(--ink);line-height:1.45}
-.level .meta span{display:block}
-.bar{height:8px;background:var(--chip);border-radius:99px;overflow:hidden;margin-top:6px}
-.bar i{display:block;height:100%;background:var(--green);border-radius:99px}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 16px;font-weight:600;min-height:44px}
-.chip[aria-pressed="true"]{background:var(--selected-bg);color:var(--on-solid);border-color:var(--selected-border);font-weight:800}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.setup{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:18px;box-shadow:var(--shadow)}
-.setup .row{justify-content:space-between}
-.note{color:var(--muted);font-size:.9rem}
-.alert{background:var(--warn-bg);border:1px solid #f59e0b;color:var(--ink);border-radius:12px;padding:12px 16px;margin:14px 0}
-.hidden{display:none!important}
-/* Study */
-.study{margin-top:10px}
-.progressline{display:flex;justify-content:space-between;font-weight:600;margin:10px 0 6px;flex-wrap:wrap;gap:8px}
-.scene{perspective:1200px;margin:14px 0}
-.card3d{position:relative;width:100%;min-height:470px;transform-style:preserve-3d;transition:transform .55s ease}
-.card3d.flipped{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:26px;overflow:auto}
-.face.back{transform:rotateY(180deg)}
-.badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.badge{background:var(--chip);border-radius:999px;padding:4px 12px;font-size:.82rem;font-weight:700}
-.badge.level-b{background:var(--badge-level-bg);color:var(--badge-level-ink)}
-.badge.personal{background:#fef3c7;color:#92400e}
-.front-text{font-size:clamp(1.35rem,3.4vw,1.9rem);font-weight:700;line-height:1.3}
-.phrase{font-size:clamp(1.5rem,4vw,2.2rem);font-weight:800;line-height:1.25;color:var(--blue-dark)}
-.translation{font-size:1.15rem;margin-top:6px}
-.section-label{font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:18px 0 4px}
-.dialogue{background:var(--dialogue-bg);border-radius:12px;padding:12px 16px}
-.dialogue p{margin:.45em 0}
-.dialogue .tr{color:var(--muted);font-size:.92rem}
-.eval{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-.eval button{min-height:60px;border-radius:14px;font-weight:800;font-size:1.05rem;border:2px solid}
-#btnReview{background:var(--review-bg);border-color:var(--warn);color:var(--warn)}
-#btnKnown{background:var(--known-bg);border-color:var(--green);color:var(--green-dark)}
-.summary{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);text-align:center;margin-top:16px}
-.summary .nums{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:16px 0}
-.summary .num{background:var(--chip);border-radius:14px;padding:14px 22px;min-width:130px}
-.summary .num b{font-size:1.9rem;display:block}
-footer{color:var(--muted);font-size:.88rem;margin-top:44px;border-top:1px solid var(--line);padding-top:16px}
-/* Modal */
-.overlay{position:fixed;inset:0;background:rgba(10,30,26,.55);display:flex;align-items:flex-start;justify-content:center;padding:18px;z-index:50;overflow:auto}
-.modal{background:var(--surface);border-radius:20px;max-width:720px;width:100%;padding:24px;margin:auto}
-.modal h2{margin-top:0}
-label{display:block;font-weight:700;margin:14px 0 4px}
-input[type=text],select,textarea{width:100%;padding:12px;border:2px solid var(--line);border-radius:10px;font:inherit;background:var(--input-bg);color:var(--ink)}
-textarea{min-height:110px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:560px){.grid2{grid-template-columns:1fr}.card3d{min-height:480px}.eval{grid-template-columns:1fr}}
-.personal-item{display:flex;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0;align-items:center}
-.personal-item .acts{display:flex;gap:6px;flex-shrink:0}
-code{background:var(--chip);padding:1px 6px;border-radius:6px;font-size:.9em}
-details.more{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:4px 16px 12px;background:var(--dialogue-bg)}
-details.more summary{cursor:pointer;font-weight:700;padding:12px 0;color:var(--blue-dark);min-height:44px}
-.speak-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
-.panel-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px}
-.resume{background:var(--surface);border:2px solid var(--green);border-radius:var(--radius);padding:16px 18px;margin:18px 0;box-shadow:var(--shadow)}
-.resume .row{justify-content:space-between}
-@media (prefers-reduced-motion: reduce){
-  .card3d{transition:none} html{scroll-behavior:auto}
-}
-</style>
+<link rel="stylesheet" href="./assets/ikasi.css">
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <div class="logo">Ika<span>si</span></div>
-    <div class="row">
-      <button class="btn ghost small" id="themeToggle" type="button" aria-label="Alternar tema claro e escuro">☀️ Tema claro</button>
-      <button class="btn ghost small" id="openAdd" type="button">+ Adicionar cards</button>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="logo" href="./index.html" aria-label="Ikasi, página inicial">Ika<span>si</span></a>
+    <nav class="main-nav" aria-label="Idiomas">
+      <a href="./index.html" aria-current="page">Início</a>
+      <a href="./ingles.html">Inglês</a>
+      <a href="./espanhol.html">Espanhol</a>
+      <a href="./coreano.html">Coreano</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn ghost small hidden" type="button" data-install>Instalar</button>
+      <button class="btn ghost small" type="button" data-share>Compartilhar</button>
+      <button class="btn ghost small" type="button" data-theme-toggle>☀️ Tema claro</button>
     </div>
-  </header>
+  </div>
+</header>
 
-  <main id="home">
-    <section class="hero">
+<main class="wrap" id="conteudo">
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Flashcards para brasileiros</p>
       <h1>Inglês, espanhol e coreano do jeito que as pessoas falam de verdade.</h1>
-      <p>Flashcards curtos e práticos para brasileiros entenderem e se expressarem em situações reais — conversas, planos, cafés, compras, trabalho e imprevistos. Organizados pelos níveis <strong>A1 a C2</strong> do Quadro Europeu (CEFR). Sem cadastro: é só escolher e estudar.</p>
-      <p class="note" id="totalInfo">Carregando cards…</p>
-    </section>
-
-    <div id="loadError" class="alert hidden" role="alert"></div>
-    <div id="resumeBanner" class="resume hidden"></div>
-
-    <div class="tabs" role="tablist" aria-label="Idioma">
-      <button class="tab" role="tab" data-lang="en" aria-selected="true" type="button">Inglês<small id="count-en"></small></button>
-      <button class="tab" role="tab" data-lang="es" aria-selected="false" type="button">Espanhol<small id="count-es"></small></button>
-      <button class="tab" role="tab" data-lang="ko" aria-selected="false" type="button">Coreano<small id="count-ko"></small></button>
-    </div>
-
-    <h2>1. Escolha o nível</h2>
-    <div class="levels" id="levels"></div>
-    <p class="note">Você pode mudar de nível quando quiser — nada fica bloqueado. Os níveis são estimativas pedagógicas alinhadas ao CEFR; completar os cards não certifica nível.</p>
-
-    <h2>2. Escolha a categoria</h2>
-    <div class="chips" id="categories"></div>
-
-    <div class="setup">
-      <h2 style="margin-top:0">3. Monte sua sessão</h2>
-      <p><strong>Modo de estudo</strong></p>
-      <div class="chips" id="modes">
-        <button class="chip" data-mode="say" aria-pressed="true" type="button">Como dizer?</button>
-        <button class="chip" data-mode="understand" aria-pressed="false" type="button">Entender o idioma</button>
+      <p class="lead">Nada de decorar listas soltas. No Ikasi, cada card nasce de uma situação real: pedir a conta, avisar um atraso, remarcar um compromisso, resolver um imprevisto e conversar sem travar.</p>
+      <div class="hero-actions">
+        <a class="btn" id="continueBtn" href="#idiomas">Escolher um idioma</a>
+        <a class="btn ghost" href="#como-funciona">Ver como funciona</a>
       </div>
-      <p><strong>Quantidade de cards</strong></p>
-      <div class="chips" id="sizes">
-        <button class="chip" data-size="5" aria-pressed="true" type="button">5 cards</button>
-        <button class="chip" data-size="10" aria-pressed="false" type="button">10 cards</button>
-        <button class="chip" data-size="20" aria-pressed="false" type="button">20 cards</button>
-      </div>
-      <div class="row" style="margin-top:18px">
-        <p class="note" id="poolInfo" style="margin:0"></p>
-        <button class="btn" id="startBtn" type="button">Começar a estudar →</button>
-      </div>
-      <p class="note">Seu progresso e seus cards pessoais ficam salvos <strong>neste navegador</strong> (localStorage), separados por idioma e nível. Para levar para outro aparelho, use “Adicionar cards → Baixar cards.json atualizado” e substitua o arquivo no GitHub.</p>
-    </div>
-  </main>
-
-  <main id="study" class="study hidden" aria-live="polite">
-    <div class="row" style="justify-content:space-between">
-      <button class="btn ghost small" id="quitBtn" type="button">← Sair da sessão</button>
-      <span class="note" id="sessionInfo"></span>
-    </div>
-    <div class="progressline"><span id="progressText"></span><span id="progressPct"></span></div>
-    <div class="bar" role="progressbar" aria-label="Progresso da sessão" id="progressBarWrap"><i id="progressBar" style="width:0%"></i></div>
-
-    <div class="scene">
-      <div class="card3d" id="card3d" tabindex="0" role="button" aria-label="Card de estudo. Pressione Enter ou toque para ver a resposta.">
-        <div class="face front" id="faceFront"></div>
-        <div class="face back" id="faceBack"></div>
+      <div class="trust-line" aria-label="Resumo do Ikasi">
+        <span class="pill">1.800 cards</span>
+        <span class="pill">A1 a C2</span>
+        <span class="pill">Sem cadastro</span>
+        <span class="pill">Funciona offline depois da primeira visita</span>
       </div>
     </div>
-
-    <div class="row" style="justify-content:center">
-      <button class="btn blue" id="flipBtn" type="button">Ver resposta</button>
+    <div class="phrase-stack" aria-label="Exemplos de frases dos três idiomas">
+      <article class="phrase-card">
+        <div class="lang">Inglês</div>
+        <div class="phrase">I'm running a little late.</div>
+        <div class="translation">Estou um pouco atrasado.</div>
+      </article>
+      <article class="phrase-card">
+        <div class="lang">Espanhol</div>
+        <div class="phrase">¿Me puede ayudar con esto?</div>
+        <div class="translation">Você pode me ajudar com isto?</div>
+      </article>
+      <article class="phrase-card">
+        <div class="lang">Coreano</div>
+        <div class="phrase">조금 늦을 것 같아요.</div>
+        <div class="translation">Acho que vou me atrasar um pouco.</div>
+      </article>
     </div>
-    <div class="eval hidden" id="evalBtns">
-      <button id="btnReview" type="button">↻ Preciso revisar</button>
-      <button id="btnKnown" type="button">✓ Já sei</button>
-    </div>
-    <p class="note" style="text-align:center">Teclado: <code>Espaço</code> vira o card · <code>1</code> preciso revisar · <code>2</code> já sei</p>
-  </main>
+  </section>
 
-  <section id="summary" class="summary hidden" aria-live="polite"></section>
+  <section class="section" id="idiomas">
+    <div class="section-head">
+      <h2>Escolha seu idioma</h2>
+      <p class="lead">Cada idioma tem sua própria página, com progresso, favoritos e revisões separados. Você pode estudar mais de um sem misturar tudo.</p>
+    </div>
+    <div class="language-grid">
+      <article class="language-card en">
+        <div class="flag" aria-hidden="true">🇺🇸</div>
+        <h3>Inglês</h3>
+        <p class="example">Could we move this to tomorrow?</p>
+        <p class="meta">Inglês americano contemporâneo, com frases naturais para conversa, trabalho, viagens e imprevistos.</p>
+        <div class="progress-mini" aria-hidden="true"><i data-home-bar="en" style="width:0%"></i></div>
+        <p class="note" data-home-stats="en">600 cards · níveis A1 a C2 · 5 categorias</p>
+        <a class="btn accent" href="./ingles.html" style="background:#1d6fd1">Estudar inglês</a>
+      </article>
+      <article class="language-card es">
+        <div class="flag" aria-hidden="true">🌎</div>
+        <h3>Espanhol</h3>
+        <p class="example">¿Podemos cambiarlo para mañana?</p>
+        <p class="meta">Espanhol neutro latino-americano, pensado para brasileiros que querem se comunicar sem soar traduzidos.</p>
+        <div class="progress-mini" aria-hidden="true"><i data-home-bar="es" style="width:0%"></i></div>
+        <p class="note" data-home-stats="es">600 cards · níveis A1 a C2 · 5 categorias</p>
+        <a class="btn" href="./espanhol.html" style="background:#b84a12">Estudar espanhol</a>
+      </article>
+      <article class="language-card ko">
+        <div class="flag" aria-hidden="true">🇰🇷</div>
+        <h3>Coreano</h3>
+        <p class="example">내일로 바꿀 수 있을까요?</p>
+        <p class="meta">Coreano educado do dia a dia, com pronúncia romanizada para ajudar quem ainda está se acostumando ao alfabeto.</p>
+        <div class="progress-mini" aria-hidden="true"><i data-home-bar="ko" style="width:0%"></i></div>
+        <p class="note" data-home-stats="ko">600 cards · níveis A1 a C2 · 5 categorias</p>
+        <a class="btn" href="./coreano.html" style="background:#6d4fc2">Estudar coreano</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="como-funciona">
+    <div class="section-head">
+      <h2>Como funciona</h2>
+      <p class="lead">Sessões curtas de 5, 10 ou 20 cards. Você tenta lembrar antes de ver a resposta — é esse esforço que fixa a frase na memória.</p>
+    </div>
+    <div class="steps">
+      <article class="step"><div class="number">1</div><h3>Veja a situação</h3><p>“Você vai chegar depois do horário combinado. Como avisar?” Pense ou fale a frase em voz alta.</p></article>
+      <article class="step"><div class="number">2</div><h3>Confira e ouça</h3><p>Veja a frase natural, a tradução, quando usar, um minidiálogo e o áudio em velocidade normal ou devagar.</p></article>
+      <article class="step"><div class="number">3</div><h3>Marque com sinceridade</h3><p>“Já sei” ou “Preciso revisar”. O Ikasi agenda a próxima revisão para o momento certo.</p></article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sample">
+      <p class="eyebrow">Experimente um card</p>
+      <p class="situation">Você precisa remarcar uma reunião sem parecer seco ou mal-educado. Como dizer em inglês?</p>
+      <div id="sampleAnswer" class="hidden">
+        <p class="answer">Could we move this to tomorrow?</p>
+        <p><strong>Tradução:</strong> Podemos passar isso para amanhã?</p>
+        <p class="note">“Could we…?” suaviza o pedido e soa colaborativo, muito comum em mensagens de trabalho.</p>
+      </div>
+      <button class="btn accent" id="sampleToggle" type="button" aria-expanded="false">Ver resposta</button>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Feito para situações reais</h2>
+      <p class="lead">Os cards são organizados por nível e por contexto. Nada fica bloqueado: você pode começar pelo A1 ou pular direto para o nível que combina com você.</p>
+    </div>
+    <div class="category-list" aria-label="Categorias">
+      <span>💬 Conversas do dia a dia</span>
+      <span>🗓️ Planos e compromissos</span>
+      <span>☕ Comida, cafés e compras</span>
+      <span>💼 Trabalho e mensagens</span>
+      <span>🧭 Ajuda e imprevistos</span>
+    </div>
+    <p class="note" style="margin-top:18px">Os níveis A1 a C2 são estimativas pedagógicas para organizar o estudo. Completar os cards não equivale a uma certificação oficial.</p>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Mais do que virar cards</h2>
+      <p class="lead">O Ikasi foi pensado para caber na rotina: poucos minutos por dia, no celular ou no computador.</p>
+    </div>
+    <div class="feature-grid">
+      <article class="feature"><div class="icon">↻</div><h3>Revisão inteligente</h3><p>Cards difíceis voltam mais cedo. Cards que você já sabe espaçam as revisões para 3, 7, 14, 30 dias e além.</p></article>
+      <article class="feature"><div class="icon">🔊</div><h3>Três jeitos de estudar</h3><p>Produza a frase, entenda o significado ou treine só a escuta antes de ler a resposta.</p></article>
+      <article class="feature"><div class="icon">★</div><h3>Busca e favoritos</h3><p>Encontre uma frase quando precisar e guarde os cards que você quer rever com mais frequência.</p></article>
+      <article class="feature"><div class="icon">＋</div><h3>Seus próprios cards</h3><p>Adicione frases da sua vida real. Elas entram nas sessões junto com os cards do Ikasi.</p></article>
+      <article class="feature"><div class="icon">⤓</div><h3>Backup do progresso</h3><p>Exporte progresso, favoritos e cards pessoais para levar a outro aparelho sem criar conta.</p></article>
+      <article class="feature"><div class="icon">◐</div><h3>Tema escuro e offline</h3><p>Estude à noite sem cansar os olhos e continue mesmo sem internet depois da primeira visita.</p></article>
+    </div>
+  </section>
+
+  <section class="section faq">
+    <div class="section-head"><h2>Perguntas frequentes</h2></div>
+    <details><summary>Preciso criar uma conta?</summary><p>Não. É só abrir e estudar. Seu progresso fica salvo neste navegador, e você pode exportar um backup quando quiser trocar de aparelho.</p></details>
+    <details><summary>Por qual nível devo começar?</summary><p>Se você está começando do zero, vá de A1. Se já consegue se virar em situações simples, experimente A2 ou B1. Nada fica bloqueado, então você pode testar e ajustar.</p></details>
+    <details><summary>Posso estudar os três idiomas?</summary><p>Pode. Cada idioma tem página, progresso, favoritos e revisões próprios.</p></details>
+    <details><summary>O Ikasi substitui um curso completo?</summary><p>Ele é um complemento prático para ganhar frases úteis e manter contato diário com o idioma. Para fluência completa, combine com conversação, escuta, leitura e estudo de gramática.</p></details>
+    <details><summary>Encontrei um erro em um card. O que faço?</summary><p>Use o botão “Reportar erro” no próprio card. Você pode copiar o relato ou abrir uma sugestão no GitHub com o código do card já preenchido.</p></details>
+  </section>
 
   <footer>
-    <p><strong>Sobre o conteúdo:</strong> seleção inicial de cards práticos (não é um curso completo de A1 a C2). Inglês americano contemporâneo, espanhol neutro latino-americano e coreano educado (해요체) como padrão; variações regionais são sinalizadas no card. Níveis = estimativas pedagógicas alinhadas ao CEFR, sem certificação.</p>
+    <div class="footer-grid">
+      <div><strong>Ikasi</strong><br>Flashcards práticos de inglês, espanhol e coreano para brasileiros.</div>
+      <nav class="main-nav" aria-label="Rodapé">
+        <a href="./ingles.html">Inglês</a><a href="./espanhol.html">Espanhol</a><a href="./coreano.html">Coreano</a>
+      </nav>
+    </div>
+    <details class="more">
+      <summary>Detalhes técnicos</summary>
+      <p>Site estático hospedado no GitHub Pages. Os cards de cada idioma são carregados separadamente e ficam em cache para uso offline. Progresso, favoritos e cards pessoais ficam no armazenamento local do navegador; nenhum dado é enviado para servidor pelo Ikasi.</p>
+    </details>
   </footer>
-</div>
-
-<!-- Painel Adicionar Cards -->
-<div class="overlay hidden" id="addOverlay">
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="addTitle">
-    <div class="row" style="justify-content:space-between">
-      <h2 id="addTitle">Adicionar cards</h2>
-      <button class="btn ghost small" id="closeAdd" type="button">Fechar ✕</button>
-    </div>
-    <p class="note">Cards adicionados aqui ficam salvos só neste navegador e entram nas suas sessões na hora. Nada é enviado para servidor.</p>
-    <div id="addMsg"></div>
-
-    <div class="panel-tabs" role="tablist" aria-label="Formas de adicionar cards">
-      <button class="chip" data-panel="one" aria-pressed="true" type="button">Um card</button>
-      <button class="chip" data-panel="bulk" aria-pressed="false" type="button">Vários de uma vez</button>
-      <button class="chip" data-panel="mine" aria-pressed="false" type="button">Meus cards</button>
-    </div>
-
-    <section id="panel-one">
-      <h3 id="manualTitle">Um card por vez</h3>
-      <div class="grid2">
-        <div><label for="fLang">Idioma</label>
-          <select id="fLang"><option value="en">Inglês</option><option value="es">Espanhol</option><option value="ko">Coreano</option></select></div>
-        <div><label for="fLevel">Nível CEFR</label>
-          <select id="fLevel"><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select></div>
-      </div>
-      <label for="fCat">Categoria</label>
-      <select id="fCat"></select>
-      <label for="fFront">Situação ou pergunta (em português)</label>
-      <input type="text" id="fFront" placeholder="Ex.: Você vai chegar depois do horário combinado. Como avisar?">
-      <label for="fBack">Frase no idioma</label>
-      <input type="text" id="fBack" placeholder="Ex.: I'm running late.">
-      <label for="fTranslation">Tradução (em português)</label>
-      <input type="text" id="fTranslation" placeholder="Ex.: Estou atrasado / vou me atrasar.">
-      <label for="fExplain">Explicação de uso (opcional)</label>
-      <input type="text" id="fExplain" placeholder="Ex.: Use para avisar que vai chegar depois do combinado.">
-      <div class="row" style="margin-top:16px">
-        <button class="btn" id="saveManual" type="button">Salvar card</button>
-        <button class="btn ghost hidden" id="cancelEdit" type="button">Cancelar edição</button>
-      </div>
-    </section>
-
-    <section id="panel-bulk" class="hidden">
-      <h3>Colar vários de uma vez</h3>
-      <p class="note">Para quem gera cards com IA ou tem uma lista pronta. Cole uma lista em um destes formatos:</p>
-      <details class="more">
-        <summary>Ver os formatos aceitos (opções avançadas)</summary>
-        <p class="note"><strong>CSV</strong> com ponto e vírgula, um card por linha:<br>
-        <code>frente;verso;categoria;nivel;idioma</code> — categoria, nível e idioma são opcionais.<br>
-        <strong>JSON</strong>: lista de objetos <code>{"id","categoria","frente","verso","nivel","idioma"}</code> (campos extras como <code>frase</code>, <code>traducao</code>, <code>explicacao</code>, <code>dialogo</code> também são aceitos).</p>
-      </details>
-      <label for="bulkText">Cole aqui a lista</label>
-      <textarea id="bulkText" placeholder="Você quer pedir a conta no restaurante. Como dizer?;Could we get the check, please? — A conta, por favor.;Comida, cafés e compras;A2;en"></textarea>
-      <div class="row" style="margin-top:12px">
-        <button class="btn blue" id="saveBulk" type="button">Adicionar todos</button>
-        <button class="btn ghost" id="downloadTemplate" type="button">⬇ Baixar modelo CSV</button>
-      </div>
-    </section>
-
-    <section id="panel-mine" class="hidden">
-      <h3>Meus cards pessoais (<span id="personalCount">0</span>)</h3>
-      <div id="personalList"></div>
-      <div class="row" style="margin-top:12px">
-        <button class="btn ghost" id="deleteAllPersonal" type="button">Apagar todos os pessoais</button>
-      </div>
-      <p class="note" id="deleteAllNote"></p>
-      <h3 style="margin-top:26px">Levar para outros aparelhos</h3>
-      <p class="note" id="downloadInfo"></p>
-      <button class="btn" id="downloadJson" type="button">⬇ Baixar cards.json atualizado</button>
-      <p class="note">Depois, substitua o <code>cards.json</code> no repositório do GitHub (commit + push pelo GitHub Desktop) para publicar os novos cards para todo mundo.</p>
-    </section>
-  </div>
-</div>
-
-<script>
-"use strict";
-const CATEGORIES = ["Conversas do dia a dia","Planos e compromissos","Comida, cafés e compras","Trabalho e mensagens","Ajuda e imprevistos"];
-const LEVELS = {
-  A1:{name:"Iniciante",desc:"Necessidades imediatas: pedir ajuda, pedidos simples, informações essenciais."},
-  A2:{name:"Básico",desc:"Rotina, horários, compras, orientações e assuntos familiares."},
-  B1:{name:"Intermediário",desc:"Autonomia: explicar problemas, contar experiências, dar opiniões."},
-  B2:{name:"Intermediário avançado",desc:"Opiniões sustentadas, alternativas, negociação, espontaneidade."},
-  C1:{name:"Avançado",desc:"Nuances, tom, implícitos e diplomacia ao discordar ou negociar."},
-  C2:{name:"Proficiente",desc:"Precisão, sutileza, reformulação, humor e ironia em contexto."}
-};
-const LANGS = {en:"Inglês", es:"Espanhol", ko:"Coreano"};
-const EXTRA_KEY = "flashcards_extra_v1";
-const PROGRESS_KEY = "flashcards_progress_v1";
-const SESSION_KEY = "ikasi_session_v1";
-const THEME_KEY = "ikasi_theme";
-
-let baseCards = [], extraCards = [], allCards = [];
-let state = { lang:"en", level:"A1", category:"Todas", mode:"say", size:5 };
-let session = null; // {queue:[], idx, known, review, reviewCards:[], round}
-let editingId = null;
-
-const $ = id => document.getElementById(id);
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-
-function loadJSON(key, fallback){ try{ const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }catch(e){ return fallback; } }
-function saveJSON(key, value){ try{ localStorage.setItem(key, JSON.stringify(value)); return true; }catch(e){ return false; } }
-let progress = loadJSON(PROGRESS_KEY, {});
-
-function normalize(c){
-  const card = Object.assign({}, c);
-  card.idioma = LANGS[card.idioma] ? card.idioma : "en";
-  card.nivel = LEVELS[card.nivel] ? card.nivel : "A1";
-  card.categoria = CATEGORIES.includes(card.categoria) ? card.categoria : CATEGORIES[0];
-  card.situacao = card.situacao || card.frente || "";
-  card.frase = card.frase || card.verso || "";
-  card.traducao = card.traducao || "";
-  card.frente = card.frente || card.situacao;
-  card.verso = card.verso || (card.frase + (card.traducao ? " — " + card.traducao : ""));
-  card.explicacao = card.explicacao || "";
-  card.dialogo = Array.isArray(card.dialogo) ? card.dialogo : [];
-  card.tom = card.tom || "neutro";
-  card.alternativa = card.alternativa || "";
-  card.nota = card.nota || "";
-  return card;
-}
-function mergeCards(){
-  const seen = new Set(); allCards = [];
-  for(const c of [...baseCards, ...extraCards]){
-    const card = normalize(c);
-    if(!card.id || seen.has(card.id)) continue;
-    seen.add(card.id); allCards.push(card);
-  }
-}
-async function loadCards(){
-  extraCards = loadJSON(EXTRA_KEY, []);
-  try{
-    const res = await fetch("./cards.json", {cache:"no-cache"});
-    if(!res.ok) throw new Error("HTTP " + res.status);
-    const data = await res.json();
-    baseCards = Array.isArray(data) ? data : (data.cards || []);
-  }catch(e){
-    baseCards = [];
-    const el = $("loadError");
-    el.classList.remove("hidden");
-    el.innerHTML = "<strong>Não consegui carregar o arquivo <code>cards.json</code>.</strong> Se você abriu esta página direto do arquivo (file://), o navegador bloqueia a leitura — publique no GitHub Pages ou rode um servidor local. Seus cards pessoais salvos neste navegador continuam disponíveis abaixo.";
-  }
-  mergeCards();
-  renderAll(); renderResume();
-}
-
-/* ---------- Home rendering ---------- */
-function cardsFor(lang, level, category){
-  return allCards.filter(c => c.idioma===lang && (!level || c.nivel===level) && (!category || category==="Todas" || c.categoria===category));
-}
-function levelProgress(lang, level){
-  const pool = cardsFor(lang, level, "Todas");
-  let known=0, review=0;
-  for(const c of pool){ const p = progress[c.id]; if(p==="known") known++; else if(p==="review") review++; }
-  return {total:pool.length, known, review};
-}
-function renderAll(){
-  for(const lang of Object.keys(LANGS)){
-    $("count-"+lang).textContent = cardsFor(lang).length + " cards";
-  }
-  $("totalInfo").textContent = allCards.length
-    ? allCards.length.toLocaleString("pt-BR") + " cards disponíveis (" + extraCards.length + " pessoais neste navegador). Sessões curtas de 5, 10 ou 20 cards — os que você marcar “Preciso revisar” voltam primeiro."
-    : "Nenhum card carregado ainda.";
-  renderLevels(); renderCategories(); updatePoolInfo(); renderPersonal();
-}
-function renderLevels(){
-  $("levels").innerHTML = Object.keys(LEVELS).map(lv=>{
-    const p = levelProgress(state.lang, lv);
-    const pct = p.total ? Math.round(p.known/p.total*100) : 0;
-    return `<button class="level" data-level="${lv}" aria-pressed="${state.level===lv}" type="button">
-      <div class="code">${lv}</div><div class="name">${LEVELS[lv].name}</div>
-      <div class="desc">${LEVELS[lv].desc}</div>
-      <div class="meta"><span>${p.total} cards</span><span>✓ ${p.known} sei · ↻ ${p.review} revisar</span></div>
-      <div class="bar" aria-hidden="true"><i style="width:${pct}%"></i></div>
-    </button>`;
-  }).join("");
-  document.querySelectorAll(".level").forEach(b=>b.addEventListener("click",()=>{ state.level=b.dataset.level; renderLevels(); updatePoolInfo(); }));
-}
-function renderCategories(){
-  const cats = ["Todas", ...CATEGORIES];
-  $("categories").innerHTML = cats.map(c=>{
-    const n = cardsFor(state.lang, state.level, c).length;
-    return `<button class="chip" data-cat="${esc(c)}" aria-pressed="${state.category===c}" type="button">${esc(c)} (${n})</button>`;
-  }).join("");
-  document.querySelectorAll("#categories .chip").forEach(b=>b.addEventListener("click",()=>{ state.category=b.dataset.cat; renderCategories(); updatePoolInfo(); }));
-}
-function updatePoolInfo(){
-  const pool = cardsFor(state.lang, state.level, state.category);
-  const n = Math.min(state.size, pool.length);
-  $("poolInfo").textContent = pool.length
-    ? `${LANGS[state.lang]} · ${state.level} · ${state.category}: sessão de ${n} card${n>1?"s":""}${pool.length<state.size?` (só há ${pool.length} nesta seleção)`:""}.`
-    : "Nenhum card nesta seleção. Escolha outro nível/categoria ou adicione cards.";
-  $("startBtn").disabled = pool.length===0;
-}
-document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{
-  state.lang = t.dataset.lang;
-  document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected", x===t ? "true":"false"));
-  renderLevels(); renderCategories(); updatePoolInfo();
-}));
-document.querySelectorAll("#modes .chip").forEach(b=>b.addEventListener("click",()=>{
-  state.mode=b.dataset.mode;
-  document.querySelectorAll("#modes .chip").forEach(x=>x.setAttribute("aria-pressed", x===b?"true":"false"));
-}));
-document.querySelectorAll("#sizes .chip").forEach(b=>b.addEventListener("click",()=>{
-  state.size=parseInt(b.dataset.size,10);
-  document.querySelectorAll("#sizes .chip").forEach(x=>x.setAttribute("aria-pressed", x===b?"true":"false"));
-  updatePoolInfo();
-}));
-
-/* ---------- Session ---------- */
-function shuffle(a){ const x=[...a]; for(let i=x.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [x[i],x[j]]=[x[j],x[i]]; } return x; }
-function startSession(queueOverride){
-  let queue;
-  if(queueOverride){ queue = queueOverride; }
-  else{
-    const pool = cardsFor(state.lang, state.level, state.category);
-    const review = shuffle(pool.filter(c=>progress[c.id]==="review"));
-    const unseen = shuffle(pool.filter(c=>!progress[c.id]));
-    const known  = shuffle(pool.filter(c=>progress[c.id]==="known"));
-    queue = [...review, ...unseen, ...known].slice(0, Math.min(state.size, pool.length));
-  }
-  if(!queue.length) return;
-  session = { queue, idx:0, known:0, review:0, reviewCards:[], revealed:false };
-  saveSessionState();
-  $("home").classList.add("hidden"); $("summary").classList.add("hidden"); $("study").classList.remove("hidden");
-  $("sessionInfo").textContent = `${LANGS[state.lang]} · ${state.level} · ${state.category} · ${state.mode==="say"?"Como dizer?":"Entender o idioma"}`;
-  showCard();
-  window.scrollTo({top:0});
-}
-function badges(c){
-  return `<div class="badges"><span class="badge level-b">${esc(c.nivel)}</span><span class="badge">${esc(c.categoria)}</span><span class="badge">${esc(LANGS[c.idioma])}</span>${c.pessoal?'<span class="badge personal">Card pessoal</span>':""}</div>`;
-}
-function showCard(){
-  const c = session.queue[session.idx];
-  session.revealed = false;
-  $("card3d").classList.remove("flipped");
-  $("evalBtns").classList.add("hidden");
-  $("flipBtn").classList.remove("hidden");
-  const total = session.queue.length;
-  $("progressText").textContent = `Card ${session.idx+1} de ${total}`;
-  const pct = Math.round(session.idx/total*100);
-  $("progressPct").textContent = pct + "%";
-  $("progressBar").style.width = pct + "%";
-
-  if(state.mode==="say"){
-    $("faceFront").innerHTML = badges(c) +
-      `<p class="section-label">Situação</p><p class="front-text">${esc(c.situacao || c.frente)}</p>
-       <p class="note">Pense (ou fale em voz alta) como você diria isso em ${LANGS[c.idioma].toLowerCase()}. Depois vire o card.</p>`;
-  }else{
-    $("faceFront").innerHTML = badges(c) +
-      `<p class="section-label">O que isso significa?</p><p class="phrase">${esc(c.frase)}</p>
-       ${c.nota && c.idioma==="ko" ? `<p class="note">${esc(c.nota.split("·")[0])}</p>` : ""}
-       <p class="note">Contexto: ${esc(c.categoria.toLowerCase())}. Tente entender antes de virar o card.</p>`;
-  }
-  const dialogue = c.dialogo.length ? `<p class="section-label">Minidiálogo</p><div class="dialogue">` +
-    c.dialogo.map(d=>`<p>${esc(d[0])}<br><span class="tr">${esc(d[1]||"")}</span></p>`).join("") + `</div>` : "";
-  $("faceBack").innerHTML = badges(c) +
-    `<p class="phrase">${esc(c.frase)}</p>
-     ${c.traducao?`<p class="translation">${esc(c.traducao)}</p>`:""}
-     <div class="speak-row"><button class="btn ghost small" id="speakBtn" type="button">🔊 Ouvir</button></div>
-     ${c.explicacao?`<p class="section-label">Quando usar</p><p>${esc(c.explicacao)}</p>`:""}
-     <details class="more">
-       <summary>Ver minidiálogo e detalhes</summary>
-       ${c.situacao?`<p class="section-label">Situação</p><p>${esc(c.situacao)}</p>`:""}
-       ${dialogue}
-       <p class="section-label">Tom</p><p>${esc(c.tom)}</p>
-       ${c.alternativa?`<p class="section-label">Também dá para dizer</p><p>${esc(c.alternativa)}</p>`:""}
-       ${c.nota?`<p class="section-label">Observação</p><p>${esc(c.nota)}</p>`:""}
-     </details>`;
-  const sb = $("speakBtn");
-  if(sb) sb.addEventListener("click",ev=>{ ev.stopPropagation(); speak(c); });
-}
-function speak(c){
-  try{
-    const u = new SpeechSynthesisUtterance(c.frase);
-    u.lang = c.idioma==="es" ? "es-ES" : c.idioma==="ko" ? "ko-KR" : "en-US";
-    u.rate = 0.92;
-    speechSynthesis.cancel(); speechSynthesis.speak(u);
-  }catch(e){}
-}
-function flip(){
-  if(!session || session.revealed) return;
-  session.revealed = true;
-  $("card3d").classList.add("flipped");
-  $("flipBtn").classList.add("hidden");
-  $("evalBtns").classList.remove("hidden");
-}
-function evaluate(kind){
-  if(!session || !session.revealed) return;
-  const c = session.queue[session.idx];
-  progress[c.id] = kind;
-  saveJSON(PROGRESS_KEY, progress);
-  if(kind==="known") session.known++; else { session.review++; session.reviewCards.push(c); }
-  session.idx++;
-  saveSessionState();
-  if(session.idx >= session.queue.length) endSession();
-  else showCard();
-}
-function endSession(){
-  try{ localStorage.removeItem(SESSION_KEY); }catch(e){}
-  $("study").classList.add("hidden");
-  const s = $("summary"); s.classList.remove("hidden");
-  const total = session.queue.length;
-  s.innerHTML = `<h2 style="margin-top:0">Sessão concluída 🎉</h2>
-    <div class="nums">
-      <div class="num"><b>${total}</b>estudados</div>
-      <div class="num"><b>${session.known}</b>✓ já sei</div>
-      <div class="num"><b>${session.review}</b>↻ revisar</div>
-    </div>
-    <p class="note">Os cards de revisão aparecem primeiro nas próximas sessões deste nível.</p>
-    <div class="row" style="justify-content:center">
-      ${session.reviewCards.length?`<button class="btn blue" id="repeatReview" type="button">Repetir os ${session.reviewCards.length} de revisão</button>`:""}
-      <button class="btn" id="againBtn" type="button">Nova sessão</button>
-      <button class="btn ghost" id="homeBtn" type="button">Voltar ao início</button>
-    </div>`;
-  const rc = session.reviewCards;
-  if(rc.length) $("repeatReview").addEventListener("click",()=>startSession(shuffle(rc)));
-  $("againBtn").addEventListener("click",()=>startSession());
-  $("homeBtn").addEventListener("click",goHome);
-  renderAll();
-}
-function goHome(){
-  session=null;
-  $("study").classList.add("hidden"); $("summary").classList.add("hidden"); $("home").classList.remove("hidden");
-  renderAll(); renderResume(); window.scrollTo({top:0});
-}
-function saveSessionState(){
-  if(!session) return;
-  saveJSON(SESSION_KEY, {
-    ids: session.queue.map(c=>c.id), idx: session.idx,
-    known: session.known, review: session.review,
-    reviewIds: session.reviewCards.map(c=>c.id),
-    lang: state.lang, level: state.level, category: state.category, mode: state.mode
-  });
-}
-function renderResume(){
-  const banner = $("resumeBanner");
-  const saved = loadJSON(SESSION_KEY, null);
-  if(!saved || !Array.isArray(saved.ids) || saved.idx >= saved.ids.length){ banner.classList.add("hidden"); banner.innerHTML=""; return; }
-  banner.classList.remove("hidden");
-  banner.innerHTML = `<div class="row"><div><strong>Sessão interrompida</strong><br>
-    <span class="note">${esc(LANGS[saved.lang]||"")} · ${esc(saved.level||"")} · ${esc(saved.category||"")} — você parou no card ${saved.idx+1} de ${saved.ids.length}.</span></div>
-    <div class="row"><button class="btn" id="resumeBtn" type="button">Continuar de onde parei</button>
-    <button class="btn ghost" id="discardBtn" type="button">Descartar</button></div></div>`;
-  $("resumeBtn").addEventListener("click",()=>{
-    const byId = new Map(allCards.map(c=>[c.id,c]));
-    const queue = saved.ids.map(id=>byId.get(id)).filter(Boolean);
-    if(!queue.length || saved.idx >= queue.length){ try{localStorage.removeItem(SESSION_KEY);}catch(e){} renderResume(); return; }
-    state.lang = saved.lang; state.level = saved.level; state.category = saved.category; state.mode = saved.mode || "say";
-    document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected", x.dataset.lang===state.lang ? "true":"false"));
-    session = { queue, idx: saved.idx, known: saved.known||0, review: saved.review||0,
-      reviewCards: (saved.reviewIds||[]).map(id=>byId.get(id)).filter(Boolean), revealed:false };
-    $("home").classList.add("hidden"); $("summary").classList.add("hidden"); $("study").classList.remove("hidden");
-    $("sessionInfo").textContent = `${LANGS[state.lang]} · ${state.level} · ${state.category} · ${state.mode==="say"?"Como dizer?":"Entender o idioma"}`;
-    showCard(); window.scrollTo({top:0});
-  });
-  $("discardBtn").addEventListener("click",()=>{ try{localStorage.removeItem(SESSION_KEY);}catch(e){} renderResume(); });
-}
-$("startBtn").addEventListener("click",()=>startSession());
-$("quitBtn").addEventListener("click",goHome);
-$("flipBtn").addEventListener("click",flip);
-$("card3d").addEventListener("click",flip);
-$("btnReview").addEventListener("click",()=>evaluate("review"));
-$("btnKnown").addEventListener("click",()=>evaluate("known"));
-document.addEventListener("keydown",e=>{
-  if($("study").classList.contains("hidden")) return;
-  if(e.key===" "||e.key==="Enter"){ if(document.activeElement.tagName!=="BUTTON"){ e.preventDefault(); flip(); } }
-  else if(e.key==="1") evaluate("review");
-  else if(e.key==="2") evaluate("known");
-});
-
-/* ---------- Add cards panel ---------- */
-$("fCat").innerHTML = CATEGORIES.map(c=>`<option>${esc(c)}</option>`).join("");
-function addMsg(html, ok){
-  $("addMsg").innerHTML = `<div class="alert" style="${ok?"background:#ecfdf5;border-color:#0e9f6e;color:#065f46":""}">${html}</div>`;
-}
-document.querySelectorAll("[data-panel]").forEach(b=>b.addEventListener("click",()=>{
-  document.querySelectorAll("[data-panel]").forEach(x=>x.setAttribute("aria-pressed", x===b?"true":"false"));
-  for(const name of ["one","bulk","mine"]) $("panel-"+name).classList.toggle("hidden", name!==b.dataset.panel);
-}));
-function openAdd(){ $("addOverlay").classList.remove("hidden"); $("fLang").value=state.lang; $("fLevel").value=state.level; renderPersonal(); updateDownloadInfo(); }
-function closeAdd(){ $("addOverlay").classList.add("hidden"); editingId=null; $("cancelEdit").classList.add("hidden"); $("manualTitle").textContent="Um card por vez"; }
-$("openAdd").addEventListener("click",openAdd);
-$("closeAdd").addEventListener("click",closeAdd);
-$("addOverlay").addEventListener("click",e=>{ if(e.target===$("addOverlay")) closeAdd(); });
-
-function newId(lang){ return "pessoal-" + lang + "-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,7); }
-function persistExtra(){
-  if(!saveJSON(EXTRA_KEY, extraCards)){ addMsg("<strong>Falha ao salvar</strong> no navegador (armazenamento cheio ou bloqueado). Baixe o cards.json para não perder os cards.", false); return false; }
-  mergeCards(); renderAll(); updateDownloadInfo();
-  return true;
-}
-$("saveManual").addEventListener("click",()=>{
-  const frente=$("fFront").value.trim(), frase=$("fBack").value.trim();
-  const traducao=$("fTranslation").value.trim(), explicacao=$("fExplain").value.trim();
-  const verso = frase + (traducao ? " — " + traducao : "");
-  if(!frente||!frase){ addMsg("Preencha a <strong>situação</strong> e a <strong>frase no idioma</strong> para salvar.", false); return; }
-  if(editingId){
-    const i = extraCards.findIndex(c=>c.id===editingId);
-    if(i>=0) extraCards[i] = Object.assign({}, extraCards[i], {idioma:$("fLang").value,nivel:$("fLevel").value,categoria:$("fCat").value,frente,verso,situacao:frente,frase,traducao,explicacao});
-    editingId=null; $("cancelEdit").classList.add("hidden"); $("manualTitle").textContent="Um card por vez";
-    if(persistExtra()) addMsg("Card pessoal <strong>atualizado</strong> ✓", true);
-  }else{
-    extraCards.push(normalize({id:newId($("fLang").value),idioma:$("fLang").value,nivel:$("fLevel").value,categoria:$("fCat").value,frente,verso,situacao:frente,frase,traducao,explicacao,pessoal:true}));
-    if(persistExtra()) addMsg("Card <strong>adicionado</strong> ✓ Ele já entra nas sessões de " + LANGS[$("fLang").value] + " " + $("fLevel").value + ".", true);
-  }
-  $("fFront").value=""; $("fBack").value=""; $("fTranslation").value=""; $("fExplain").value="";
-});
-$("cancelEdit").addEventListener("click",()=>{ editingId=null; $("fFront").value=""; $("fBack").value=""; $("fTranslation").value=""; $("fExplain").value=""; $("cancelEdit").classList.add("hidden"); $("manualTitle").textContent="Um card por vez"; });
-
-$("saveBulk").addEventListener("click",()=>{
-  const text = $("bulkText").value.trim();
-  if(!text){ addMsg("Cole os cards (CSV ou JSON) antes de adicionar.", false); return; }
-  let incoming = [], errors = 0;
-  try{
-    if(text.startsWith("[") || text.startsWith("{")){
-      const data = JSON.parse(text);
-      const arr = Array.isArray(data) ? data : (data.cards || [data]);
-      incoming = arr.map(o=>normalize({
-        id:o.id || newId(o.idioma||$("fLang").value),
-        idioma:o.idioma||$("fLang").value, nivel:o.nivel||$("fLevel").value,
-        categoria:o.categoria||$("fCat").value,
-        frente:o.frente||o.situacao||"", verso:o.verso||"",
-        situacao:o.situacao||o.frente||"", frase:o.frase||o.verso||"",
-        traducao:o.traducao||"", explicacao:o.explicacao||"", dialogo:o.dialogo||[],
-        tom:o.tom||"neutro", alternativa:o.alternativa||"", nota:o.nota||"", pessoal:true
-      }));
-    }else{
-      for(const line of text.split(/\r?\n/)){
-        if(!line.trim()) continue;
-        const p = line.split(";").map(s=>s.trim());
-        if(p.length<2 || !p[0] || !p[1]){ errors++; continue; }
-        incoming.push(normalize({
-          id:newId(p[4]||$("fLang").value), frente:p[0], verso:p[1],
-          categoria:p[2]||$("fCat").value, nivel:(p[3]||$("fLevel").value).toUpperCase(),
-          idioma:(p[4]||$("fLang").value).toLowerCase(), pessoal:true
-        }));
-      }
-    }
-  }catch(e){ addMsg("<strong>Não consegui interpretar o conteúdo colado.</strong> Confira se é JSON válido ou CSV com ponto e vírgula (<code>frente;verso;categoria;nivel;idioma</code>). Nada foi adicionado.", false); return; }
-  const existing = new Set(allCards.map(c=>c.id));
-  const fresh = incoming.filter(c=>c.frente && c.verso && !existing.has(c.id));
-  const dup = incoming.length - fresh.length;
-  extraCards.push(...fresh);
-  if(persistExtra()){
-    addMsg(`<strong>${fresh.length} card(s) adicionado(s)</strong> ✓${dup?` ${dup} ignorado(s) por duplicidade ou falta de frente/verso.`:""}${errors?` ${errors} linha(s) inválida(s) ignorada(s).`:""}`, fresh.length>0);
-    if(fresh.length) $("bulkText").value="";
-  }
-});
-
-function updateDownloadInfo(){
-  $("downloadInfo").textContent = `O arquivo baixado terá ${allCards.length.toLocaleString("pt-BR")} cards (${baseCards.length.toLocaleString("pt-BR")} do cards.json atual + ${extraCards.length} pessoais deste navegador, sem duplicados). Substitua o cards.json no GitHub para sincronizar.`;
-}
-$("downloadJson").addEventListener("click",()=>{
-  const out = allCards.map(c=>{
-    const o = {id:c.id, idioma:c.idioma, nivel:c.nivel, categoria:c.categoria, frente:c.frente, verso:c.verso,
-      situacao:c.situacao, frase:c.frase, traducao:c.traducao, explicacao:c.explicacao,
-      dialogo:c.dialogo, tom:c.tom, alternativa:c.alternativa, nota:c.nota};
-    if(c.pessoal) o.pessoal = true;
-    return o;
-  });
-  const blob = new Blob([JSON.stringify(out,null,2)], {type:"application/json"});
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob); a.download = "cards.json"; a.click();
-  setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
-  addMsg("<strong>cards.json baixado</strong> ✓ Substitua o arquivo no repositório do GitHub Pages para publicar os novos cards.", true);
-});
-
-$("downloadTemplate").addEventListener("click",()=>{
-  const csv = "frente;verso;categoria;nivel;idioma\n" +
-    "Você vai chegar depois do horário combinado. Como avisar?;I'm running late. — Estou atrasado.;Planos e compromissos;A1;en\n" +
-    "Você quer pedir a conta no restaurante. Como dizer?;¿Nos trae la cuenta, por favor? — A conta, por favor.;Comida, cafés e compras;A2;es\n";
-  const blob = new Blob(["\ufeff"+csv], {type:"text/csv;charset=utf-8"});
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob); a.download = "modelo-cards-ikasi.csv"; a.click();
-  setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
-});
-$("deleteAllPersonal").addEventListener("click",()=>{
-  if(!extraCards.length) return;
-  if(!confirm("Apagar todos os " + extraCards.length + " cards pessoais deste navegador? Isso não apaga os cards do site.")) return;
-  extraCards = [];
-  if(persistExtra()) addMsg("Todos os cards pessoais foram <strong>apagados</strong> deste navegador.", true);
-});
-function renderPersonal(){
-  const delBtn = $("deleteAllPersonal"), delNote = $("deleteAllNote");
-  if(delBtn){ delBtn.disabled = extraCards.length===0; }
-  if(delNote){ delNote.textContent = extraCards.length===0
-    ? "O botão acima fica desativado porque você ainda não tem cards pessoais neste navegador."
-    : "Apaga só os cards que você adicionou neste navegador — os 1.800 cards do Ikasi continuam no site."; }
-  $("personalCount").textContent = extraCards.length;
-  $("personalList").innerHTML = extraCards.length ? extraCards.map(c=>{
-    const n = normalize(c);
-    return `<div class="personal-item"><div><strong>${esc(n.frente)}</strong><br><span class="note">${esc(n.verso)} · ${esc(LANGS[n.idioma])} ${esc(n.nivel)} · ${esc(n.categoria)}</span></div>
-      <div class="acts"><button class="btn ghost small" data-edit="${esc(n.id)}" type="button">Editar</button>
-      <button class="btn ghost small" data-del="${esc(n.id)}" type="button">Excluir</button></div></div>`;
-  }).join("") : '<p class="note">Nenhum card pessoal ainda. Adicione um acima ou cole vários de uma vez.</p>';
-  document.querySelectorAll("[data-edit]").forEach(b=>b.addEventListener("click",()=>{
-    const c = normalize(extraCards.find(x=>x.id===b.dataset.edit) || {});
-    editingId = c.id; $("fLang").value=c.idioma; $("fLevel").value=c.nivel; $("fCat").value=c.categoria;
-    $("fFront").value=c.frente; $("fBack").value=c.frase||c.verso; $("fTranslation").value=c.traducao||""; $("fExplain").value=c.explicacao||"";
-    $("cancelEdit").classList.remove("hidden"); $("manualTitle").textContent="Editar card pessoal";
-    $("fFront").focus(); window.scrollTo({top:0});
-  }));
-  document.querySelectorAll("[data-del]").forEach(b=>b.addEventListener("click",()=>{
-    const c = extraCards.find(x=>x.id===b.dataset.del);
-    if(!confirm("Excluir este card pessoal?\n\n" + (c ? (c.frente||"") : ""))) return;
-    extraCards = extraCards.filter(x=>x.id!==b.dataset.del);
-    if(persistExtra()) addMsg("Card pessoal <strong>excluído</strong>.", true);
-  }));
-}
-
-/* ---------- Tema claro/escuro ---------- */
-function syncThemeBtn(){
-  const dark = document.documentElement.dataset.theme !== "light";
-  $("themeToggle").textContent = dark ? "☀️ Tema claro" : "🌙 Tema escuro";
-}
-$("themeToggle").addEventListener("click",()=>{
-  const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
-  document.documentElement.dataset.theme = next;
-  try{ localStorage.setItem(THEME_KEY, next); }catch(e){}
-  syncThemeBtn();
-});
-syncThemeBtn();
-
-loadCards();
-</script>
+</main>
+<script src="./assets/common.js"></script>
+<script src="./assets/home.js"></script>
 </body>
 </html>

@@ -11404,24 +11404,24 @@
     "idioma": "en",
     "nivel": "C1",
     "categoria": "Comida, cafés e compras",
-    "frente": "A peça ficou grande e você quer outro tamanho. Como perguntar?",
-    "verso": "Do you have this in a smaller size, by any chance? — Você tem isto em um tamanho menor, por acaso?",
-    "situacao": "A peça ficou grande e você quer outro tamanho. Como perguntar?",
-    "frase": "Do you have this in a smaller size, by any chance?",
-    "traducao": "Você tem isto em um tamanho menor, por acaso?",
-    "explicacao": "'By any chance' suaviza a pergunta, sem pressionar.",
+    "frente": "A peça quase serviu, mas ficou folgada nos ombros. Como pedir o tamanho abaixo com delicadeza?",
+    "verso": "The fit is almost there, but it's a little roomy through the shoulders. Would you happen to have the next size down? — O caimento está quase lá, mas ficou um pouco folgado nos ombros. Você teria o tamanho abaixo?",
+    "situacao": "A peça quase serviu, mas ficou folgada nos ombros. Como pedir o tamanho abaixo com delicadeza?",
+    "frase": "The fit is almost there, but it's a little roomy through the shoulders. Would you happen to have the next size down?",
+    "traducao": "O caimento está quase lá, mas ficou um pouco folgado nos ombros. Você teria o tamanho abaixo?",
+    "explicacao": "“Roomy” descreve uma peça folgada; “the next size down” é o tamanho imediatamente menor. “Would you happen to have…?” suaviza o pedido.",
     "dialogo": [
       [
-        "Do you have this in a smaller size, by any chance?",
-        "Você tem isto em um tamanho menor, por acaso?"
+        "The fit is almost there, but it's a little roomy through the shoulders. Would you happen to have the next size down?",
+        "O caimento está quase lá, mas ficou um pouco folgado nos ombros. Você teria o tamanho abaixo?"
       ],
       [
-        "Let me check in the back.",
-        "Deixe-me verificar no estoque."
+        "Of course — let me check in the back.",
+        "Claro, deixe-me verificar no estoque."
       ]
     ],
     "tom": "educado",
-    "alternativa": "",
+    "alternativa": "Do you have this in a smaller size, by any chance?",
     "nota": ""
   },
   {
