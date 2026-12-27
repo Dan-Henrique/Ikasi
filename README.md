@@ -44,6 +44,7 @@ ingles.html                página de inglês
 espanhol.html              página de espanhol
 coreano.html               página de coreano
 assets/ikasi.css           visual compartilhado
+assets/ikasi-logo.svg      logo “Arcos trilíngues”
 assets/common.js           tema, compartilhar, instalação e offline
 assets/home.js             progresso resumido da página inicial
 assets/language.js         lógica das páginas de idioma
@@ -56,6 +57,9 @@ sw.js                      cache e funcionamento offline
 icons/                     ícones do aplicativo
 og-image.png               imagem de compartilhamento
 ```
+
+A identidade visual usa a logo **Arcos trilíngues**: azul para inglês, laranja
+para espanhol e violeta para coreano ao redor da letra “i”.
 
 As páginas de idioma carregam apenas o arquivo de cards daquele idioma.
 O `cards.json` completo é mantido como cópia de referência e compatibilidade.

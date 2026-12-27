@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="24 24 252 252" role="img" aria-labelledby="title desc">
+  <title id="title">Ikasi — Arcos trilíngues</title>
+  <desc id="desc">Letra i cercada por arcos azul, laranja e violeta, representando inglês, espanhol e coreano.</desc>
+  <rect x="34" y="34" width="232" height="232" rx="60" fill="#0d1915"/>
+  <path d="M87.8 101.4 A79 79 0 0 1 189.5 81.5" fill="none" stroke="#3b93e8" stroke-width="21" stroke-linecap="round"/>
+  <path d="M218.4 110.5 A79 79 0 0 1 189.5 218.5" fill="none" stroke="#f07d3a" stroke-width="21" stroke-linecap="round"/>
+  <path d="M161 228.2 A79 79 0 0 1 74.3 166.4" fill="none" stroke="#9d7cff" stroke-width="21" stroke-linecap="round"/>
+  <circle cx="150" cy="99" r="15" fill="#65e0ae"/>
+  <rect x="135" y="125" width="30" height="84" rx="15" fill="#ecf5f0"/>
+</svg>
