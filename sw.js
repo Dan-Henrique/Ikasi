@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "ikasi-v6-firebase-ativo-2026-12-28";
+const CACHE = "ikasi-v7-atualizacao-imediata-2026-12-28";
 const CORE = [
   "./", "./index.html", "./ingles.html", "./espanhol.html", "./coreano.html", "./privacidade.html",
   "./assets/ikasi.css", "./assets/ikasi-logo.svg", "./assets/common.js", "./assets/firebase-config.js",
@@ -23,6 +23,7 @@ self.addEventListener("fetch", event=>{
   const url = new URL(request.url);
   const firebaseSdk = url.origin === "https://www.gstatic.com" && url.pathname.startsWith("/firebasejs/");
   if(url.origin !== self.location.origin && !firebaseSdk) return;
+  const networkFirst = request.mode === "navigate" || ["document", "script", "style", "worker"].includes(request.destination) || url.pathname.endsWith(".json") || url.pathname.endsWith(".webmanifest");
   event.respondWith(
     caches.match(request).then(cached=>{
       const network = fetch(request).then(response=>{
@@ -32,7 +33,7 @@ self.addEventListener("fetch", event=>{
         }
         return response;
       }).catch(()=>cached);
-      return cached || network;
+      return networkFirst ? network : (cached || network);
     })
   );
 });

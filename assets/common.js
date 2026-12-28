@@ -75,7 +75,18 @@ window.Ikasi = window.Ikasi || {};
 
   if("serviceWorker" in navigator && location.protocol.startsWith("http")){
     window.addEventListener("load",()=>{
-      navigator.serviceWorker.register("./sw.js").catch(()=>{});
+      navigator.serviceWorker.register("./sw.js").then(registration=>{
+        registration.update().catch(()=>{});
+        registration.addEventListener("updatefound",()=>{
+          const worker = registration.installing;
+          if(!worker) return;
+          worker.addEventListener("statechange",()=>{
+            if(worker.state === "installed" && navigator.serviceWorker.controller){
+              toast("Nova versão do Ikasi disponível. Recarregue a página para atualizar.");
+            }
+          });
+        });
+      }).catch(()=>{});
     });
   }
 })();
