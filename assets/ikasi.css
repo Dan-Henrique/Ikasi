@@ -217,5 +217,5 @@ html[data-theme="dark"] .link-button{color:#65e0ae}
 .link-button:hover{text-decoration:underline}
 .btn.danger{background:#b42318;color:#fff}.btn.danger:hover{background:#912018;color:#fff}
 body.auth-locked{overflow:hidden}
-@media(max-width:700px){.account-button{max-width:118px}.account-modal{padding:22px}}
+@media(max-width:700px){.logo img{width:44px;height:44px;filter:saturate(1.25) brightness(1.12)}.top-actions{order:2;width:100%;margin-left:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.top-actions .btn{min-width:0;padding:8px 10px}.top-actions .btn.hidden{display:none!important}.account-button{max-width:none}.account-modal{padding:22px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
