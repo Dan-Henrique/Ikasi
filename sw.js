@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "ikasi-v3-logo-2026-12-27";
+const CACHE = "ikasi-v4-sem-emojis-2026-12-27";
 const CORE = [
   "./", "./index.html", "./ingles.html", "./espanhol.html", "./coreano.html",
   "./assets/ikasi.css", "./assets/ikasi-logo.svg", "./assets/common.js", "./assets/home.js", "./assets/language.js",

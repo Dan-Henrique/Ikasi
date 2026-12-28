@@ -78,7 +78,9 @@ h3{font-size:1.16rem;margin:0 0 8px}
 .section-head{max-width:46rem;margin-bottom:24px}
 .language-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .language-card{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:26px;box-shadow:0 10px 30px rgba(23,48,42,.07);display:flex;flex-direction:column;gap:14px}
-.language-card .flag{font-size:2rem}
+.language-card .lang-code{align-self:flex-start;min-width:54px;padding:7px 12px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:900;letter-spacing:.08em;text-align:center}
+.language-card.en .lang-code{background:#e2efff;color:#155aab}.language-card.es .lang-code{background:#ffe9dc;color:#973c0d}.language-card.ko .lang-code{background:#ebe5ff;color:#593da6}
+html[data-theme="dark"] .language-card.en .lang-code{background:#173653;color:#8fc1ff}html[data-theme="dark"] .language-card.es .lang-code{background:#402416;color:#ffb27d}html[data-theme="dark"] .language-card.ko .lang-code{background:#2d2450;color:#c4b5fd}
 .language-card .example{font-size:1.28rem;font-weight:820;line-height:1.25}
 .language-card .meta{color:var(--muted)}
 .language-card .btn{margin-top:auto}
@@ -88,7 +90,7 @@ h3{font-size:1.16rem;margin:0 0 8px}
 .steps,.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .step,.feature{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px}
 .step .number{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-weight:900;margin-bottom:16px}
-.feature .icon{font-size:1.7rem;margin-bottom:12px}
+.feature .icon{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-size:.95rem;font-weight:900;margin-bottom:12px}
 .sample{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:30px;box-shadow:var(--shadow)}
 .sample .situation{font-size:1.25rem;font-weight:750}
 .sample .answer{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:880;line-height:1.15;color:var(--accent)}

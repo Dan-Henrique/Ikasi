@@ -154,7 +154,7 @@ function renderLevels(){
     return `<button class="level" data-level="${lv}" aria-pressed="${state.level===lv}" type="button">
       <div class="code">${lv}</div><div class="name">${LEVELS[lv].name}</div>
       <div class="desc">${LEVELS[lv].desc}</div>
-      <div class="meta"><span>${p.total} cards</span><span>✓ ${p.known} sei · ↻ ${p.due} para hoje</span></div>
+      <div class="meta"><span>${p.total} cards</span><span>${p.known} sei · ${p.due} para hoje</span></div>
       <div class="bar" aria-hidden="true"><i style="width:${pct}%"></i></div></button>`;
   }).join("");
   document.querySelectorAll(".level").forEach(b=>b.addEventListener("click",()=>{
@@ -216,7 +216,7 @@ function badges(c){
 }
 function favoriteButton(c){
   const fav=favorites.has(c.id);
-  return `<button class="btn ghost small" type="button" data-favorite="${esc(c.id)}" aria-pressed="${fav}">${fav?"★ Favorito":"☆ Favoritar"}</button>`;
+  return `<button class="btn ghost small" type="button" data-favorite="${esc(c.id)}" aria-pressed="${fav}">${fav?"Favorito":"Favoritar"}</button>`;
 }
 function bindCardButtons(card){
   document.querySelectorAll("[data-favorite]").forEach(btn=>btn.addEventListener("click",()=>{
@@ -253,11 +253,11 @@ function showCard(keepRevealed=false){
       front=`${badges(c)}<p class="section-label">O que isso significa?</p><p class="phrase-main">${esc(c.frase)}</p>
         ${c.idioma==="ko"&&c.nota?`<p class="romanization">${esc(c.nota.split("·")[0])}</p>`:""}
         <p class="note">Contexto: ${esc(c.categoria.toLowerCase())}. Tente entender antes de ver a resposta.</p>
-        <div class="card-actions"><button class="btn ghost small" type="button" data-speak="normal">🔊 Ouvir</button>${favoriteButton(c)}</div>`;
+        <div class="card-actions"><button class="btn ghost small" type="button" data-speak="normal">Ouvir</button>${favoriteButton(c)}</div>`;
     }else{
       front=`${badges(c)}<p class="section-label">Escute e tente entender</p><p class="front-text">Ouça a frase sem ler.</p>
         <p class="note">Contexto: ${esc(c.categoria.toLowerCase())}. Você pode ouvir quantas vezes quiser.</p>
-        <div class="card-actions"><button class="btn accent" type="button" data-speak="normal">🔊 Ouvir frase</button>
+        <div class="card-actions"><button class="btn accent" type="button" data-speak="normal">Ouvir frase</button>
         <button class="btn ghost" type="button" data-speak="slow">Ouvir devagar</button>${favoriteButton(c)}</div>`;
     }
     $("cardBox").innerHTML=front;
@@ -274,7 +274,7 @@ function renderBack(c){
     ${c.idioma==="ko"&&c.nota?`<p class="romanization">${esc(c.nota.split("·")[0])}</p>`:""}
     ${c.traducao?`<p class="translation-main">${esc(c.traducao)}</p>`:""}
     <div class="card-actions">
-      <button class="btn ghost small" type="button" data-speak="normal">🔊 Ouvir</button>
+      <button class="btn ghost small" type="button" data-speak="normal">Ouvir</button>
       <button class="btn ghost small" type="button" data-speak="slow">Ouvir devagar</button>
       ${c.dialogo.length?'<button class="btn ghost small" type="button" data-speak="dialogue">Ouvir diálogo</button>':""}
       ${favoriteButton(c)}
@@ -343,8 +343,8 @@ function endSession(){
     : session.review>=Math.ceil(total/2)
       ? "Vale repetir os cards de revisão agora, enquanto eles estão frescos na memória."
       : "Bom ritmo. Os cards marcados para revisar voltarão na data certa.";
-  s.innerHTML=`<h2 tabindex="-1" id="summaryTitle">Sessão concluída 🎉</h2>
-    <div class="nums"><div class="num"><b>${total}</b>estudados</div><div class="num"><b>${session.known}</b>✓ já sei</div><div class="num"><b>${session.review}</b>↻ revisar</div><div class="num"><b>${minutes}</b>min aprox.</div></div>
+  s.innerHTML=`<h2 tabindex="-1" id="summaryTitle">Sessão concluída</h2>
+    <div class="nums"><div class="num"><b>${total}</b>estudados</div><div class="num"><b>${session.known}</b>já sei</div><div class="num"><b>${session.review}</b>revisar</div><div class="num"><b>${minutes}</b>min aprox.</div></div>
     <p>${recommendation}</p>
     ${session.reviewCards.length?`<h3>Para revisar desta sessão</h3><div class="review-list">${session.reviewCards.map(c=>`<div><strong>${esc(c.frase)}</strong><br><span class="note">${esc(c.traducao)} · ${esc(c.nivel)} · ${esc(c.categoria)}</span></div>`).join("")}</div>`:""}
     <div class="row">
@@ -449,7 +449,7 @@ function speakCard(card,kind,button){
   speakingButton=button;
   const original=button.textContent;
   button.dataset.originalText=original;
-  button.textContent="⏹ Parar áudio";
+  button.textContent="Parar áudio";
   button.setAttribute("aria-pressed","true");
   utterance.onend=()=>{resetSpeakButton();};
   utterance.onerror=()=>{resetSpeakButton();Ikasi.toast("Não consegui tocar o áudio. Talvez falte uma voz deste idioma no aparelho.");};
@@ -458,7 +458,7 @@ function speakCard(card,kind,button){
 }
 function resetSpeakButton(){
   if(!speakingButton)return;
-  speakingButton.textContent=speakingButton.dataset.originalText||"🔊 Ouvir";
+  speakingButton.textContent=speakingButton.dataset.originalText||"Ouvir";
   speakingButton.removeAttribute("aria-pressed");
   speakingButton=null;
 }
@@ -483,8 +483,8 @@ function renderSearch(){
     ${badges(c)}<div class="phrase">${esc(c.frase)}</div><div class="translation">${esc(c.traducao)}</div>
     <p class="note">${esc(c.situacao)}</p>
     <div class="card-actions">
-      <button class="btn ghost small" type="button" data-search-speak="${esc(c.id)}">🔊 Ouvir</button>
-      <button class="btn ghost small" type="button" data-search-fav="${esc(c.id)}" aria-pressed="${favorites.has(c.id)}">${favorites.has(c.id)?"★ Favorito":"☆ Favoritar"}</button>
+      <button class="btn ghost small" type="button" data-search-speak="${esc(c.id)}">Ouvir</button>
+      <button class="btn ghost small" type="button" data-search-fav="${esc(c.id)}" aria-pressed="${favorites.has(c.id)}">${favorites.has(c.id)?"Favorito":"Favoritar"}</button>
       <button class="btn accent small" type="button" data-search-study="${esc(c.id)}">Estudar este card</button>
       <button class="btn ghost small" type="button" data-search-report="${esc(c.id)}">Reportar erro</button>
     </div></article>`).join("");
@@ -588,10 +588,10 @@ $("saveManual").addEventListener("click",()=>{
     const i=extraCards.findIndex(c=>c.id===editingId);
     if(i>=0)extraCards[i]=Object.assign({},extraCards[i],{idioma:LANG,nivel:$("fLevel").value,categoria:$("fCat").value,frente,verso,situacao:frente,frase,traducao,explicacao});
     editingId=null;$("cancelEdit").classList.add("hidden");$("manualTitle").textContent="Um card por vez";
-    if(persistExtra())addMsg("Card pessoal <strong>atualizado</strong> ✓",true);
+    if(persistExtra())addMsg("Card pessoal <strong>atualizado</strong>.",true);
   }else{
     extraCards.push(normalize({id:newId(LANG),idioma:LANG,nivel:$("fLevel").value,categoria:$("fCat").value,frente,verso,situacao:frente,frase,traducao,explicacao,pessoal:true}));
-    if(persistExtra())addMsg(`Card <strong>adicionado</strong> ✓ Ele já entra nas sessões de ${LANGS[LANG]} ${$("fLevel").value}.`,true);
+    if(persistExtra())addMsg(`Card <strong>adicionado</strong>. Ele já entra nas sessões de ${LANGS[LANG]} ${$("fLevel").value}.`,true);
   }
   $("fFront").value="";$("fBack").value="";$("fTranslation").value="";$("fExplain").value="";
 });
@@ -651,7 +651,7 @@ $("saveBulk").addEventListener("click",()=>{
   const ignored=incoming.length-fresh.length;
   extraCards.push(...fresh);
   if(persistExtra()){
-    addMsg(`<strong>${fresh.length} card(s) adicionado(s)</strong> ✓${ignored?` ${ignored} ignorado(s) por duplicidade ou falta de frente/verso.`:""}${errors?` ${errors} linha(s) inválida(s) ignorada(s).`:""}`,fresh.length>0);
+    addMsg(`<strong>${fresh.length} card(s) adicionado(s)</strong>.${ignored?` ${ignored} ignorado(s) por duplicidade ou falta de frente/verso.`:""}${errors?` ${errors} linha(s) inválida(s) ignorada(s).`:""}`,fresh.length>0);
     if(fresh.length)$("bulkText").value="";
   }
 });
@@ -714,7 +714,7 @@ $("downloadJson").addEventListener("click",async()=>{
       if(c.pessoal)item.pessoal=true;out.push(item);
     }
     downloadBlob(new Blob([JSON.stringify(out,null,2)],{type:"application/json"}),"cards.json");
-    addMsg("<strong>cards.json baixado</strong> ✓",true);
+    addMsg("<strong>cards.json baixado</strong>.",true);
   }catch(e){addMsg("Não consegui montar o arquivo agora. Confira a conexão e tente de novo.",false);}
 });
 $("exportBackup").addEventListener("click",()=>{
@@ -724,7 +724,7 @@ $("exportBackup").addEventListener("click",()=>{
     theme:document.documentElement.dataset.theme
   };
   downloadBlob(new Blob([JSON.stringify(backup,null,2)],{type:"application/json"}),`ikasi-backup-${todayKey()}.json`);
-  addMsg("<strong>Backup exportado</strong> ✓ Guarde o arquivo em um lugar seguro.",true);
+  addMsg("<strong>Backup exportado</strong>. Guarde o arquivo em um lugar seguro.",true);
 });
 $("importBackupBtn").addEventListener("click",()=>$("importBackupFile").click());
 $("importBackupFile").addEventListener("change",async event=>{
@@ -744,7 +744,7 @@ $("importBackupFile").addEventListener("change",async event=>{
       try{localStorage.setItem("ikasi_theme",data.theme);}catch(e){}
     }
     mergeCards();renderAll();renderResume();
-    addMsg("<strong>Backup importado</strong> ✓ Seu progresso foi restaurado.",true);
+    addMsg("<strong>Backup importado</strong>. Seu progresso foi restaurado.",true);
   }catch(e){addMsg("<strong>Não consegui importar.</strong> Confira se o arquivo é um backup do Ikasi.",false);}
   event.target.value="";
 });
