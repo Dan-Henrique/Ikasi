@@ -20,7 +20,11 @@ window.Ikasi = window.Ikasi || {};
     catch(e){ return fallback; }
   };
   Ikasi.saveJSON = function(key, value){
-    try{ localStorage.setItem(key, JSON.stringify(value)); return true; }
+    try{
+      localStorage.setItem(key, JSON.stringify(value));
+      document.dispatchEvent(new CustomEvent("ikasi:local-data-changed", {detail:{key}}));
+      return true;
+    }
     catch(e){ return false; }
   };
   function syncTheme(){
@@ -37,6 +41,7 @@ window.Ikasi = window.Ikasi || {};
       const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
       document.documentElement.dataset.theme = next;
       try{ localStorage.setItem(THEME_KEY,next); }catch(e){}
+      document.dispatchEvent(new CustomEvent("ikasi:local-data-changed", {detail:{key:THEME_KEY}}));
       syncTheme();
     });
   });

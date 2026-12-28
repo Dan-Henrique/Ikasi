@@ -124,7 +124,7 @@ function streak(){
 function renderAll(){
   const personalHere=extraCards.filter(c=>normalize(c).idioma===LANG).length;
   $("totalInfo").textContent=allCards.length
-    ? `${allCards.length.toLocaleString("pt-BR")} cards de ${LANGS[LANG].toLowerCase()} disponíveis${personalHere?` (${personalHere} pessoais neste navegador)`:""}. Sessões curtas, sem cadastro.`
+    ? `${allCards.length.toLocaleString("pt-BR")} cards de ${LANGS[LANG].toLowerCase()} disponíveis${personalHere?` (${personalHere} pessoais na sua conta)`:""}. Sessões curtas, com progresso sincronizado.`
     : "Nenhum card carregado ainda.";
   renderStats(); renderLevels(); renderCategories(); renderModes(); renderSizes(); updatePoolInfo(); renderPersonal(); renderSearch();
 }
@@ -586,11 +586,11 @@ $("saveManual").addEventListener("click",()=>{
   if(!frente||!frase){addMsg("Preencha a <strong>situação</strong> e a <strong>frase no idioma</strong>.",false);return;}
   if(editingId){
     const i=extraCards.findIndex(c=>c.id===editingId);
-    if(i>=0)extraCards[i]=Object.assign({},extraCards[i],{idioma:LANG,nivel:$("fLevel").value,categoria:$("fCat").value,frente,verso,situacao:frente,frase,traducao,explicacao});
+    if(i>=0)extraCards[i]=Object.assign({},extraCards[i],{idioma:LANG,nivel:$("fLevel").value,categoria:$("fCat").value,frente,verso,situacao:frente,frase,traducao,explicacao,updatedAt:Date.now()});
     editingId=null;$("cancelEdit").classList.add("hidden");$("manualTitle").textContent="Um card por vez";
     if(persistExtra())addMsg("Card pessoal <strong>atualizado</strong>.",true);
   }else{
-    extraCards.push(normalize({id:newId(LANG),idioma:LANG,nivel:$("fLevel").value,categoria:$("fCat").value,frente,verso,situacao:frente,frase,traducao,explicacao,pessoal:true}));
+    extraCards.push(normalize({id:newId(LANG),idioma:LANG,nivel:$("fLevel").value,categoria:$("fCat").value,frente,verso,situacao:frente,frase,traducao,explicacao,pessoal:true,updatedAt:Date.now()}));
     if(persistExtra())addMsg(`Card <strong>adicionado</strong>. Ele já entra nas sessões de ${LANGS[LANG]} ${$("fLevel").value}.`,true);
   }
   $("fFront").value="";$("fBack").value="";$("fTranslation").value="";$("fExplain").value="";
@@ -623,7 +623,7 @@ $("saveBulk").addEventListener("click",()=>{
         categoria:o.categoria||$("fCat").value,frente:o.frente||o.situacao||"",verso:o.verso||"",
         situacao:o.situacao||o.frente||"",frase:o.frase||o.verso||"",traducao:o.traducao||"",
         explicacao:o.explicacao||"",dialogo:o.dialogo||[],tom:o.tom||"neutro",
-        alternativa:o.alternativa||"",nota:o.nota||"",pessoal:true
+        alternativa:o.alternativa||"",nota:o.nota||"",pessoal:true,updatedAt:Number(o.updatedAt||Date.now())
       }));
     }else{
       for(const line of text.split(/\r?\n/)){
@@ -634,7 +634,7 @@ $("saveBulk").addEventListener("click",()=>{
         incoming.push(normalize({
           id:newId((p[4]||LANG).toLowerCase()),frente:p[0],verso:p[1],
           categoria:p[2]||$("fCat").value,nivel:(p[3]||$("fLevel").value).toUpperCase(),
-          idioma:(p[4]||LANG).toLowerCase(),pessoal:true
+          idioma:(p[4]||LANG).toLowerCase(),pessoal:true,updatedAt:Date.now()
         }));
       }
     }
@@ -661,7 +661,7 @@ function renderPersonal(){
   $("deleteAllPersonal").disabled=mine.length===0;
   $("deleteAllNote").textContent=mine.length===0
     ?"O botão fica desativado porque você ainda não tem cards pessoais neste idioma."
-    :"Apaga só os cards pessoais deste idioma neste navegador. Os cards do Ikasi continuam no site.";
+    :"Apaga os cards pessoais deste idioma da sua conta. Os cards do Ikasi continuam no site.";
   $("personalList").innerHTML=mine.length?mine.map(c=>`<div class="personal-item"><div><strong>${esc(c.frente)}</strong><br>
     <span class="note">${esc(c.verso)} · ${esc(c.nivel)} · ${esc(c.categoria)}</span></div>
     <div class="acts"><button class="btn ghost small" data-edit="${esc(c.id)}" type="button">Editar</button>
@@ -685,7 +685,7 @@ function renderPersonal(){
 $("deleteAllPersonal").addEventListener("click",()=>{
   const mine=extraCards.map(normalize).filter(c=>c.idioma===LANG);
   if(!mine.length)return;
-  if(!confirm(`Apagar todos os ${mine.length} cards pessoais de ${LANGS[LANG].toLowerCase()} deste navegador?`))return;
+  if(!confirm(`Apagar todos os ${mine.length} cards pessoais de ${LANGS[LANG].toLowerCase()} da sua conta?`))return;
   extraCards=extraCards.filter(c=>normalize(c).idioma!==LANG);
   if(persistExtra())addMsg("Cards pessoais deste idioma <strong>apagados</strong>.",true);
 });
@@ -700,7 +700,7 @@ function downloadBlob(blob,filename){
   setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
 function updateDownloadInfo(){
-  $("downloadInfo").textContent=`O arquivo público terá os 1.800 cards do Ikasi mais ${extraCards.length} card(s) pessoal(is) deste navegador, sem duplicados. Use isto só se quiser publicar os cards pessoais no site.`;
+  $("downloadInfo").textContent=`O arquivo público terá os 1.800 cards do Ikasi mais ${extraCards.length} card(s) pessoal(is) da sua conta, sem duplicados. Use isto só se quiser publicar os cards pessoais no site.`;
 }
 $("downloadJson").addEventListener("click",async()=>{
   try{
@@ -732,7 +732,7 @@ $("importBackupFile").addEventListener("change",async event=>{
   try{
     const data=JSON.parse(await file.text());
     if(!data||data.app!=="Ikasi"||typeof data.progress!=="object")throw new Error("formato");
-    if(!confirm("Importar este backup vai substituir o progresso, favoritos e cards pessoais atuais deste navegador. Continuar?"))return;
+    if(!confirm("Importar este backup vai substituir o progresso, favoritos e cards pessoais atuais da sua conta. Continuar?"))return;
     progress=data.progress||{};favorites=new Set(Array.isArray(data.favorites)?data.favorites:[]);
     extraCards=Array.isArray(data.personalCards)?data.personalCards:[];
     prefsAll=data.prefs&&typeof data.prefs==="object"?data.prefs:prefsAll;
@@ -742,6 +742,7 @@ $("importBackupFile").addEventListener("change",async event=>{
     if(data.theme==="light"||data.theme==="dark"){
       document.documentElement.dataset.theme=data.theme;
       try{localStorage.setItem("ikasi_theme",data.theme);}catch(e){}
+      document.dispatchEvent(new CustomEvent("ikasi:local-data-changed",{detail:{key:"ikasi_theme"}}));
     }
     mergeCards();renderAll();renderResume();
     addMsg("<strong>Backup importado</strong>. Seu progresso foi restaurado.",true);
@@ -749,19 +750,19 @@ $("importBackupFile").addEventListener("change",async event=>{
   event.target.value="";
 });
 $("resetLangProgress").addEventListener("click",()=>{
-  if(!confirm(`Apagar o progresso de ${LANGS[LANG].toLowerCase()} neste navegador? Os favoritos e cards pessoais serão mantidos.`))return;
+  if(!confirm(`Apagar o progresso de ${LANGS[LANG].toLowerCase()} da sua conta? Os favoritos e cards pessoais serão mantidos.`))return;
   const ids=new Set(allCards.map(c=>c.id));
   for(const id of Object.keys(progress))if(ids.has(id))delete progress[id];
   saveProgress();try{localStorage.removeItem(KEYS.session);}catch(e){}
   renderAll();renderResume();addMsg(`Progresso de ${LANGS[LANG].toLowerCase()} <strong>apagado</strong>.`,true);
 });
 $("resetAllData").addEventListener("click",()=>{
-  if(!confirm("Apagar todos os dados do Ikasi neste navegador? Isso inclui progresso, favoritos, cards pessoais, preferências e sessões em andamento."))return;
+  if(!confirm("Apagar todos os dados de estudo do Ikasi da sua conta? Isso inclui progresso, favoritos, cards pessoais, preferências e sessões em andamento neste aparelho."))return;
   progress={};favorites=new Set();extraCards=[];prefsAll={};activity={dates:{},sessions:0};
   saveProgress();saveFavorites();Ikasi.saveJSON(KEYS.extra,extraCards);
   Ikasi.saveJSON(KEYS.prefs,prefsAll);Ikasi.saveJSON(KEYS.activity,activity);
   for(const lang of Object.keys(LANGS))try{localStorage.removeItem("ikasi_session_"+lang+"_v2");}catch(e){}
-  mergeCards();renderAll();renderResume();addMsg("Todos os dados locais do Ikasi foram <strong>apagados</strong>.",true);
+  mergeCards();renderAll();renderResume();addMsg("Todos os dados de estudo do Ikasi foram <strong>apagados</strong>.",true);
 });
 
 /* ---------- Início ---------- */

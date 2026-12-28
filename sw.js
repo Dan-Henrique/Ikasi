@@ -1,8 +1,9 @@
 "use strict";
-const CACHE = "ikasi-v4-sem-emojis-2026-12-27";
+const CACHE = "ikasi-v6-firebase-ativo-2026-12-28";
 const CORE = [
-  "./", "./index.html", "./ingles.html", "./espanhol.html", "./coreano.html",
-  "./assets/ikasi.css", "./assets/ikasi-logo.svg", "./assets/common.js", "./assets/home.js", "./assets/language.js",
+  "./", "./index.html", "./ingles.html", "./espanhol.html", "./coreano.html", "./privacidade.html",
+  "./assets/ikasi.css", "./assets/ikasi-logo.svg", "./assets/common.js", "./assets/firebase-config.js",
+  "./assets/account.js", "./assets/home.js", "./assets/language.js",
   "./data/cards-en.json", "./data/cards-es.json", "./data/cards-ko.json",
   "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./og-image.png"
 ];
@@ -20,11 +21,12 @@ self.addEventListener("fetch", event=>{
   const request = event.request;
   if(request.method !== "GET") return;
   const url = new URL(request.url);
-  if(url.origin !== self.location.origin) return;
+  const firebaseSdk = url.origin === "https://www.gstatic.com" && url.pathname.startsWith("/firebasejs/");
+  if(url.origin !== self.location.origin && !firebaseSdk) return;
   event.respondWith(
     caches.match(request).then(cached=>{
       const network = fetch(request).then(response=>{
-        if(response && response.ok){
+        if(response && (response.ok || response.type === "opaque")){
           const copy = response.clone();
           caches.open(CACHE).then(cache=>cache.put(request, copy));
         }

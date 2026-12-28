@@ -44,7 +44,7 @@
   if(continueBtn && last){
     const s = stats(last);
     const p = prefs[last] || {};
-    continueBtn.href = LANGS[last].page;
+    continueBtn.href = "./" + LANGS[last].page;
     continueBtn.textContent = s.due
       ? `Revisar ${s.due} de ${LANGS[last].name.toLowerCase()} hoje`
       : `Continuar ${LANGS[last].name.toLowerCase()}${p.level ? " · " + p.level : ""}`;

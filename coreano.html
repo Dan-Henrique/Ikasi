@@ -36,6 +36,7 @@
       <a href="./coreano.html" aria-current="page">Coreano</a>
     </nav>
     <div class="top-actions">
+      <button class="btn ghost small account-button" type="button" data-account>Entrar</button>
       <button class="btn ghost small hidden" type="button" data-install>Instalar</button>
       <button class="btn ghost small" type="button" data-share>Compartilhar</button>
       <button class="btn ghost small" type="button" data-theme-toggle>☀️ Tema claro</button>
@@ -112,7 +113,7 @@
         <p class="note" id="poolInfo" style="margin:0"></p>
         <button class="btn accent" id="startBtn" type="button">Começar a estudar</button>
       </div>
-      <p class="note">Seu progresso fica salvo neste navegador. Para levar a outro aparelho, use “Adicionar cards”, depois “Meus dados” e “Exportar backup”.</p>
+      <p class="note">Seu progresso é sincronizado com sua conta e também fica em cache neste aparelho para uso offline.</p>
     </section>
 
     <section class="panel" aria-labelledby="searchTitle">
@@ -151,12 +152,12 @@
     <div class="footer-grid">
       <div><strong>Ikasi · Coreano</strong><br>600 cards práticos, do A1 ao C2.</div>
       <nav class="main-nav" aria-label="Rodapé">
-        <a href="./index.html">Início</a><a href="./ingles.html">Inglês</a><a href="./espanhol.html">Espanhol</a><a href="./coreano.html">Coreano</a>
+        <a href="./index.html">Início</a><a href="./ingles.html">Inglês</a><a href="./espanhol.html">Espanhol</a><a href="./coreano.html">Coreano</a><a href="./privacidade.html">Privacidade</a>
       </nav>
     </div>
     <details class="more">
       <summary>Detalhes técnicos e privacidade</summary>
-      <p>Esta página carrega só os cards deste idioma e guarda uma cópia no aparelho para uso offline. Progresso, favoritos, preferências e cards pessoais ficam no armazenamento local do navegador. O Ikasi não envia esses dados para servidor. O áudio usa a voz disponível no seu aparelho, por isso a pronúncia pode variar.</p>
+      <p>Esta página carrega só os cards deste idioma e guarda uma cópia no aparelho para uso offline. Depois do login, progresso, favoritos, preferências e cards pessoais são sincronizados no Firebase e também ficam em cache local para uso offline. O áudio usa a voz disponível no seu aparelho, por isso a pronúncia pode variar.</p>
     </details>
   </footer>
 </main>
@@ -167,7 +168,7 @@
       <h2 id="addTitle">Meus cards e dados</h2>
       <button class="btn ghost small" id="closeAdd" type="button">Fechar</button>
     </div>
-    <p class="note">Cards adicionados aqui ficam neste navegador e entram nas suas sessões de Coreano na hora.</p>
+    <p class="note">Cards adicionados aqui ficam salvos na sua conta e entram nas suas sessões de Coreano na hora.</p>
     <div id="addMsg"></div>
     <div class="chips" role="group" aria-label="Opções de cards e dados" style="margin:16px 0">
       <button class="chip" type="button" data-panel="one" aria-pressed="true">Um card</button>
@@ -234,7 +235,7 @@
       <h3 style="margin-top:28px">Apagar dados</h3>
       <div class="row">
         <button class="btn ghost" id="resetLangProgress" type="button">Apagar progresso deste idioma</button>
-        <button class="btn ghost" id="resetAllData" type="button">Apagar todos os dados locais</button>
+        <button class="btn ghost" id="resetAllData" type="button">Apagar todos os dados de estudo</button>
       </div>
       <details class="more">
         <summary>Opção avançada: publicar cards pessoais no site</summary>
@@ -264,6 +265,8 @@
 </div>
 
 <script src="./assets/common.js"></script>
+<script src="./assets/firebase-config.js"></script>
+<script src="./assets/account.js"></script>
 <script src="./assets/language.js"></script>
 </body>
 </html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacidade — Ikasi</title>
+<meta name="description" content="Como o Ikasi usa dados de conta e progresso de estudo.">
+<meta name="theme-color" content="#0d1915">
+<link rel="canonical" href="https://dan-henrique.github.io/Ikasi/privacidade.html">
+<link rel="icon" type="image/svg+xml" href="./assets/ikasi-logo.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="192x192" href="./icons/icon-192.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<script>try{var t=localStorage.getItem("ikasi_theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="./assets/ikasi.css">
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="logo" href="./index.html" aria-label="Ikasi, página inicial"><img src="./assets/ikasi-logo.svg" alt="" width="38" height="38" aria-hidden="true"><span class="logo-word">Ika<span>si</span></span></a>
+    <nav class="main-nav" aria-label="Idiomas">
+      <a href="./index.html">Início</a>
+      <a href="./ingles.html">Inglês</a>
+      <a href="./espanhol.html">Espanhol</a>
+      <a href="./coreano.html">Coreano</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn ghost small account-button" type="button" data-account>Entrar</button>
+      <button class="btn ghost small hidden" type="button" data-install>Instalar</button>
+      <button class="btn ghost small" type="button" data-share>Compartilhar</button>
+      <button class="btn ghost small" type="button" data-theme-toggle>☀️ Tema claro</button>
+    </div>
+  </div>
+</header>
+<main class="wrap" id="conteudo">
+  <section class="section" style="max-width:820px">
+    <p class="eyebrow">Privacidade</p>
+    <h1>Seus dados no Ikasi</h1>
+    <p class="lead">O cadastro existe para salvar e sincronizar seu estudo entre aparelhos.</p>
+
+    <h2>Dados usados</h2>
+    <p>Quando você cria uma conta, o Ikasi usa seu e-mail, nome opcional e um identificador de usuário. Para sincronizar o estudo, também guarda progresso dos cards, revisões, favoritos, atividade, preferências, tema e cards pessoais.</p>
+
+    <h2>Senha</h2>
+    <p>Sua senha não é salva no banco de dados do Ikasi. O login por e-mail/senha e Google é processado pelo Firebase Authentication, serviço do Google.</p>
+
+    <h2>Onde os dados ficam</h2>
+    <p>Os dados da conta e do progresso ficam no Firebase/Google Cloud. Uma cópia também fica no armazenamento local do seu navegador para o Ikasi funcionar offline e carregar mais rápido.</p>
+
+    <h2>Para que servem</h2>
+    <p>Os dados servem apenas para autenticar você, sincronizar seu estudo, manter suas preferências e permitir exportação ou exclusão. O Ikasi não vende dados pessoais.</p>
+
+    <h2>Seus controles</h2>
+    <p>Na tela da conta, você pode exportar seus dados e excluir a conta com o progresso, favoritos e cards pessoais. Também pode apagar o progresso ou todos os dados de estudo nas páginas de idioma.</p>
+
+    <h2>Contato</h2>
+    <p>Para dúvidas ou pedidos sobre dados, use a área de sugestões do projeto no GitHub ou o canal pelo qual você conheceu o Ikasi.</p>
+    <p class="note">Esta página resume o funcionamento do Ikasi e pode ser atualizada quando novos recursos forem adicionados.</p>
+  </section>
+</main>
+<script src="./assets/common.js"></script>
+<script src="./assets/firebase-config.js"></script>
+<script src="./assets/account.js"></script>
+</body>
+</html>

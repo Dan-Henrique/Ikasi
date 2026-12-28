@@ -34,7 +34,8 @@ permite continuar de onde a pessoa parou.
 - Cards pessoais, backup privado do progresso e importação do backup.
 - Tema escuro por padrão, com tema claro opcional.
 - PWA: pode ser instalado na tela inicial e funciona offline depois da primeira visita.
-- Sem cadastro e sem envio de dados pessoais para servidor.
+- Cadastro obrigatório para estudar, com e-mail/senha ou Google via Firebase.
+- Progresso, favoritos, preferências e cards pessoais sincronizados no Firestore.
 
 ## Estrutura de arquivos
 
@@ -47,6 +48,9 @@ assets/ikasi.css           visual compartilhado
 assets/ikasi-logo.svg      logo “Arcos trilíngues”
 assets/common.js           tema, compartilhar, instalação e offline
 assets/home.js             progresso resumido da página inicial
+assets/firebase-config.js   configuração pública do Firebase
+assets/account.js          conta, login e sincronização
+privacidade.html           privacidade e uso dos dados
 assets/language.js         lógica das páginas de idioma
 data/cards-en.json         600 cards de inglês
 data/cards-es.json         600 cards de espanhol
@@ -70,7 +74,8 @@ O `cards.json` completo é mantido como cópia de referência e compatibilidade.
 2. Copie **todos os arquivos e pastas** para a raiz do repositório, substituindo
    os arquivos antigos quando o sistema perguntar.
 3. Confira se `index.html`, `ingles.html`, `espanhol.html`, `coreano.html`,
-   `assets`, `data`, `icons`, `manifest.webmanifest` e `sw.js` ficaram na raiz.
+   `privacidade.html`, `assets`, `data`, `icons`, `manifest.webmanifest` e
+   `sw.js` ficaram na raiz.
 4. No GitHub Desktop, faça commit e depois **Push origin**.
 5. Aguarde o GitHub Pages atualizar e recarregue com **Ctrl+F5**.
 
@@ -123,3 +128,12 @@ apenas para quem quiser publicar cards pessoais no site.
 ```
 
 `idioma`: `en`, `es` ou `ko`. `nivel`: `A1` a `C2`.
+
+## Firebase
+
+O login usa Firebase Authentication (e-mail/senha e Google) e o progresso usa
+Cloud Firestore. As senhas não são salvas no Firestore. O projeto configurado é
+`ikasi-b0f2e`, no plano Spark, com banco Standard `(default)` em São Paulo
+(`southamerica-east1`), domínios `dan-henrique.github.io` e `localhost`
+autorizados e regras de `firebase/firestore.rules` publicadas em 2026-12-28.
+Detalhes em `firebase/PLANO-FIREBASE.md`.

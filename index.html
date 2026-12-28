@@ -13,7 +13,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ikasi — Flashcards de inglês, espanhol e coreano">
-<meta property="og:description" content="1.800 flashcards práticos para brasileiros, do A1 ao C2. Sem cadastro: escolha um idioma e comece.">
+<meta property="og:description" content="1.800 flashcards práticos para brasileiros, do A1 ao C2. Crie sua conta e salve seu progresso entre aparelhos.">
 <meta property="og:url" content="https://dan-henrique.github.io/Ikasi/">
 <meta property="og:image" content="https://dan-henrique.github.io/Ikasi/og-image.png?v=2">
 <meta property="og:image:width" content="1200">
@@ -36,6 +36,7 @@
       <a href="./coreano.html">Coreano</a>
     </nav>
     <div class="top-actions">
+      <button class="btn ghost small account-button" type="button" data-account>Entrar</button>
       <button class="btn ghost small hidden" type="button" data-install>Instalar</button>
       <button class="btn ghost small" type="button" data-share>Compartilhar</button>
       <button class="btn ghost small" type="button" data-theme-toggle>☀️ Tema claro</button>
@@ -56,7 +57,7 @@
       <div class="trust-line" aria-label="Resumo do Ikasi">
         <span class="pill">1.800 cards</span>
         <span class="pill">A1 a C2</span>
-        <span class="pill">Sem cadastro</span>
+        <span class="pill">Progresso sincronizado</span>
         <span class="pill">Funciona offline depois da primeira visita</span>
       </div>
     </div>
@@ -165,14 +166,14 @@
       <article class="feature"><div class="icon" aria-hidden="true">02</div><h3>Três jeitos de estudar</h3><p>Produza a frase, entenda o significado ou treine só a escuta antes de ler a resposta.</p></article>
       <article class="feature"><div class="icon" aria-hidden="true">03</div><h3>Busca e favoritos</h3><p>Encontre uma frase quando precisar e guarde os cards que você quer rever com mais frequência.</p></article>
       <article class="feature"><div class="icon" aria-hidden="true">04</div><h3>Seus próprios cards</h3><p>Adicione frases da sua vida real. Elas entram nas sessões junto com os cards do Ikasi.</p></article>
-      <article class="feature"><div class="icon" aria-hidden="true">05</div><h3>Backup do progresso</h3><p>Exporte progresso, favoritos e cards pessoais para levar a outro aparelho sem criar conta.</p></article>
+      <article class="feature"><div class="icon" aria-hidden="true">05</div><h3>Progresso na sua conta</h3><p>Entre com e-mail/senha ou Google e continue de onde parou em outro aparelho.</p></article>
       <article class="feature"><div class="icon" aria-hidden="true">06</div><h3>Tema escuro e offline</h3><p>Estude à noite sem cansar os olhos e continue mesmo sem internet depois da primeira visita.</p></article>
     </div>
   </section>
 
   <section class="section faq">
     <div class="section-head"><h2>Perguntas frequentes</h2></div>
-    <details><summary>Preciso criar uma conta?</summary><p>Não. É só abrir e estudar. Seu progresso fica salvo neste navegador, e você pode exportar um backup quando quiser trocar de aparelho.</p></details>
+    <details><summary>Preciso criar uma conta?</summary><p>Sim. A apresentação é pública, mas para estudar você entra com e-mail/senha ou Google. Assim, progresso, favoritos e cards pessoais ficam sincronizados entre aparelhos.</p></details>
     <details><summary>Por qual nível devo começar?</summary><p>Se você está começando do zero, vá de A1. Se já consegue se virar em situações simples, experimente A2 ou B1. Nada fica bloqueado, então você pode testar e ajustar.</p></details>
     <details><summary>Posso estudar os três idiomas?</summary><p>Pode. Cada idioma tem página, progresso, favoritos e revisões próprios.</p></details>
     <details><summary>O Ikasi substitui um curso completo?</summary><p>Ele é um complemento prático para ganhar frases úteis e manter contato diário com o idioma. Para fluência completa, combine com conversação, escuta, leitura e estudo de gramática.</p></details>
@@ -183,16 +184,18 @@
     <div class="footer-grid">
       <div><strong>Ikasi</strong><br>Flashcards práticos de inglês, espanhol e coreano para brasileiros.</div>
       <nav class="main-nav" aria-label="Rodapé">
-        <a href="./ingles.html">Inglês</a><a href="./espanhol.html">Espanhol</a><a href="./coreano.html">Coreano</a>
+        <a href="./ingles.html">Inglês</a><a href="./espanhol.html">Espanhol</a><a href="./coreano.html">Coreano</a><a href="./privacidade.html">Privacidade</a>
       </nav>
     </div>
     <details class="more">
       <summary>Detalhes técnicos</summary>
-      <p>Site estático hospedado no GitHub Pages. Os cards de cada idioma são carregados separadamente e ficam em cache para uso offline. Progresso, favoritos e cards pessoais ficam no armazenamento local do navegador; nenhum dado é enviado para servidor pelo Ikasi.</p>
+      <p>Site estático hospedado no GitHub Pages. Os cards de cada idioma são carregados separadamente e ficam em cache para uso offline. Depois do login, progresso, favoritos, preferências e cards pessoais são sincronizados no Firebase e também ficam em cache local para uso offline.</p>
     </details>
   </footer>
 </main>
 <script src="./assets/common.js"></script>
+<script src="./assets/firebase-config.js"></script>
+<script src="./assets/account.js"></script>
 <script src="./assets/home.js"></script>
 </body>
 </html>
