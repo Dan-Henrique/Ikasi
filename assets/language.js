@@ -3,6 +3,25 @@
 const LANG = document.body.dataset.lang || "en";
 const LANGS = {en:"Inglês",es:"Espanhol",ko:"Coreano"};
 const CATEGORIES = ["Conversas do dia a dia","Planos e compromissos","Comida, cafés e compras","Trabalho e mensagens","Ajuda e imprevistos"];
+/* Trilhas por objetivo: seleção transparente sobre os cards oficiais.
+   Quatro trilhas são uma categoria inteira; Viagem e Morar fora juntam
+   cards de várias categorias por palavras-chave na situação/tradução.
+   Cards pessoais não entram nas trilhas oficiais. */
+const TRAILS = [
+  {id:"viagem",name:"Viagem",desc:"Aeroporto, transporte, hotel, direções e se virar numa cidade nova.",
+   keywords:/(aeroporto|estacao|taxi|onibus|trem|metro|hotel|viagem|viajar|voo|passagem|bilhete|mala|bagagem|mapa|perdid|direcao|caminho|endereco|embarque|passeio|ferias|cidade nova|hospedagem|destino|turista|bilheteria)/},
+  {id:"restaurante-compras",name:"Restaurante e compras",desc:"Pedir comida, pagar, provar, trocar e comprar sem travar.",
+   category:"Comida, cafés e compras"},
+  {id:"trabalho",name:"Trabalho",desc:"Reuniões, mensagens, prazos e conversa profissional do dia a dia.",
+   category:"Trabalho e mensagens"},
+  {id:"morar-fora",name:"Morar fora",desc:"Casa, documentos, banco, saúde, serviços e vida prática no país.",
+   keywords:/(morar|aluguel|apartamento|vizinho|bairro|contrato|documento|banco|chave|internet|entrega|encomenda|correio|mudanca|medico|consulta|farmacia|escola|curso|condominio|imobiliaria|encanador|eletricista|conta de luz)/},
+  {id:"conversa",name:"Conversa do dia a dia",desc:"Cumprimentar, contar da rotina, opinar e manter a conversa andando.",
+   category:"Conversas do dia a dia"},
+  {id:"imprevistos",name:"Imprevistos",desc:"Pedir ajuda, explicar problemas e resolver urgências com calma.",
+   category:"Ajuda e imprevistos"}
+];
+const GOAL_TRAILS = {"Viagem":"viagem","Trabalho":"trabalho","Morar fora":"morar-fora","Conversa do dia a dia":"conversa"};
 const LEVELS = {
   A1:{name:"Iniciante",desc:"Necessidades imediatas e pedidos simples."},
   A2:{name:"Básico",desc:"Rotina, horários, compras e assuntos familiares."},
@@ -117,6 +136,11 @@ function maybeAutoStart(){
     if(due.length){startSession(due,`${LANGS[LANG]} · revisar hoje`);return;}
     Ikasi.toast("Nada vencido para revisar agora. Começando uma sessão normal.");
   }
+  if(guided){
+    const prefs=Ikasi.getPrefs?Ikasi.getPrefs():{};
+    const trailId=prefs&&prefs.onboarding?GOAL_TRAILS[prefs.onboarding.goal]:null;
+    if(trailId&&trailCards(trailById(trailId)).length){startTrail(trailId);return;}
+  }
   startSession();
 }
 document.addEventListener("ikasi:auth-state",event=>{
@@ -125,6 +149,63 @@ document.addEventListener("ikasi:auth-state",event=>{
 });
 function cardsFor(level,category){
   return allCards.filter(c=>(!level||c.nivel===level)&&(!category||category==="Todas"||c.categoria===category));
+}
+function plainTrailText(s){return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();}
+function isPersonalCard(c){return Boolean(c.pessoal)||String(c.id||"").startsWith("pessoal-");}
+function trailById(id){return TRAILS.find(t=>t.id===id)||null;}
+function trailCards(trail){
+  if(!trail)return [];
+  return allCards.filter(c=>{
+    if(isPersonalCard(c))return false;
+    if(trail.category)return c.categoria===trail.category;
+    return trail.keywords.test(plainTrailText(c.situacao+" "+c.traducao));
+  });
+}
+function trailStats(trail){
+  const pool=trailCards(trail); let known=0,due=0,studied=0;
+  for(const c of pool){const p=progress[c.id]; if(!p)continue; studied++; if(p.status==="known")known++; if(isDue(c))due++;}
+  return {total:pool.length,known,due,studied};
+}
+function buildTrailQueue(trail){
+  const pool=trailCards(trail);
+  const levelOrder=Object.keys(LEVELS);
+  const due=pool.filter(isDue).sort((a,b)=>(progress[a.id].due||0)-(progress[b.id].due||0));
+  const unseen=pool.filter(c=>!progress[c.id])
+    .sort((a,b)=>levelOrder.indexOf(a.nivel)-levelOrder.indexOf(b.nivel));
+  const later=pool.filter(c=>progress[c.id]&&!isDue(c)).sort((a,b)=>(progress[a.id].due||0)-(progress[b.id].due||0));
+  const seen=new Set(); const queue=[];
+  for(const c of [...due,...unseen,...later]){ if(seen.has(c.id))continue; seen.add(c.id); queue.push(c); }
+  return queue.slice(0,Math.min(state.size,pool.length));
+}
+function startTrail(trailId){
+  const trail=trailById(trailId); if(!trail)return;
+  const queue=buildTrailQueue(trail);
+  if(!queue.length){Ikasi.toast("Não há cards nesta trilha agora.");return;}
+  startSession(queue,`${LANGS[LANG]} · trilha ${trail.name} · ${modeName(state.mode)}`,trail.id);
+}
+function renderTrails(){
+  const wrap=$("trails"); if(!wrap)return;
+  const prefs=Ikasi.getPrefs?Ikasi.getPrefs():prefsAll;
+  const goalTrailId=prefs&&prefs.onboarding?GOAL_TRAILS[prefs.onboarding.goal]:null;
+  const note=$("trailGoalNote");
+  if(note){
+    const goalTrail=trailById(goalTrailId);
+    note.textContent=goalTrail
+      ? `Seu objetivo no início guiado foi “${prefs.onboarding.goal}”: a trilha ${goalTrail.name} está marcada para você.`
+      : "";
+  }
+  wrap.innerHTML=TRAILS.map(trail=>{
+    const s=trailStats(trail);
+    const pct=s.total?Math.round(s.known/s.total*100):0;
+    return `<article class="trail-card${trail.id===goalTrailId?" trail-goal":""}">
+      <h3>${esc(trail.name)}${trail.id===goalTrailId?' <span class="badge accent">Seu objetivo</span>':""}</h3>
+      <p class="note">${esc(trail.desc)}</p>
+      <p class="trail-count">${s.total} cards · ${s.studied} estudados · ${s.known} já sei · ${s.due} para revisar hoje</p>
+      <div class="bar" aria-hidden="true"><i style="width:${pct}%"></i></div>
+      <button class="btn accent" type="button" data-trail="${trail.id}" ${s.total?"":"disabled"}>Estudar a trilha ${esc(trail.name)}</button>
+    </article>`;
+  }).join("");
+  wrap.querySelectorAll("[data-trail]").forEach(btn=>btn.addEventListener("click",()=>startTrail(btn.dataset.trail)));
 }
 function isDue(card){ const p=progress[card.id]; return !!(p&&p.due&&p.due<=Date.now()); }
 function dueCards(){ return allCards.filter(isDue).sort((a,b)=>(progress[a.id].due||0)-(progress[b.id].due||0)); }
@@ -149,7 +230,7 @@ function renderAll(){
   $("totalInfo").textContent=allCards.length
     ? `${allCards.length.toLocaleString("pt-BR")} cards de ${LANGS[LANG].toLowerCase()} disponíveis${personalHere?` (${personalHere} pessoais na sua conta)`:""}. Sessões curtas, com progresso sincronizado.`
     : "Nenhum card carregado ainda.";
-  renderStats(); renderLevels(); renderCategories(); renderModes(); renderSizes(); updatePoolInfo(); renderPersonal(); renderSearch();
+  renderStats(); renderLevels(); renderCategories(); renderModes(); renderSizes(); updatePoolInfo(); renderTrails(); renderPersonal(); renderSearch();
 }
 function renderStats(){
   const s=languageStats(); const today=activity.dates[todayKey()]||0; const goal=Ikasi.dailyGoal?Ikasi.dailyGoal():10;
@@ -166,6 +247,7 @@ function renderStats(){
   $("favoritesBtn").disabled=s.favorites===0;
   $("favoritesBtn").textContent=s.favorites?`Estudar ${Math.min(s.favorites,20)} favoritos`:"Sem favoritos ainda";
   updateQuickStart();
+  if(allCards.length)renderTrails();
 }
 function modeName(mode){ return {say:"Como dizer?",understand:"Entender",listen:"Escutar",type:"Digitar",speak:"Falar"}[mode]||"Como dizer?"; }
 function updateQuickStart(){
@@ -224,10 +306,10 @@ function buildQueue(){
   const later=pool.filter(c=>progress[c.id]&&!isDue(c)).sort((a,b)=>(progress[a.id].due||0)-(progress[b.id].due||0));
   return [...due,...unseen,...later].slice(0,Math.min(state.size,pool.length));
 }
-function startSession(queueOverride,label){
+function startSession(queueOverride,label,trailId){
   const queue=queueOverride||buildQueue();
   if(!queue.length){ Ikasi.toast("Não há cards para esta sessão."); return; }
-  session={queue,idx:0,known:0,review:0,counts:{again:0,hard:0,good:0,easy:0},evaluated:0,requeued:{},attempt:null,reviewCards:[],revealed:false,history:[],label:label||`${LANGS[LANG]} · ${state.level} · ${state.category} · ${modeName(state.mode)}`,startedAt:Date.now()};
+  session={queue,idx:0,known:0,review:0,counts:{again:0,hard:0,good:0,easy:0},evaluated:0,requeued:{},attempt:null,reviewCards:[],revealed:false,history:[],trail:trailId||null,label:label||`${LANGS[LANG]} · ${state.level} · ${state.category} · ${modeName(state.mode)}`,startedAt:Date.now()};
   saveSessionState(); showStudy(); showCard();
 }
 function showStudy(){
@@ -659,7 +741,7 @@ function updateGradeButtons(card){
     if(when)when.textContent=gradeWhenLabel(scheduleFor(progress[card.id]||null,grade));
   });
 }
-window.IkasiLanguageTest={normalizeAnswer,compareAnswer,scheduleFor,gradeWhenLabel,expectedAnswers};
+window.IkasiLanguageTest={normalizeAnswer,compareAnswer,scheduleFor,gradeWhenLabel,expectedAnswers,TRAILS,trailById,trailCards,trailStats,buildTrailQueue,reportSpamState};
 
 function evaluate(grade){
   if(!session||!session.revealed||!GRADES.includes(grade))return;
@@ -737,7 +819,9 @@ function endSession(){
       ? "Vale repetir os cards marcados como Errei ou Difícil agora, enquanto eles estão frescos na memória."
       : "Bom ritmo. Cada card volta na data combinada com a sua avaliação: Errei hoje, Difícil mais cedo, Bom e Fácil mais espaçados.";
   const goal=Ikasi.dailyGoal?Ikasi.dailyGoal():10; const todayCount=activity.dates[todayKey()]||0;
+  const trail=session.trail?trailById(session.trail):null;
   s.innerHTML=`<h2 tabindex="-1" id="summaryTitle">Sessão concluída</h2>
+    ${trail?`<p class="note">Trilha ${esc(trail.name)} · ${esc(modeName(state.mode))}</p>`:""}
     <p class="note">Meta de hoje: ${Math.min(todayCount,goal)} de ${goal} cards${todayCount>=goal?" · meta batida":""} · sequência de ${streak()} dia${streak()===1?"":"s"}.</p>
     <div class="nums"><div class="num"><b>${total}</b>estudados</div><div class="num"><b>${counts.again}</b>errei</div><div class="num"><b>${counts.hard}</b>difícil</div><div class="num"><b>${counts.good}</b>bom</div><div class="num"><b>${counts.easy}</b>fácil</div><div class="num"><b>${minutes}</b>min aprox.</div></div>
     <p>${recommendation}</p>
@@ -749,7 +833,8 @@ function endSession(){
     </div>`;
   const rc=[...session.reviewCards];
   if(rc.length)$("repeatReview").addEventListener("click",()=>startSession(shuffle(rc),`${LANGS[LANG]} · revisão desta sessão`));
-  $("againBtn").addEventListener("click",()=>startSession());
+  const finishedTrail=session.trail;
+  $("againBtn").addEventListener("click",()=>{ if(finishedTrail)startTrail(finishedTrail); else startSession(); });
   $("homeBtn").addEventListener("click",goHome);
   renderAll(); window.scrollTo({top:0,behavior:"smooth"});
   const title=$("summaryTitle"); if(title)title.focus({preventScroll:true});
@@ -765,7 +850,7 @@ function saveSessionState(){
   Ikasi.saveJSON(KEYS.session,{
     ids:session.queue.map(c=>c.id),idx:session.idx,known:session.known,review:session.review,
     counts:session.counts,evaluated:session.evaluated,requeued:session.requeued,
-    reviewIds:session.reviewCards.map(c=>c.id),label:session.label,
+    reviewIds:session.reviewCards.map(c=>c.id),label:session.label,trail:session.trail||null,
     level:state.level,category:state.category,mode:state.mode,size:state.size
   });
 }
@@ -797,7 +882,7 @@ function renderResume(){
     session={queue,idx:saved.idx,known:saved.known||0,review:saved.review||0,counts:savedCounts,
       evaluated:typeof saved.evaluated==="number"?saved.evaluated:(saved.known||0)+(saved.review||0),
       requeued:saved.requeued&&typeof saved.requeued==="object"?saved.requeued:{},attempt:null,
-      reviewCards:(saved.reviewIds||[]).map(id=>byId.get(id)).filter(Boolean),revealed:false,history:[],label:saved.label||LANGS[LANG],startedAt:Date.now()};
+      reviewCards:(saved.reviewIds||[]).map(id=>byId.get(id)).filter(Boolean),revealed:false,history:[],trail:saved.trail&&trailById(saved.trail)?saved.trail:null,label:saved.label||LANGS[LANG],startedAt:Date.now()};
     showStudy(); showCard();
   });
   $("discardBtn").addEventListener("click",()=>{try{localStorage.removeItem(KEYS.session);}catch(e){}renderResume();});
@@ -947,12 +1032,87 @@ $("favOnlyBtn").addEventListener("click",()=>{
   $("favOnlyBtn").textContent=favoritesOnly?"Mostrar todos":"Só favoritos";
   renderSearch();
 });
+const REPORT_LOG_KEY="ikasi_report_log_v1";
+const REPORT_MIN_INTERVAL_MS=60*1000;
+const REPORT_DAILY_LIMIT=10;
+function reportSpamState(now=Date.now()){
+  const log=Ikasi.loadJSON(REPORT_LOG_KEY,{last:0,day:"",count:0});
+  const day=todayKey(new Date(now));
+  const count=log.day===day?Number(log.count||0):0;
+  const waitMs=Math.max(0,REPORT_MIN_INTERVAL_MS-(now-Number(log.last||0)));
+  return {count,waitMs,limit:REPORT_DAILY_LIMIT,blocked:count>=REPORT_DAILY_LIMIT||waitMs>0};
+}
+function registerReportSent(now=Date.now()){
+  const state=reportSpamState(now);
+  Ikasi.saveJSON(REPORT_LOG_KEY,{last:now,day:todayKey(new Date(now)),count:state.count+1});
+}
+function setReportStatus(message,kind){
+  const el=$("reportStatus"); if(!el)return;
+  el.textContent=message||"";
+  el.className="report-status"+(kind?" report-"+kind:"");
+}
 function openReport(card){
   if(!card)return; reportCard=card;
   $("reportCardInfo").innerHTML=`<strong>${esc(card.frase)}</strong><br><span class="note">${esc(card.traducao)} · ${esc(card.nivel)} · ${esc(card.categoria)} · código ${esc(card.id)}</span>`;
   $("reportText").value="";
+  if($("reportType"))$("reportType").value="traducao";
+  setReportStatus("");
+  const send=$("sendReport"); if(send)send.disabled=false;
   updateGithubReport();
   openModal($("reportOverlay"));
+}
+async function sendReport(){
+  if(!reportCard)return;
+  const message=$("reportText").value.trim();
+  if(message.length<3){
+    setReportStatus("Conte rapidinho o que está errado para o relato ajudar de verdade.","error");
+    $("reportText").focus(); return;
+  }
+  if(navigator.onLine===false){
+    setReportStatus("Você está sem internet agora. O relato continua aqui: copie o texto ou tente enviar de novo quando a conexão voltar.","error");
+    return;
+  }
+  const spam=reportSpamState();
+  if(spam.count>=spam.limit){
+    setReportStatus("Você já enviou muitos relatos hoje neste aparelho. Obrigado pela ajuda; amanhã dá para enviar mais, ou copie este relato.","error");
+    return;
+  }
+  if(spam.waitMs>0){
+    setReportStatus(`Espere ${Math.ceil(spam.waitMs/1000)} segundos para enviar outro relato. Isso evita envios repetidos sem querer.`,"error");
+    return;
+  }
+  if(!window.IkasiAccount||typeof IkasiAccount.sendCardReport!=="function"){
+    setReportStatus("O envio direto não está disponível nesta página agora. Copie o relato ou use a sugestão no GitHub.","error");
+    return;
+  }
+  const send=$("sendReport"); if(send)send.disabled=true;
+  setReportStatus("Enviando seu relato…","");
+  try{
+    await IkasiAccount.sendCardReport({
+      cardId:reportCard.id,lang:LANG,phrase:reportCard.frase,translation:reportCard.traducao,
+      level:reportCard.nivel,category:reportCard.categoria,
+      reportType:$("reportType")?$("reportType").value:"outro",
+      message:message.slice(0,1000)
+    });
+    registerReportSent();
+    setReportStatus("Relato enviado. Obrigado por ajudar a melhorar o Ikasi.","success");
+    Ikasi.toast("Relato enviado. Obrigado.");
+    $("reportText").value="";
+    updateGithubReport();
+  }catch(error){
+    const code=error&&error.code?String(error.code):"";
+    if(code==="ikasi/not-signed-in"||code==="ikasi/email-not-verified"){
+      setReportStatus("Para enviar direto, entre na sua conta com o e-mail confirmado. Você também pode copiar o relato.","error");
+    }else if(code.includes("permission-denied")){
+      setReportStatus("O envio direto ainda não foi liberado no servidor do Ikasi. Copie o relato ou use a sugestão no GitHub por enquanto.","error");
+    }else if(code.includes("unavailable")||code.includes("network")){
+      setReportStatus("A conexão falhou no envio. Seu texto continua aqui: tente de novo ou copie o relato.","error");
+    }else{
+      setReportStatus("Não consegui enviar agora. Seu texto continua aqui: tente de novo ou copie o relato.","error");
+    }
+  }finally{
+    if(send)send.disabled=false;
+  }
 }
 function reportBody(){
   const note=$("reportText").value.trim();
@@ -965,6 +1125,7 @@ function updateGithubReport(){
   $("githubReport").href=`https://github.com/dan-henrique/Ikasi/issues/new?title=${title}&body=${body}`;
 }
 $("reportText").addEventListener("input",updateGithubReport);
+if($("sendReport"))$("sendReport").addEventListener("click",sendReport);
 $("copyReport").addEventListener("click",async()=>{
   try{await navigator.clipboard.writeText(reportBody());Ikasi.toast("Relato copiado.");}
   catch(e){$("reportText").select();Ikasi.toast("Selecione e copie o texto do relato.");}

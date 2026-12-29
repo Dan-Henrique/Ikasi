@@ -1,7 +1,7 @@
 "use strict";
-const CACHE = "ikasi-v12-correcao-fase2-2026-12-29";
+const CACHE = "ikasi-v13-fase3-2026-12-29";
 const CORE = [
-  "./", "./index.html", "./ingles.html", "./espanhol.html", "./coreano.html", "./privacidade.html",
+  "./", "./index.html", "./ingles.html", "./espanhol.html", "./coreano.html", "./privacidade.html", "./novidades.html",
   "./assets/ikasi.css", "./assets/ikasi-logo.svg", "./assets/common.js", "./assets/firebase-config.js",
   "./assets/account.js", "./assets/home.js", "./assets/language.js",
   "./data/cards-en.json", "./data/cards-es.json", "./data/cards-ko.json",

@@ -307,3 +307,24 @@ html[data-theme="dark"] .feedback-different{border-color:#ff9d8f;background:#3d1
   .eval button{min-height:58px}
   .mode-grid{grid-template-columns:1fr}
 }
+
+/* Fase 3: trilhas por objetivo, relato direto e novidades */
+.trail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px}
+.trail-card{background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.trail-card h3{margin:0;font-size:1.12rem}
+.trail-card .note{margin:0}
+.trail-card.trail-goal{border-color:var(--accent);background:var(--accent-soft)}
+.trail-count{margin:0;font-weight:780;color:var(--ink)}
+.trail-card .bar{margin-top:0}
+.trail-card .btn{margin-top:auto}
+.report-status{min-height:1.4em;margin:12px 0 0;font-weight:720;color:var(--ink)}
+.report-status.report-success{color:#075f43}
+.report-status.report-error{color:#8f1d13}
+html[data-theme="dark"] .report-status.report-success{color:#8ff0c2}
+html[data-theme="dark"] .report-status.report-error{color:#ffb4a8}
+.news-item h2{font-size:1.35rem}
+.news-item .note{margin-top:0}
+@media(max-width:700px){
+  .trail-grid{grid-template-columns:1fr}
+  .trail-card .btn{width:100%}
+}

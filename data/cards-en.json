@@ -109,7 +109,7 @@
     "situacao": "Você conhece alguém e quer saber o nome dela. Como perguntar?",
     "frase": "What's your name?",
     "traducao": "Qual é o seu nome?",
-    "explicacao": "Pergunta básica e direta; some um sorriso para soar acolhedor.",
+    "explicacao": "Pergunta básica e direta; um sorriso ajuda a soar acolhedor.",
     "dialogo": [
       [
         "What's your name?",
@@ -162,12 +162,12 @@
     "explicacao": "Mostra honestidade sem encerrar a conversa.",
     "dialogo": [
       [
-        "That's okay. We can go slowly.",
-        "Sem problema. Podemos ir devagar."
-      ],
-      [
         "I speak a little English.",
         "Eu falo um pouco de inglês."
+      ],
+      [
+        "That's okay. We can go slowly.",
+        "Sem problema. Podemos ir devagar."
       ]
     ],
     "tom": "neutro",
@@ -209,7 +209,7 @@
     "situacao": "Você termina uma conversa rápida numa loja ou no trabalho. Como se despedir bem?",
     "frase": "Have a nice day!",
     "traducao": "Tenha um bom dia!",
-    "explicacao": "Despedida educada usada a qualquer hora do dia.",
+    "explicacao": "Despedida educada usada durante o dia; à noite, prefira have a nice evening.",
     "dialogo": [
       [
         "Have a nice day!",
@@ -237,12 +237,12 @@
     "explicacao": "Mais caloroso que só thank you.",
     "dialogo": [
       [
-        "You're very welcome.",
-        "De nada, imagina."
-      ],
-      [
         "Thank you so much.",
         "Muito obrigado(a)."
+      ],
+      [
+        "You're very welcome.",
+        "De nada, imagina."
       ]
     ],
     "tom": "educado",
@@ -387,8 +387,8 @@
     "explicacao": "On vacation é a forma americana; no Reino Unido usa-se on holiday.",
     "dialogo": [
       [
-        "How long are you staying?",
-        "Quanto tempo você vai ficar?"
+        "Are you here for work?",
+        "Você está aqui a trabalho?"
       ],
       [
         "I'm here on vacation.",
@@ -1055,14 +1055,14 @@
     "nivel": "A1",
     "categoria": "Comida, cafés e compras",
     "frente": "Você quer saber se a loja aceita cartão. Como perguntar?",
-    "verso": "Can I pay by card? — Posso pagar com cartão?",
+    "verso": "Can I pay with a card? — Posso pagar com cartão?",
     "situacao": "Você quer saber se a loja aceita cartão. Como perguntar?",
-    "frase": "Can I pay by card?",
+    "frase": "Can I pay with a card?",
     "traducao": "Posso pagar com cartão?",
-    "explicacao": "By card indica a forma de pagamento.",
+    "explicacao": "With a card indica a forma de pagamento.",
     "dialogo": [
       [
-        "Can I pay by card?",
+        "Can I pay with a card?",
         "Posso pagar com cartão?"
       ],
       [
@@ -1866,8 +1866,8 @@
         "É bom trabalhar com você."
       ],
       [
-        "You too!",
-        "Você também!"
+        "Same here!",
+        "Igualmente!"
       ]
     ],
     "tom": "neutro",
@@ -2555,10 +2555,10 @@
     "nivel": "A2",
     "categoria": "Conversas do dia a dia",
     "frente": "Alguém fez uma sugestão e você concorda. Como responder?",
-    "verso": "Sounds good to me. — Para mim, parece bom.",
+    "verso": "Sounds good to me. — Por mim, pode ser.",
     "situacao": "Alguém fez uma sugestão e você concorda. Como responder?",
     "frase": "Sounds good to me.",
-    "traducao": "Para mim, parece bom.",
+    "traducao": "Por mim, pode ser.",
     "explicacao": "Forma natural de aprovar um plano ou ideia.",
     "dialogo": [
       [
@@ -2567,7 +2567,7 @@
       ],
       [
         "Sounds good to me.",
-        "Para mim, parece bom."
+        "Por mim, pode ser."
       ]
     ],
     "tom": "neutro",
@@ -2880,10 +2880,10 @@
     "nivel": "A2",
     "categoria": "Conversas do dia a dia",
     "frente": "Alguém conta uma notícia ruim, como uma doença na família. Como reagir com empatia?",
-    "verso": "Sorry to hear that. — Sinto muito ouvir isso.",
+    "verso": "Sorry to hear that. — Sinto muito saber disso.",
     "situacao": "Alguém conta uma notícia ruim, como uma doença na família. Como reagir com empatia?",
     "frase": "Sorry to hear that.",
-    "traducao": "Sinto muito ouvir isso.",
+    "traducao": "Sinto muito saber disso.",
     "explicacao": "Resposta de solidariedade muito comum.",
     "dialogo": [
       [
@@ -2892,7 +2892,7 @@
       ],
       [
         "Sorry to hear that.",
-        "Sinto muito ouvir isso."
+        "Sinto muito saber disso."
       ]
     ],
     "tom": "educado",
@@ -3091,8 +3091,8 @@
         "Não posso ir hoje à noite. Surgiu um imprevisto."
       ],
       [
-        "Something came up.",
-        "Surgiu um imprevisto."
+        "No problem. Hope everything's okay.",
+        "Sem problema. Espero que esteja tudo bem."
       ]
     ],
     "tom": "neutro",
@@ -3480,10 +3480,10 @@
     "nivel": "A2",
     "categoria": "Planos e compromissos",
     "frente": "Você está animado com um plano futuro já marcado. Como expressar?",
-    "verso": "I'm looking forward to it. — Estou ansioso por isso. / Mal posso esperar.",
+    "verso": "I'm looking forward to it. — Estou animado(a) com isso. / Mal posso esperar.",
     "situacao": "Você está animado com um plano futuro já marcado. Como expressar?",
     "frase": "I'm looking forward to it.",
-    "traducao": "Estou ansioso por isso. / Mal posso esperar.",
+    "traducao": "Estou animado(a) com isso. / Mal posso esperar.",
     "explicacao": "Look forward to + substantivo ou verbo com -ing.",
     "dialogo": [
       [
@@ -3492,7 +3492,7 @@
       ],
       [
         "I'm looking forward to it.",
-        "Estou ansioso por isso. / Mal posso esperar."
+        "Estou animado(a) com isso. / Mal posso esperar."
       ]
     ],
     "tom": "neutro",
@@ -4330,15 +4330,15 @@
     "nivel": "A2",
     "categoria": "Trabalho e mensagens",
     "frente": "Seu computador travou e você pede ajuda ao suporte. Como explicar?",
-    "verso": "I'm having trouble with my computer. — Estou tendo problema com meu computador.",
+    "verso": "I'm having trouble with my computer. — Estou com um problema no computador.",
     "situacao": "Seu computador travou e você pede ajuda ao suporte. Como explicar?",
     "frase": "I'm having trouble with my computer.",
-    "traducao": "Estou tendo problema com meu computador.",
+    "traducao": "Estou com um problema no computador.",
     "explicacao": "Having trouble with é ter dificuldade com algo.",
     "dialogo": [
       [
         "I'm having trouble with my computer.",
-        "Estou tendo problema com meu computador."
+        "Estou com um problema no computador."
       ],
       [
         "What seems to be the problem?",
@@ -4359,7 +4359,7 @@
     "situacao": "Você avisa a equipe que a reunião não vai acontecer. Como avisar?",
     "frase": "The meeting was canceled.",
     "traducao": "A reunião foi cancelada.",
-    "explicacao": "Was canceled indica que outra pessoa cancelou.",
+    "explicacao": "Was canceled é a passiva: a reunião foi cancelada, sem dizer quem cancelou.",
     "dialogo": [
       [
         "The meeting was canceled.",
@@ -4505,15 +4505,15 @@
     "nivel": "A2",
     "categoria": "Ajuda e imprevistos",
     "frente": "Você está carregando caixas pesadas e pede ajuda. Como pedir?",
-    "verso": "Can you give me a hand? — Você pode me dar uma ajuda?",
+    "verso": "Can you give me a hand? — Você pode me dar uma mão?",
     "situacao": "Você está carregando caixas pesadas e pede ajuda. Como pedir?",
     "frase": "Can you give me a hand?",
-    "traducao": "Você pode me dar uma ajuda?",
+    "traducao": "Você pode me dar uma mão?",
     "explicacao": "Give me a hand é dar uma mão, ajudar fisicamente ou em geral.",
     "dialogo": [
       [
         "Can you give me a hand?",
-        "Você pode me dar uma ajuda?"
+        "Você pode me dar uma mão?"
       ],
       [
         "Sure, what do you need?",
@@ -4530,15 +4530,15 @@
     "nivel": "A2",
     "categoria": "Ajuda e imprevistos",
     "frente": "A pessoa falou rápido e você não pegou o que ela disse. Como pedir para repetir?",
-    "verso": "I didn't catch that. — Não entendi o que você falou.",
+    "verso": "I didn't catch that. — Não peguei o que você disse.",
     "situacao": "A pessoa falou rápido e você não pegou o que ela disse. Como pedir para repetir?",
     "frase": "I didn't catch that.",
-    "traducao": "Não entendi o que você falou.",
+    "traducao": "Não peguei o que você disse.",
     "explicacao": "Catch aqui é captar o que foi dito.",
     "dialogo": [
       [
         "I didn't catch that.",
-        "Não entendi o que você falou."
+        "Não peguei o que você disse."
       ],
       [
         "Sorry. I said the train leaves at five.",
@@ -4580,15 +4580,15 @@
     "nivel": "A2",
     "categoria": "Ajuda e imprevistos",
     "frente": "Você saiu de casa e esqueceu a chave dentro. Como explicar o problema?",
-    "verso": "I locked myself out. — Fiquei trancado para fora.",
+    "verso": "I locked myself out. — Fiquei trancado(a) do lado de fora.",
     "situacao": "Você saiu de casa e esqueceu a chave dentro. Como explicar o problema?",
     "frase": "I locked myself out.",
-    "traducao": "Fiquei trancado para fora.",
+    "traducao": "Fiquei trancado(a) do lado de fora.",
     "explicacao": "Locked myself out é trancar-se para fora sem querer.",
     "dialogo": [
       [
         "I locked myself out.",
-        "Fiquei trancado para fora."
+        "Fiquei trancado(a) do lado de fora."
       ],
       [
         "Do you have a spare key?",

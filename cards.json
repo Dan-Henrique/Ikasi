@@ -109,7 +109,7 @@
     "situacao": "Você conhece alguém e quer saber o nome dela. Como perguntar?",
     "frase": "What's your name?",
     "traducao": "Qual é o seu nome?",
-    "explicacao": "Pergunta básica e direta; some um sorriso para soar acolhedor.",
+    "explicacao": "Pergunta básica e direta; um sorriso ajuda a soar acolhedor.",
     "dialogo": [
       [
         "What's your name?",
@@ -162,12 +162,12 @@
     "explicacao": "Mostra honestidade sem encerrar a conversa.",
     "dialogo": [
       [
-        "That's okay. We can go slowly.",
-        "Sem problema. Podemos ir devagar."
-      ],
-      [
         "I speak a little English.",
         "Eu falo um pouco de inglês."
+      ],
+      [
+        "That's okay. We can go slowly.",
+        "Sem problema. Podemos ir devagar."
       ]
     ],
     "tom": "neutro",
@@ -209,7 +209,7 @@
     "situacao": "Você termina uma conversa rápida numa loja ou no trabalho. Como se despedir bem?",
     "frase": "Have a nice day!",
     "traducao": "Tenha um bom dia!",
-    "explicacao": "Despedida educada usada a qualquer hora do dia.",
+    "explicacao": "Despedida educada usada durante o dia; à noite, prefira have a nice evening.",
     "dialogo": [
       [
         "Have a nice day!",
@@ -237,12 +237,12 @@
     "explicacao": "Mais caloroso que só thank you.",
     "dialogo": [
       [
-        "You're very welcome.",
-        "De nada, imagina."
-      ],
-      [
         "Thank you so much.",
         "Muito obrigado(a)."
+      ],
+      [
+        "You're very welcome.",
+        "De nada, imagina."
       ]
     ],
     "tom": "educado",
@@ -387,8 +387,8 @@
     "explicacao": "On vacation é a forma americana; no Reino Unido usa-se on holiday.",
     "dialogo": [
       [
-        "How long are you staying?",
-        "Quanto tempo você vai ficar?"
+        "Are you here for work?",
+        "Você está aqui a trabalho?"
       ],
       [
         "I'm here on vacation.",
@@ -1055,14 +1055,14 @@
     "nivel": "A1",
     "categoria": "Comida, cafés e compras",
     "frente": "Você quer saber se a loja aceita cartão. Como perguntar?",
-    "verso": "Can I pay by card? — Posso pagar com cartão?",
+    "verso": "Can I pay with a card? — Posso pagar com cartão?",
     "situacao": "Você quer saber se a loja aceita cartão. Como perguntar?",
-    "frase": "Can I pay by card?",
+    "frase": "Can I pay with a card?",
     "traducao": "Posso pagar com cartão?",
-    "explicacao": "By card indica a forma de pagamento.",
+    "explicacao": "With a card indica a forma de pagamento.",
     "dialogo": [
       [
-        "Can I pay by card?",
+        "Can I pay with a card?",
         "Posso pagar com cartão?"
       ],
       [
@@ -1866,8 +1866,8 @@
         "É bom trabalhar com você."
       ],
       [
-        "You too!",
-        "Você também!"
+        "Same here!",
+        "Igualmente!"
       ]
     ],
     "tom": "neutro",
@@ -2555,10 +2555,10 @@
     "nivel": "A2",
     "categoria": "Conversas do dia a dia",
     "frente": "Alguém fez uma sugestão e você concorda. Como responder?",
-    "verso": "Sounds good to me. — Para mim, parece bom.",
+    "verso": "Sounds good to me. — Por mim, pode ser.",
     "situacao": "Alguém fez uma sugestão e você concorda. Como responder?",
     "frase": "Sounds good to me.",
-    "traducao": "Para mim, parece bom.",
+    "traducao": "Por mim, pode ser.",
     "explicacao": "Forma natural de aprovar um plano ou ideia.",
     "dialogo": [
       [
@@ -2567,7 +2567,7 @@
       ],
       [
         "Sounds good to me.",
-        "Para mim, parece bom."
+        "Por mim, pode ser."
       ]
     ],
     "tom": "neutro",
@@ -2880,10 +2880,10 @@
     "nivel": "A2",
     "categoria": "Conversas do dia a dia",
     "frente": "Alguém conta uma notícia ruim, como uma doença na família. Como reagir com empatia?",
-    "verso": "Sorry to hear that. — Sinto muito ouvir isso.",
+    "verso": "Sorry to hear that. — Sinto muito saber disso.",
     "situacao": "Alguém conta uma notícia ruim, como uma doença na família. Como reagir com empatia?",
     "frase": "Sorry to hear that.",
-    "traducao": "Sinto muito ouvir isso.",
+    "traducao": "Sinto muito saber disso.",
     "explicacao": "Resposta de solidariedade muito comum.",
     "dialogo": [
       [
@@ -2892,7 +2892,7 @@
       ],
       [
         "Sorry to hear that.",
-        "Sinto muito ouvir isso."
+        "Sinto muito saber disso."
       ]
     ],
     "tom": "educado",
@@ -3091,8 +3091,8 @@
         "Não posso ir hoje à noite. Surgiu um imprevisto."
       ],
       [
-        "Something came up.",
-        "Surgiu um imprevisto."
+        "No problem. Hope everything's okay.",
+        "Sem problema. Espero que esteja tudo bem."
       ]
     ],
     "tom": "neutro",
@@ -3480,10 +3480,10 @@
     "nivel": "A2",
     "categoria": "Planos e compromissos",
     "frente": "Você está animado com um plano futuro já marcado. Como expressar?",
-    "verso": "I'm looking forward to it. — Estou ansioso por isso. / Mal posso esperar.",
+    "verso": "I'm looking forward to it. — Estou animado(a) com isso. / Mal posso esperar.",
     "situacao": "Você está animado com um plano futuro já marcado. Como expressar?",
     "frase": "I'm looking forward to it.",
-    "traducao": "Estou ansioso por isso. / Mal posso esperar.",
+    "traducao": "Estou animado(a) com isso. / Mal posso esperar.",
     "explicacao": "Look forward to + substantivo ou verbo com -ing.",
     "dialogo": [
       [
@@ -3492,7 +3492,7 @@
       ],
       [
         "I'm looking forward to it.",
-        "Estou ansioso por isso. / Mal posso esperar."
+        "Estou animado(a) com isso. / Mal posso esperar."
       ]
     ],
     "tom": "neutro",
@@ -4330,15 +4330,15 @@
     "nivel": "A2",
     "categoria": "Trabalho e mensagens",
     "frente": "Seu computador travou e você pede ajuda ao suporte. Como explicar?",
-    "verso": "I'm having trouble with my computer. — Estou tendo problema com meu computador.",
+    "verso": "I'm having trouble with my computer. — Estou com um problema no computador.",
     "situacao": "Seu computador travou e você pede ajuda ao suporte. Como explicar?",
     "frase": "I'm having trouble with my computer.",
-    "traducao": "Estou tendo problema com meu computador.",
+    "traducao": "Estou com um problema no computador.",
     "explicacao": "Having trouble with é ter dificuldade com algo.",
     "dialogo": [
       [
         "I'm having trouble with my computer.",
-        "Estou tendo problema com meu computador."
+        "Estou com um problema no computador."
       ],
       [
         "What seems to be the problem?",
@@ -4359,7 +4359,7 @@
     "situacao": "Você avisa a equipe que a reunião não vai acontecer. Como avisar?",
     "frase": "The meeting was canceled.",
     "traducao": "A reunião foi cancelada.",
-    "explicacao": "Was canceled indica que outra pessoa cancelou.",
+    "explicacao": "Was canceled é a passiva: a reunião foi cancelada, sem dizer quem cancelou.",
     "dialogo": [
       [
         "The meeting was canceled.",
@@ -4505,15 +4505,15 @@
     "nivel": "A2",
     "categoria": "Ajuda e imprevistos",
     "frente": "Você está carregando caixas pesadas e pede ajuda. Como pedir?",
-    "verso": "Can you give me a hand? — Você pode me dar uma ajuda?",
+    "verso": "Can you give me a hand? — Você pode me dar uma mão?",
     "situacao": "Você está carregando caixas pesadas e pede ajuda. Como pedir?",
     "frase": "Can you give me a hand?",
-    "traducao": "Você pode me dar uma ajuda?",
+    "traducao": "Você pode me dar uma mão?",
     "explicacao": "Give me a hand é dar uma mão, ajudar fisicamente ou em geral.",
     "dialogo": [
       [
         "Can you give me a hand?",
-        "Você pode me dar uma ajuda?"
+        "Você pode me dar uma mão?"
       ],
       [
         "Sure, what do you need?",
@@ -4530,15 +4530,15 @@
     "nivel": "A2",
     "categoria": "Ajuda e imprevistos",
     "frente": "A pessoa falou rápido e você não pegou o que ela disse. Como pedir para repetir?",
-    "verso": "I didn't catch that. — Não entendi o que você falou.",
+    "verso": "I didn't catch that. — Não peguei o que você disse.",
     "situacao": "A pessoa falou rápido e você não pegou o que ela disse. Como pedir para repetir?",
     "frase": "I didn't catch that.",
-    "traducao": "Não entendi o que você falou.",
+    "traducao": "Não peguei o que você disse.",
     "explicacao": "Catch aqui é captar o que foi dito.",
     "dialogo": [
       [
         "I didn't catch that.",
-        "Não entendi o que você falou."
+        "Não peguei o que você disse."
       ],
       [
         "Sorry. I said the train leaves at five.",
@@ -4580,15 +4580,15 @@
     "nivel": "A2",
     "categoria": "Ajuda e imprevistos",
     "frente": "Você saiu de casa e esqueceu a chave dentro. Como explicar o problema?",
-    "verso": "I locked myself out. — Fiquei trancado para fora.",
+    "verso": "I locked myself out. — Fiquei trancado(a) do lado de fora.",
     "situacao": "Você saiu de casa e esqueceu a chave dentro. Como explicar o problema?",
     "frase": "I locked myself out.",
-    "traducao": "Fiquei trancado para fora.",
+    "traducao": "Fiquei trancado(a) do lado de fora.",
     "explicacao": "Locked myself out é trancar-se para fora sem querer.",
     "dialogo": [
       [
         "I locked myself out.",
-        "Fiquei trancado para fora."
+        "Fiquei trancado(a) do lado de fora."
       ],
       [
         "Do you have a spare key?",
@@ -15016,8 +15016,8 @@
         "Oi, meu nome é Ana e sou do Brasil."
       ],
       [
-        "Hola, mucho gusto. Yo soy Ana.",
-        "Oi, muito prazer. Eu sou a Ana."
+        "Hola, mucho gusto. Yo soy Carlos.",
+        "Oi, muito prazer. Eu sou o Carlos."
       ]
     ],
     "tom": "informal",
@@ -15030,9 +15030,9 @@
     "nivel": "A1",
     "categoria": "Conversas do dia a dia",
     "frente": "Alguém pergunta de onde você é e você quer responder onde mora. O que você diz?",
-    "verso": "Soy de Brasil y vivo en São Paulo. — Sou do Brasil e moro em São Paulo.",
+    "verso": "Soy de Brasil y vivo en San Pablo. — Sou do Brasil e moro em São Paulo.",
     "situacao": "Alguém pergunta de onde você é e você quer responder onde mora. O que você diz?",
-    "frase": "Soy de Brasil y vivo en São Paulo.",
+    "frase": "Soy de Brasil y vivo en San Pablo.",
     "traducao": "Sou do Brasil e moro em São Paulo.",
     "explicacao": "Use para falar sua origem e onde você mora.",
     "dialogo": [
@@ -15041,7 +15041,7 @@
         "De onde você é?"
       ],
       [
-        "Soy de Brasil y vivo en São Paulo.",
+        "Soy de Brasil y vivo en San Pablo.",
         "Sou do Brasil e moro em São Paulo."
       ]
     ],
@@ -15492,7 +15492,7 @@
       ],
       [
         "Muy bien, gracias. ¿Y usted?",
-        "Muito bem, obrigado. E o senhor?"
+        "Muito bem, obrigado. E você?"
       ]
     ],
     "tom": "educado",
@@ -15867,7 +15867,7 @@
       ],
       [
         "Entonces nos acostamos temprano hoy.",
-        "Então dormimos cedo hoje."
+        "Então vamos dormir cedo hoje."
       ]
     ],
     "tom": "neutro",
@@ -16042,7 +16042,7 @@
       ],
       [
         "Enseguida se la traigo.",
-        "Já trago para o senhor."
+        "Já trago."
       ]
     ],
     "tom": "educado",
@@ -17059,7 +17059,7 @@
     "situacao": "Você se perdeu e quer chegar ao centro. O que você diz?",
     "frase": "Me perdí. ¿Cómo llego al centro?",
     "traducao": "Me perdi. Como chego ao centro?",
-    "explicacao": "Cuadra é quarteirão em grande parte da América Latina.",
+    "explicacao": "Me perdí é 'me perdi'; ¿cómo llego a...? pede o caminho até um lugar.",
     "dialogo": [
       [
         "Me perdí. ¿Cómo llego al centro?",
@@ -17504,9 +17504,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Conversas do dia a dia",
-    "frente": "Você encontra um amigo no fim do dia e quer saber como foi o dia dele?",
+    "frente": "Você encontra um amigo no fim do dia e quer saber como foi o dia dele. Como você pergunta?",
     "verso": "¿Qué tal tu día? — Como foi o seu dia?",
-    "situacao": "Você encontra um amigo no fim do dia e quer saber como foi o dia dele?",
+    "situacao": "Você encontra um amigo no fim do dia e quer saber como foi o dia dele. Como você pergunta?",
     "frase": "¿Qué tal tu día?",
     "traducao": "Como foi o seu dia?",
     "explicacao": "Forma simples e natural de puxar conversa com alguém conhecido.",
@@ -17529,9 +17529,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Conversas do dia a dia",
-    "frente": "Você reencontra uma amiga depois de meses sem se verem?",
+    "frente": "Você reencontra uma amiga depois de meses sem se verem. O que você diz?",
     "verso": "Hace mucho que no nos vemos. — Faz muito tempo que não nos vemos.",
-    "situacao": "Você reencontra uma amiga depois de meses sem se verem?",
+    "situacao": "Você reencontra uma amiga depois de meses sem se verem. O que você diz?",
     "frase": "Hace mucho que no nos vemos.",
     "traducao": "Faz muito tempo que não nos vemos.",
     "explicacao": "Use ao reencontrar alguém depois de um bom tempo.",
@@ -17554,9 +17554,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Conversas do dia a dia",
-    "frente": "Você quer saber a rotina matinal de um colega?",
+    "frente": "Você quer saber a rotina matinal de um colega. Como você pergunta?",
     "verso": "¿A qué hora te despiertas normalmente? — A que horas você acorda normalmente?",
-    "situacao": "Você quer saber a rotina matinal de um colega?",
+    "situacao": "Você quer saber a rotina matinal de um colega. Como você pergunta?",
     "frase": "¿A qué hora te despiertas normalmente?",
     "traducao": "A que horas você acorda normalmente?",
     "explicacao": "Pergunta típica sobre rotina, com o verbo reflexivo despertarse.",
@@ -17579,9 +17579,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Conversas do dia a dia",
-    "frente": "Você quer saber o que a pessoa costuma fazer no fim de semana?",
+    "frente": "Você quer saber o que a pessoa costuma fazer no fim de semana. Como você pergunta?",
     "verso": "¿Qué haces los fines de semana? — O que você faz nos fins de semana?",
-    "situacao": "Você quer saber o que a pessoa costuma fazer no fim de semana?",
+    "situacao": "Você quer saber o que a pessoa costuma fazer no fim de semana. Como você pergunta?",
     "frase": "¿Qué haces los fines de semana?",
     "traducao": "O que você faz nos fins de semana?",
     "explicacao": "Use para falar de hábitos e lazer com alguém conhecido.",
@@ -17604,9 +17604,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Conversas do dia a dia",
-    "frente": "Você está sem energia depois de um dia longo e quer explicar isso?",
+    "frente": "Você está sem energia depois de um dia longo e quer explicar isso. O que você diz?",
     "verso": "Hoy estoy un poco cansado. — Hoje estou um pouco cansado.",
-    "situacao": "Você está sem energia depois de um dia longo e quer explicar isso?",
+    "situacao": "Você está sem energia depois de um dia longo e quer explicar isso. O que você diz?",
     "frase": "Hoy estoy un poco cansado.",
     "traducao": "Hoje estou um pouco cansado.",
     "explicacao": "Use estar para um estado temporário, não uma característica permanente.",
@@ -17629,9 +17629,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Conversas do dia a dia",
-    "frente": "Você conta o que fez ontem com a família?",
+    "frente": "Você conta o que fez ontem com a família. O que você diz?",
     "verso": "Ayer fui al parque con mi familia. — Ontem fui ao parque com a minha família.",
-    "situacao": "Você conta o que fez ontem com a família?",
+    "situacao": "Você conta o que fez ontem com a família. O que você diz?",
     "frase": "Ayer fui al parque con mi familia.",
     "traducao": "Ontem fui ao parque com a minha família.",
     "explicacao": "Use o passado simples para contar algo terminado ontem.",
@@ -17642,7 +17642,7 @@
       ],
       [
         "¡Qué bueno! ¿Hacía buen tiempo?",
-        "Que bom! Estava fazendo tempo bom?"
+        "Que bom! O tempo estava bom?"
       ]
     ],
     "tom": "neutro",
@@ -17654,9 +17654,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Conversas do dia a dia",
-    "frente": "Você quer saber se a pessoa gosta de morar na cidade dela?",
+    "frente": "Você quer saber se a pessoa gosta de morar na cidade dela. Como você pergunta?",
     "verso": "¿Te gusta vivir en esta ciudad? — Você gosta de morar nesta cidade?",
-    "situacao": "Você quer saber se a pessoa gosta de morar na cidade dela?",
+    "situacao": "Você quer saber se a pessoa gosta de morar na cidade dela. Como você pergunta?",
     "frase": "¿Te gusta vivir en esta ciudad?",
     "traducao": "Você gosta de morar nesta cidade?",
     "explicacao": "Com gustar, a estrutura é te gusta + infinitivo.",
@@ -17679,9 +17679,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Conversas do dia a dia",
-    "frente": "Você descreve seu bairro para um amigo que não conhece?",
+    "frente": "Você descreve seu bairro para um amigo que não conhece. O que você diz?",
     "verso": "Mi barrio es tranquilo, pero está lejos del centro. — Meu bairro é tranquilo, mas fica longe do centro.",
-    "situacao": "Você descreve seu bairro para um amigo que não conhece?",
+    "situacao": "Você descreve seu bairro para um amigo que não conhece. O que você diz?",
     "frase": "Mi barrio es tranquilo, pero está lejos del centro.",
     "traducao": "Meu bairro é tranquilo, mas fica longe do centro.",
     "explicacao": "Use para descrever onde mora e contrastar com pero.",
@@ -17704,9 +17704,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Conversas do dia a dia",
-    "frente": "Você quer conhecer melhor a família de um colega?",
+    "frente": "Você quer conhecer melhor a família de um colega. Como você pergunta?",
     "verso": "¿Cuántos hermanos tienes? — Quantos irmãos você tem?",
-    "situacao": "Você quer conhecer melhor a família de um colega?",
+    "situacao": "Você quer conhecer melhor a família de um colega. Como você pergunta?",
     "frase": "¿Cuántos hermanos tienes?",
     "traducao": "Quantos irmãos você tem?",
     "explicacao": "Pergunta comum para conhecer a família de alguém.",
@@ -17729,9 +17729,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Conversas do dia a dia",
-    "frente": "Você quer saber onde a pessoa aprendeu espanhol?",
+    "frente": "Você quer saber onde a pessoa aprendeu espanhol. Como você pergunta?",
     "verso": "¿Dónde aprendiste español? — Onde você aprendeu espanhol?",
-    "situacao": "Você quer saber onde a pessoa aprendeu espanhol?",
+    "situacao": "Você quer saber onde a pessoa aprendeu espanhol. Como você pergunta?",
     "frase": "¿Dónde aprendiste español?",
     "traducao": "Onde você aprendeu espanhol?",
     "explicacao": "Use o passado aprendiste para perguntar sobre uma experiência já concluída.",
@@ -17754,16 +17754,16 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Conversas do dia a dia",
-    "frente": "Alguém fala rápido demais e você quer explicar que ainda está aprendendo?",
-    "verso": "Todavía estoy aprendiendo, hablo despacio. — Ainda estou aprendendo, falo devagar.",
-    "situacao": "Alguém fala rápido demais e você quer explicar que ainda está aprendendo?",
-    "frase": "Todavía estoy aprendiendo, hablo despacio.",
-    "traducao": "Ainda estou aprendendo, falo devagar.",
+    "frente": "Alguém fala rápido demais e você quer explicar que ainda está aprendendo. O que você diz?",
+    "verso": "Todavía estoy aprendiendo. ¿Puedes hablar más despacio? — Ainda estou aprendendo. Você pode falar mais devagar?",
+    "situacao": "Alguém fala rápido demais e você quer explicar que ainda está aprendendo. O que você diz?",
+    "frase": "Todavía estoy aprendiendo. ¿Puedes hablar más despacio?",
+    "traducao": "Ainda estou aprendendo. Você pode falar mais devagar?",
     "explicacao": "Use para pedir paciência sem se desculpar demais.",
     "dialogo": [
       [
-        "Todavía estoy aprendiendo, hablo despacio.",
-        "Ainda estou aprendendo, falo devagar."
+        "Todavía estoy aprendiendo. ¿Puedes hablar más despacio?",
+        "Ainda estou aprendendo. Você pode falar mais devagar?"
       ],
       [
         "No te preocupes, te entiendo bien.",
@@ -17779,9 +17779,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Conversas do dia a dia",
-    "frente": "Você não entendeu e quer pedir para a pessoa repetir mais devagar?",
+    "frente": "Você não entendeu e quer pedir para a pessoa repetir mais devagar. Como você pede?",
     "verso": "¿Puedes repetirlo más despacio, por favor? — Você pode repetir mais devagar, por favor?",
-    "situacao": "Você não entendeu e quer pedir para a pessoa repetir mais devagar?",
+    "situacao": "Você não entendeu e quer pedir para a pessoa repetir mais devagar. Como você pede?",
     "frase": "¿Puedes repetirlo más despacio, por favor?",
     "traducao": "Você pode repetir mais devagar, por favor?",
     "explicacao": "Pedido educado e muito útil em qualquer conversa.",
@@ -17804,9 +17804,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Conversas do dia a dia",
-    "frente": "Você ouve uma palavra nova e quer saber o significado?",
+    "frente": "Você ouve uma palavra nova e quer saber o significado. Como você pergunta?",
     "verso": "No entiendo esa palabra. ¿Qué significa? — Não entendo essa palavra. O que significa?",
-    "situacao": "Você ouve uma palavra nova e quer saber o significado?",
+    "situacao": "Você ouve uma palavra nova e quer saber o significado. Como você pergunta?",
     "frase": "No entiendo esa palabra. ¿Qué significa?",
     "traducao": "Não entendo essa palavra. O que significa?",
     "explicacao": "Use para pedir o significado sem travar a conversa.",
@@ -17816,8 +17816,8 @@
         "Não entendo essa palavra. O que significa?"
       ],
       [
-        "Significa lo mismo que en portugués.",
-        "Significa o mesmo que em português."
+        "Es una forma de saludar.",
+        "É uma forma de cumprimentar."
       ]
     ],
     "tom": "neutro",
@@ -17829,9 +17829,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Conversas do dia a dia",
-    "frente": "Você quer saber como se fala uma palavra do português em espanhol?",
+    "frente": "Você quer saber como se fala uma palavra do português em espanhol. Como você pergunta?",
     "verso": "¿Cómo se dice «saudade» en español? — Como se diz «saudade» em espanhol?",
-    "situacao": "Você quer saber como se fala uma palavra do português em espanhol?",
+    "situacao": "Você quer saber como se fala uma palavra do português em espanhol. Como você pergunta?",
     "frase": "¿Cómo se dice «saudade» en español?",
     "traducao": "Como se diz «saudade» em espanhol?",
     "explicacao": "Estrutura fixa para perguntar a tradução de uma palavra.",
@@ -17841,8 +17841,8 @@
         "Como se diz «saudade» em espanhol?"
       ],
       [
-        "No hay una palabra exacta; se dice extrañar.",
-        "Não há uma palavra exata; diz-se extrañar."
+        "No hay una palabra exacta; se dice que extrañas a alguien.",
+        "Não há uma palavra exata; diz-se que você sente falta de alguém."
       ]
     ],
     "tom": "neutro",
@@ -17854,9 +17854,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Conversas do dia a dia",
-    "frente": "Você ouve uma música que adora e quer saber quem canta?",
+    "frente": "Você ouve uma música que adora e quer saber quem canta. Como você pergunta?",
     "verso": "Me encanta esta canción. ¿Quién la canta? — Adoro esta música. Quem canta?",
-    "situacao": "Você ouve uma música que adora e quer saber quem canta?",
+    "situacao": "Você ouve uma música que adora e quer saber quem canta. Como você pergunta?",
     "frase": "Me encanta esta canción. ¿Quién la canta?",
     "traducao": "Adoro esta música. Quem canta?",
     "explicacao": "Me encanta é mais forte que me gusta.",
@@ -17879,9 +17879,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Conversas do dia a dia",
-    "frente": "Você quer saber se seu amigo viu o filme de ontem à noite?",
+    "frente": "Você quer saber se seu amigo viu o filme de ontem à noite. Como você pergunta?",
     "verso": "¿Viste la película anoche? — Você viu o filme ontem à noite?",
-    "situacao": "Você quer saber se seu amigo viu o filme de ontem à noite?",
+    "situacao": "Você quer saber se seu amigo viu o filme de ontem à noite. Como você pergunta?",
     "frase": "¿Viste la película anoche?",
     "traducao": "Você viu o filme ontem à noite?",
     "explicacao": "Anoche é ontem à noite, muito usado no passado simples.",
@@ -17904,12 +17904,12 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Conversas do dia a dia",
-    "frente": "Você explica sua preferência de bebida pela manhã?",
+    "frente": "Você explica sua preferência de bebida pela manhã. O que você diz?",
     "verso": "Prefiero el té al café por la mañana. — Prefiro chá a café pela manhã.",
-    "situacao": "Você explica sua preferência de bebida pela manhã?",
+    "situacao": "Você explica sua preferência de bebida pela manhã. O que você diz?",
     "frase": "Prefiero el té al café por la mañana.",
     "traducao": "Prefiro chá a café pela manhã.",
-    "explicacao": "Use preferir com artigo definido para falar de gostos.",
+    "explicacao": "Prefiero el té al café é 'prefiro chá a café'; al é a junção de a + el.",
     "dialogo": [
       [
         "Prefiero el té al café por la mañana.",
@@ -17929,16 +17929,16 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Conversas do dia a dia",
-    "frente": "Você comenta que o tempo melhorou em relação a ontem?",
-    "verso": "El clima está mejor hoy que ayer. — O clima está melhor hoje do que ontem.",
-    "situacao": "Você comenta que o tempo melhorou em relação a ontem?",
-    "frase": "El clima está mejor hoy que ayer.",
-    "traducao": "O clima está melhor hoje do que ontem.",
-    "explicacao": "Comparação simples com mejor que.",
+    "frente": "Você comenta que o tempo melhorou em relação a ontem. O que você diz?",
+    "verso": "Hoy hace mejor tiempo que ayer. — Hoje o tempo está melhor do que ontem.",
+    "situacao": "Você comenta que o tempo melhorou em relação a ontem. O que você diz?",
+    "frase": "Hoy hace mejor tiempo que ayer.",
+    "traducao": "Hoje o tempo está melhor do que ontem.",
+    "explicacao": "Comparação simples com mejor que; hace buen/mal tiempo fala do tempo do dia.",
     "dialogo": [
       [
-        "El clima está mejor hoy que ayer.",
-        "O clima está melhor hoje do que ontem."
+        "Hoy hace mejor tiempo que ayer.",
+        "Hoje o tempo está melhor do que ontem."
       ],
       [
         "Sí, hoy hace sol todo el día.",
@@ -17947,16 +17947,16 @@
     ],
     "tom": "neutro",
     "alternativa": "",
-    "nota": "Clima também pode ser tempo meteorológico no uso cotidiano."
+    "nota": "Tiempo aqui é o tempo meteorológico; clima é o clima típico de uma região."
   },
   {
     "id": "es-a2-conv-19",
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Conversas do dia a dia",
-    "frente": "Você quer saber os planos da pessoa para hoje à tarde?",
+    "frente": "Você quer saber os planos da pessoa para hoje à tarde. Como você pergunta?",
     "verso": "¿Qué vas a hacer esta tarde? — O que você vai fazer hoje à tarde?",
-    "situacao": "Você quer saber os planos da pessoa para hoje à tarde?",
+    "situacao": "Você quer saber os planos da pessoa para hoje à tarde. Como você pergunta?",
     "frase": "¿Qué vas a hacer esta tarde?",
     "traducao": "O que você vai fazer hoje à tarde?",
     "explicacao": "Ir a + infinitivo expressa planos próximos.",
@@ -17979,9 +17979,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Conversas do dia a dia",
-    "frente": "Você se despede depois de uma conversa agradável?",
+    "frente": "Você se despede depois de uma conversa agradável. O que você diz?",
     "verso": "Fue un gusto hablar contigo. — Foi um prazer falar com você.",
-    "situacao": "Você se despede depois de uma conversa agradável?",
+    "situacao": "Você se despede depois de uma conversa agradável. O que você diz?",
     "frase": "Fue un gusto hablar contigo.",
     "traducao": "Foi um prazer falar com você.",
     "explicacao": "Forma calorosa de encerrar uma conversa.",
@@ -18004,9 +18004,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Planos e compromissos",
-    "frente": "Você quer convidar uma amiga para o cinema no sábado?",
+    "frente": "Você quer convidar uma amiga para o cinema no sábado. Como você convida?",
     "verso": "¿Quieres ir al cine este sábado? — Você quer ir ao cinema neste sábado?",
-    "situacao": "Você quer convidar uma amiga para o cinema no sábado?",
+    "situacao": "Você quer convidar uma amiga para o cinema no sábado. Como você convida?",
     "frase": "¿Quieres ir al cine este sábado?",
     "traducao": "Você quer ir ao cinema neste sábado?",
     "explicacao": "Convite simples e direto para alguém próximo.",
@@ -18054,9 +18054,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Planos e compromissos",
-    "frente": "Você confirma o ponto e o horário de encontro na entrada?",
+    "frente": "Você confirma o ponto e o horário de encontro na entrada. O que você diz?",
     "verso": "Nos vemos a las siete en la entrada. — Nos encontramos às sete na entrada.",
-    "situacao": "Você confirma o ponto e o horário de encontro na entrada?",
+    "situacao": "Você confirma o ponto e o horário de encontro na entrada. O que você diz?",
     "frase": "Nos vemos a las siete en la entrada.",
     "traducao": "Nos encontramos às sete na entrada.",
     "explicacao": "Frase curta para confirmar horário e lugar.",
@@ -18079,34 +18079,34 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Planos e compromissos",
-    "frente": "Você propõe sexta à tarde e quer saber se funciona para a pessoa?",
-    "verso": "¿Te viene bien el viernes por la tarde? — Sexta à tarde funciona para você?",
-    "situacao": "Você propõe sexta à tarde e quer saber se funciona para a pessoa?",
-    "frase": "¿Te viene bien el viernes por la tarde?",
+    "frente": "Você propõe sexta à tarde e quer saber se funciona para a pessoa. Como você pergunta?",
+    "verso": "¿Te queda bien el viernes por la tarde? — Sexta à tarde funciona para você?",
+    "situacao": "Você propõe sexta à tarde e quer saber se funciona para a pessoa. Como você pergunta?",
+    "frase": "¿Te queda bien el viernes por la tarde?",
     "traducao": "Sexta à tarde funciona para você?",
-    "explicacao": "Te viene bien é a forma natural de perguntar se um horário convém.",
+    "explicacao": "Te queda bien é a forma natural de perguntar se um horário convém na América Latina.",
     "dialogo": [
       [
-        "¿Te viene bien el viernes por la tarde?",
+        "¿Te queda bien el viernes por la tarde?",
         "Sexta à tarde funciona para você?"
       ],
       [
-        "Sí, me viene perfecto.",
+        "Sí, me queda perfecto.",
         "Sim, funciona perfeitamente para mim."
       ]
     ],
     "tom": "neutro",
     "alternativa": "¿Puedes el viernes por la tarde?",
-    "nota": ""
+    "nota": "Na Espanha ouve-se mais ¿te viene bien?"
   },
   {
     "id": "es-a2-planos-05",
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Planos e compromissos",
-    "frente": "Você precisa recusar um convite para amanhã por já ter algo marcado?",
+    "frente": "Você precisa recusar um convite para amanhã por já ter algo marcado. O que você diz?",
     "verso": "No puedo mañana, tengo un compromiso. — Não posso amanhã, tenho um compromisso.",
-    "situacao": "Você precisa recusar um convite para amanhã por já ter algo marcado?",
+    "situacao": "Você precisa recusar um convite para amanhã por já ter algo marcado. O que você diz?",
     "frase": "No puedo mañana, tengo un compromiso.",
     "traducao": "Não posso amanhã, tenho um compromisso.",
     "explicacao": "Compromiso aqui é um compromisso marcado, não um noivado.",
@@ -18129,9 +18129,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Planos e compromissos",
-    "frente": "O horário combinado ficou apertado e você quer mudar para as oito?",
+    "frente": "O horário combinado ficou apertado e você quer mudar para as oito. Como você pergunta?",
     "verso": "¿Podemos cambiar la hora para las ocho? — Podemos mudar o horário para as oito?",
-    "situacao": "O horário combinado ficou apertado e você quer mudar para as oito?",
+    "situacao": "O horário combinado ficou apertado e você quer mudar para as oito. Como você pergunta?",
     "frase": "¿Podemos cambiar la hora para las ocho?",
     "traducao": "Podemos mudar o horário para as oito?",
     "explicacao": "Use para renegociar um horário já combinado.",
@@ -18154,9 +18154,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Planos e compromissos",
-    "frente": "Você conta seu plano de visitar os pais no domingo?",
+    "frente": "Você conta seu plano de visitar os pais no domingo. O que você diz?",
     "verso": "Voy a visitar a mis padres el domingo. — Vou visitar meus pais no domingo.",
-    "situacao": "Você conta seu plano de visitar os pais no domingo?",
+    "situacao": "Você conta seu plano de visitar os pais no domingo. O que você diz?",
     "frase": "Voy a visitar a mis padres el domingo.",
     "traducao": "Vou visitar meus pais no domingo.",
     "explicacao": "Ir a + infinitivo para um plano já decidido.",
@@ -18179,9 +18179,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Planos e compromissos",
-    "frente": "Seu amigo vai viajar e você quer saber quanto tempo ele fica?",
+    "frente": "Seu amigo vai viajar e você quer saber quanto tempo ele fica. Como você pergunta?",
     "verso": "¿Cuánto tiempo vas a quedarte? — Quanto tempo você vai ficar?",
-    "situacao": "Seu amigo vai viajar e você quer saber quanto tempo ele fica?",
+    "situacao": "Seu amigo vai viajar e você quer saber quanto tempo ele fica. Como você pergunta?",
     "frase": "¿Cuánto tiempo vas a quedarte?",
     "traducao": "Quanto tempo você vai ficar?",
     "explicacao": "Quedarse é ficar/permanecer em um lugar.",
@@ -18204,9 +18204,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Planos e compromissos",
-    "frente": "Você sugere a ordem do programa: almoçar e depois passear?",
+    "frente": "Você sugere a ordem do programa: almoçar e depois passear. O que você diz?",
     "verso": "Primero almorzamos y después paseamos. — Primeiro almoçamos e depois passeamos.",
-    "situacao": "Você sugere a ordem do programa: almoçar e depois passear?",
+    "situacao": "Você sugere a ordem do programa: almoçar e depois passear. O que você diz?",
     "frase": "Primero almorzamos y después paseamos.",
     "traducao": "Primeiro almoçamos e depois passeamos.",
     "explicacao": "Use primero/después para organizar um plano simples.",
@@ -18229,9 +18229,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Planos e compromissos",
-    "frente": "Você combina um plano B caso chova?",
+    "frente": "Você combina um plano B caso chova. O que você diz?",
     "verso": "Si llueve, nos quedamos en casa. — Se chover, ficamos em casa.",
-    "situacao": "Você combina um plano B caso chova?",
+    "situacao": "Você combina um plano B caso chova. O que você diz?",
     "frase": "Si llueve, nos quedamos en casa.",
     "traducao": "Se chover, ficamos em casa.",
     "explicacao": "Estrutura simples si + presente para uma condição real.",
@@ -18254,9 +18254,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Planos e compromissos",
-    "frente": "Você quer saber se a reserva do restaurante já foi feita?",
+    "frente": "Você quer saber se a reserva do restaurante já foi feita. Como você pergunta?",
     "verso": "¿Reservaste una mesa para dos? — Você reservou uma mesa para dois?",
-    "situacao": "Você quer saber se a reserva do restaurante já foi feita?",
+    "situacao": "Você quer saber se a reserva do restaurante já foi feita. Como você pergunta?",
     "frase": "¿Reservaste una mesa para dos?",
     "traducao": "Você reservou uma mesa para dois?",
     "explicacao": "Pergunta no passado sobre uma reserva já feita.",
@@ -18279,9 +18279,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Planos e compromissos",
-    "frente": "Você percebe que vai atrasar uns dez minutos e quer avisar?",
+    "frente": "Você percebe que vai atrasar uns dez minutos e quer avisar. O que você diz?",
     "verso": "Llegaré un poco tarde, unos diez minutos. — Vou chegar um pouco atrasado, uns dez minutos.",
-    "situacao": "Você percebe que vai atrasar uns dez minutos e quer avisar?",
+    "situacao": "Você percebe que vai atrasar uns dez minutos e quer avisar. O que você diz?",
     "frase": "Llegaré un poco tarde, unos diez minutos.",
     "traducao": "Vou chegar um pouco atrasado, uns dez minutos.",
     "explicacao": "Avisar o atraso com uma estimativa é o mais educado.",
@@ -18297,7 +18297,7 @@
     ],
     "tom": "neutro",
     "alternativa": "Voy a llegar un poco tarde.",
-    "nota": "Mulheres dizem atrasada ao falar de si, mas tarde serve para todos."
+    "nota": "Tarde não muda com gênero; na tradução, mulheres dizem 'atrasada' ao falar de si."
   },
   {
     "id": "es-a2-planos-13",
@@ -18329,9 +18329,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Planos e compromissos",
-    "frente": "Você confirma que vai esperar a pessoa na estação às seis?",
+    "frente": "Você confirma que vai esperar a pessoa na estação às seis. O que você diz?",
     "verso": "Te espero en la estación a las seis. — Espero você na estação às seis.",
-    "situacao": "Você confirma que vai esperar a pessoa na estação às seis?",
+    "situacao": "Você confirma que vai esperar a pessoa na estação às seis. O que você diz?",
     "frase": "Te espero en la estación a las seis.",
     "traducao": "Espero você na estação às seis.",
     "explicacao": "Use esperar para aguardar alguém em um lugar.",
@@ -18354,9 +18354,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Planos e compromissos",
-    "frente": "Seu amigo chega de avião e você se oferece para buscá-lo?",
+    "frente": "Seu amigo chega de avião e você se oferece para buscá-lo. O que você diz?",
     "verso": "¿Quieres que te recoja en el aeropuerto? — Você quer que eu te busque no aeroporto?",
-    "situacao": "Seu amigo chega de avião e você se oferece para buscá-lo?",
+    "situacao": "Seu amigo chega de avião e você se oferece para buscá-lo. O que você diz?",
     "frase": "¿Quieres que te recoja en el aeropuerto?",
     "traducao": "Você quer que eu te busque no aeroporto?",
     "explicacao": "Recoger é buscar/pegar alguém em um lugar.",
@@ -18379,9 +18379,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Planos e compromissos",
-    "frente": "Você informa o horário de saída do ônibus para alguém?",
+    "frente": "Você informa o horário de saída do ônibus para alguém. O que você diz?",
     "verso": "El autobús sale a las nueve y media. — O ônibus sai às nove e meia.",
-    "situacao": "Você informa o horário de saída do ônibus para alguém?",
+    "situacao": "Você informa o horário de saída do ônibus para alguém. O que você diz?",
     "frase": "El autobús sale a las nueve y media.",
     "traducao": "O ônibus sai às nove e meia.",
     "explicacao": "Use salir para horários de transporte.",
@@ -18404,9 +18404,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Planos e compromissos",
-    "frente": "Você quer saber se os ingressos já foram comprados?",
+    "frente": "Você quer saber se os ingressos já foram comprados. Como você pergunta?",
     "verso": "¿Ya compraste las entradas? — Você já comprou os ingressos?",
-    "situacao": "Você quer saber se os ingressos já foram comprados?",
+    "situacao": "Você quer saber se os ingressos já foram comprados. Como você pergunta?",
     "frase": "¿Ya compraste las entradas?",
     "traducao": "Você já comprou os ingressos?",
     "explicacao": "Entradas são ingressos para cinema, shows e museus.",
@@ -18429,9 +18429,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Planos e compromissos",
-    "frente": "Você ainda não decidiu o que fazer nas férias e quer dizer isso?",
+    "frente": "Você ainda não decidiu o que fazer nas férias e quer dizer isso. O que você diz?",
     "verso": "Todavía no decidí qué voy a hacer en vacaciones. — Ainda não decidi o que vou fazer nas férias.",
-    "situacao": "Você ainda não decidiu o que fazer nas férias e quer dizer isso?",
+    "situacao": "Você ainda não decidiu o que fazer nas férias e quer dizer isso. O que você diz?",
     "frase": "Todavía no decidí qué voy a hacer en vacaciones.",
     "traducao": "Ainda não decidi o que vou fazer nas férias.",
     "explicacao": "Combine passado simples com ir a para falar de planos em aberto.",
@@ -18454,9 +18454,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Planos e compromissos",
-    "frente": "Você quer convidar um casal de amigos para jantar na sua casa?",
+    "frente": "Você quer convidar um amigo para jantar na sua casa. O que você diz?",
     "verso": "¿Te gustaría venir a cenar a mi casa? — Você gostaria de vir jantar na minha casa?",
-    "situacao": "Você quer convidar um casal de amigos para jantar na sua casa?",
+    "situacao": "Você quer convidar um amigo para jantar na sua casa. O que você diz?",
     "frase": "¿Te gustaría venir a cenar a mi casa?",
     "traducao": "Você gostaria de vir jantar na minha casa?",
     "explicacao": "Te gustaría é um convite um pouco mais delicado que quieres.",
@@ -18479,9 +18479,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Planos e compromissos",
-    "frente": "Você quer confirmar se o plano de amanhã continua de pé?",
+    "frente": "Você quer confirmar se o plano de amanhã continua de pé. Como você pergunta?",
     "verso": "¿Sigue en pie nuestro plan para mañana? — Nosso plano para amanhã continua de pé?",
-    "situacao": "Você quer confirmar se o plano de amanhã continua de pé?",
+    "situacao": "Você quer confirmar se o plano de amanhã continua de pé. Como você pergunta?",
     "frase": "¿Sigue en pie nuestro plan para mañana?",
     "traducao": "Nosso plano para amanhã continua de pé?",
     "explicacao": "Seguir en pie é uma expressão comum para confirmar um plano.",
@@ -18504,9 +18504,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Comida, cafés e compras",
-    "frente": "Você chega a um restaurante com outra pessoa e pede uma mesa?",
+    "frente": "Você chega a um restaurante com outra pessoa e pede uma mesa. Como você pede?",
     "verso": "¿Tienen mesa para dos personas? — Vocês têm mesa para duas pessoas?",
-    "situacao": "Você chega a um restaurante com outra pessoa e pede uma mesa?",
+    "situacao": "Você chega a um restaurante com outra pessoa e pede uma mesa. Como você pede?",
     "frase": "¿Tienen mesa para dos personas?",
     "traducao": "Vocês têm mesa para duas pessoas?",
     "explicacao": "Use tienen ao falar com a equipe do restaurante, em ustedes.",
@@ -18529,9 +18529,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Comida, cafés e compras",
-    "frente": "Você sentou no restaurante e quer ver o cardápio?",
+    "frente": "Você sentou no restaurante e quer ver o cardápio. Como você pede?",
     "verso": "¿Puedo ver el menú, por favor? — Posso ver o cardápio, por favor?",
-    "situacao": "Você sentou no restaurante e quer ver o cardápio?",
+    "situacao": "Você sentou no restaurante e quer ver o cardápio. Como você pede?",
     "frase": "¿Puedo ver el menú, por favor?",
     "traducao": "Posso ver o cardápio, por favor?",
     "explicacao": "Pedido educado e direto ao garçom.",
@@ -18554,9 +18554,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Comida, cafés e compras",
-    "frente": "Você não conhece o restaurante e quer uma sugestão do garçom?",
+    "frente": "Você não conhece o restaurante e quer uma sugestão do garçom. Como você pergunta?",
     "verso": "¿Qué me recomienda? — O que você me recomenda?",
-    "situacao": "Você não conhece o restaurante e quer uma sugestão do garçom?",
+    "situacao": "Você não conhece o restaurante e quer uma sugestão do garçom. Como você pergunta?",
     "frase": "¿Qué me recomienda?",
     "traducao": "O que você me recomenda?",
     "explicacao": "Use recomienda, forma de usted, ao falar com o garçom.",
@@ -18579,9 +18579,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Comida, cafés e compras",
-    "frente": "Você faz seu pedido: uma sopa e frango grelhado?",
+    "frente": "Você faz seu pedido: uma sopa e frango grelhado. O que você diz?",
     "verso": "Para mí, una sopa y pollo a la plancha. — Para mim, uma sopa e frango grelhado.",
-    "situacao": "Você faz seu pedido: uma sopa e frango grelhado?",
+    "situacao": "Você faz seu pedido: uma sopa e frango grelhado. O que você diz?",
     "frase": "Para mí, una sopa y pollo a la plancha.",
     "traducao": "Para mim, uma sopa e frango grelhado.",
     "explicacao": "Para mí é a forma natural de fazer o próprio pedido.",
@@ -18604,9 +18604,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Comida, cafés e compras",
-    "frente": "Você não gosta de comida apimentada e quer avisar ao pedir?",
+    "frente": "Você não gosta de comida apimentada e quer avisar ao pedir. O que você diz?",
     "verso": "Sin picante, por favor. — Sem pimenta, por favor.",
-    "situacao": "Você não gosta de comida apimentada e quer avisar ao pedir?",
+    "situacao": "Você não gosta de comida apimentada e quer avisar ao pedir. O que você diz?",
     "frase": "Sin picante, por favor.",
     "traducao": "Sem pimenta, por favor.",
     "explicacao": "Avise antes de o prato ser preparado.",
@@ -18629,24 +18629,24 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Comida, cafés e compras",
-    "frente": "Você terminou de comer e quer pedir a conta?",
-    "verso": "¿La cuenta, por favor? — A conta, por favor?",
-    "situacao": "Você terminou de comer e quer pedir a conta?",
-    "frase": "¿La cuenta, por favor?",
-    "traducao": "A conta, por favor?",
-    "explicacao": "Frase curta e padrão para pedir a conta.",
+    "frente": "Você terminou de comer e quer pedir a conta. Como você pede?",
+    "verso": "¿Nos trae la cuenta, por favor? — Você traz a conta para a gente, por favor?",
+    "situacao": "Você terminou de comer e quer pedir a conta. Como você pede?",
+    "frase": "¿Nos trae la cuenta, por favor?",
+    "traducao": "Você traz a conta para a gente, por favor?",
+    "explicacao": "Pedido educado para a mesa toda: nos significa “para nós”. Sozinho, diga ¿Me trae la cuenta, por favor?",
     "dialogo": [
       [
-        "¿La cuenta, por favor?",
-        "A conta, por favor?"
+        "¿Nos trae la cuenta, por favor?",
+        "Você traz a conta para a gente, por favor?"
       ],
       [
         "Enseguida se la traigo.",
-        "Trago já para o senhor/a senhora."
+        "Já trago."
       ]
     ],
     "tom": "educado",
-    "alternativa": "¿Me trae la cuenta, por favor?",
+    "alternativa": "La cuenta, por favor.",
     "nota": ""
   },
   {
@@ -18679,9 +18679,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Comida, cafés e compras",
-    "frente": "Você está na padaria e quer saber o preço do pão?",
+    "frente": "Você está na padaria e quer saber o preço do pão. Como você pergunta?",
     "verso": "¿Cuánto cuesta este pan? — Quanto custa este pão?",
-    "situacao": "Você está na padaria e quer saber o preço do pão?",
+    "situacao": "Você está na padaria e quer saber o preço do pão. Como você pergunta?",
     "frase": "¿Cuánto cuesta este pan?",
     "traducao": "Quanto custa este pão?",
     "explicacao": "Use cuánto cuesta para o preço de um item.",
@@ -18704,9 +18704,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Comida, cafés e compras",
-    "frente": "Você entra numa loja procurando uma camiseta do seu tamanho?",
+    "frente": "Você entra numa loja procurando uma camiseta do seu tamanho. O que você diz?",
     "verso": "Busco una camiseta de mi talla. — Procuro uma camiseta do meu tamanho.",
-    "situacao": "Você entra numa loja procurando uma camiseta do seu tamanho?",
+    "situacao": "Você entra numa loja procurando uma camiseta do seu tamanho. O que você diz?",
     "frase": "Busco una camiseta de mi talla.",
     "traducao": "Procuro uma camiseta do meu tamanho.",
     "explicacao": "Buscar é procurar; talla é tamanho de roupa.",
@@ -18722,16 +18722,16 @@
     ],
     "tom": "neutro",
     "alternativa": "",
-    "nota": "Camiseta é camiseta; camisa é camisa social."
+    "nota": "Camiseta é camiseta (de malha); camisa é camisa."
   },
   {
     "id": "es-a2-comida-10",
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Comida, cafés e compras",
-    "frente": "Você gostou de uma peça e quer experimentá-la?",
+    "frente": "Você gostou de uma peça e quer experimentá-la. Como você pergunta?",
     "verso": "¿Puedo probármela? — Posso experimentá-la?",
-    "situacao": "Você gostou de uma peça e quer experimentá-la?",
+    "situacao": "Você gostou de uma peça e quer experimentá-la. Como você pergunta?",
     "frase": "¿Puedo probármela?",
     "traducao": "Posso experimentá-la?",
     "explicacao": "Probarse é experimentar roupa; la retoma a peça feminina.",
@@ -18754,9 +18754,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Comida, cafés e compras",
-    "frente": "A roupa ficou grande e você quer um tamanho menor?",
+    "frente": "A roupa ficou grande e você quer um tamanho menor. Como você pede?",
     "verso": "Me queda un poco grande. ¿Tiene una talla más pequeña? — Ficou um pouco grande em mim. Você tem um tamanho menor?",
-    "situacao": "A roupa ficou grande e você quer um tamanho menor?",
+    "situacao": "A roupa ficou grande e você quer um tamanho menor. Como você pede?",
     "frase": "Me queda un poco grande. ¿Tiene una talla más pequeña?",
     "traducao": "Ficou um pouco grande em mim. Você tem um tamanho menor?",
     "explicacao": "Quedar é como a roupa veste no corpo.",
@@ -18779,9 +18779,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Comida, cafés e compras",
-    "frente": "Você compara dois produtos e diz que um é mais barato?",
+    "frente": "Você compara dois produtos e diz que um é mais barato. O que você diz?",
     "verso": "Este es más barato que el otro. — Este é mais barato que o outro.",
-    "situacao": "Você compara dois produtos e diz que um é mais barato?",
+    "situacao": "Você compara dois produtos e diz que um é mais barato. O que você diz?",
     "frase": "Este es más barato que el otro.",
     "traducao": "Este é mais barato que o outro.",
     "explicacao": "Comparação simples com más... que.",
@@ -18829,9 +18829,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Comida, cafés e compras",
-    "frente": "Você pede meio quilo de maçãs na feira?",
+    "frente": "Você pede meio quilo de maçãs na feira. O que você diz?",
     "verso": "Quiero medio kilo de manzanas. — Quero meio quilo de maçãs.",
-    "situacao": "Você pede meio quilo de maçãs na feira?",
+    "situacao": "Você pede meio quilo de maçãs na feira. O que você diz?",
     "frase": "Quiero medio kilo de manzanas.",
     "traducao": "Quero meio quilo de maçãs.",
     "explicacao": "Use medio kilo para quantidades no mercado.",
@@ -18854,9 +18854,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Comida, cafés e compras",
-    "frente": "Você terminou as compras e procura onde pagar?",
+    "frente": "Você terminou as compras e procura onde pagar. Como você pergunta?",
     "verso": "¿Dónde está la caja? — Onde fica o caixa?",
-    "situacao": "Você terminou as compras e procura onde pagar?",
+    "situacao": "Você terminou as compras e procura onde pagar. Como você pergunta?",
     "frase": "¿Dónde está la caja?",
     "traducao": "Onde fica o caixa?",
     "explicacao": "La caja é o caixa onde se paga na loja.",
@@ -18879,9 +18879,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Comida, cafés e compras",
-    "frente": "O café está delicioso e você quer elogiar?",
+    "frente": "O café está delicioso e você quer elogiar. O que você diz?",
     "verso": "El café está exquisito. — O café está delicioso.",
-    "situacao": "O café está delicioso e você quer elogiar?",
+    "situacao": "O café está delicioso e você quer elogiar. O que você diz?",
     "frase": "El café está exquisito.",
     "traducao": "O café está delicioso.",
     "explicacao": "Exquisito em espanhol é delicioso, não esquisito.",
@@ -18892,12 +18892,12 @@
       ],
       [
         "Me alegra que le guste.",
-        "Fico feliz que o senhor/a senhora goste."
+        "Fico feliz que você goste."
       ]
     ],
     "tom": "neutro",
     "alternativa": "",
-    "nota": "Falso amigo: exquisito = delicioso; esquisito em português seria raro/extraño."
+    "nota": "Falso amigo: exquisito = delicioso; 'esquisito' em português seria raro, extraño em espanhol."
   },
   {
     "id": "es-a2-comida-17",
@@ -18954,9 +18954,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Comida, cafés e compras",
-    "frente": "Você quer saber o horário de abertura da loja?",
+    "frente": "Você quer saber o horário de abertura da loja. Como você pergunta?",
     "verso": "¿A qué hora abre la tienda? — A que horas abre a loja?",
-    "situacao": "Você quer saber o horário de abertura da loja?",
+    "situacao": "Você quer saber o horário de abertura da loja. Como você pergunta?",
     "frase": "¿A qué hora abre la tienda?",
     "traducao": "A que horas abre a loja?",
     "explicacao": "Use abrir para horários de funcionamento de lojas.",
@@ -18979,16 +18979,16 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Comida, cafés e compras",
-    "frente": "A camisa que você comprou não serviu e você quer trocá-la?",
-    "verso": "Necesito cambiar esta camisa porque no me queda bien. — Preciso trocar esta camisa porque não serviu bem em mim.",
-    "situacao": "A camisa que você comprou não serviu e você quer trocá-la?",
+    "frente": "A camisa que você comprou não serviu e você quer trocá-la. O que você diz?",
+    "verso": "Necesito cambiar esta camisa porque no me queda bien. — Preciso trocar esta camisa porque não ficou bem em mim.",
+    "situacao": "A camisa que você comprou não serviu e você quer trocá-la. O que você diz?",
     "frase": "Necesito cambiar esta camisa porque no me queda bien.",
-    "traducao": "Preciso trocar esta camisa porque não serviu bem em mim.",
+    "traducao": "Preciso trocar esta camisa porque não ficou bem em mim.",
     "explicacao": "Use cambiar para troca de produto e explicar o motivo.",
     "dialogo": [
       [
         "Necesito cambiar esta camisa porque no me queda bien.",
-        "Preciso trocar esta camisa porque não serviu bem em mim."
+        "Preciso trocar esta camisa porque não ficou bem em mim."
       ],
       [
         "¿Trae el recibo de compra?",
@@ -19029,9 +19029,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Trabalho e mensagens",
-    "frente": "Você promete enviar um arquivo ainda hoje à tarde?",
+    "frente": "Você promete enviar um arquivo ainda hoje à tarde. O que você diz?",
     "verso": "Te envío el archivo hoy por la tarde. — Te envio o arquivo hoje à tarde.",
-    "situacao": "Você promete enviar um arquivo ainda hoje à tarde?",
+    "situacao": "Você promete enviar um arquivo ainda hoje à tarde. O que você diz?",
     "frase": "Te envío el archivo hoy por la tarde.",
     "traducao": "Te envio o arquivo hoje à tarde.",
     "explicacao": "Use para confirmar o envio de um documento a um colega.",
@@ -19047,16 +19047,16 @@
     ],
     "tom": "neutro",
     "alternativa": "",
-    "nota": "Archivo é arquivo; não confunda com arquivar como ação."
+    "nota": "Archivo é arquivo/documento digital; enviar un archivo é enviar um arquivo."
   },
   {
     "id": "es-a2-trabalho-03",
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Trabalho e mensagens",
-    "frente": "Você enviou um e-mail e quer saber se a pessoa recebeu?",
+    "frente": "Você enviou um e-mail e quer saber se a pessoa recebeu. Como você pergunta?",
     "verso": "¿Recibiste mi correo? — Você recebeu meu e-mail?",
-    "situacao": "Você enviou um e-mail e quer saber se a pessoa recebeu?",
+    "situacao": "Você enviou um e-mail e quer saber se a pessoa recebeu. Como você pergunta?",
     "frase": "¿Recibiste mi correo?",
     "traducao": "Você recebeu meu e-mail?",
     "explicacao": "Correo aqui é e-mail no uso cotidiano.",
@@ -19079,9 +19079,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Trabalho e mensagens",
-    "frente": "Você explica que não conseguiu terminar o relatório ontem?",
+    "frente": "Você explica que não conseguiu terminar o relatório ontem. O que você diz?",
     "verso": "No pude terminar el informe ayer. — Não consegui terminar o relatório ontem.",
-    "situacao": "Você explica que não conseguiu terminar o relatório ontem?",
+    "situacao": "Você explica que não conseguiu terminar o relatório ontem. O que você diz?",
     "frase": "No pude terminar el informe ayer.",
     "traducao": "Não consegui terminar o relatório ontem.",
     "explicacao": "Pude é o passado de poder para algo que não foi possível.",
@@ -19104,9 +19104,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Trabalho e mensagens",
-    "frente": "Você conta onde trabalha para alguém que acabou de conhecer?",
+    "frente": "Você conta onde trabalha para alguém que acabou de conhecer. O que você diz?",
     "verso": "Trabajo en una oficina cerca de mi casa. — Trabalho em um escritório perto da minha casa.",
-    "situacao": "Você conta onde trabalha para alguém que acabou de conhecer?",
+    "situacao": "Você conta onde trabalha para alguém que acabou de conhecer. O que você diz?",
     "frase": "Trabajo en una oficina cerca de mi casa.",
     "traducao": "Trabalho em um escritório perto da minha casa.",
     "explicacao": "Oficina em espanhol é escritório, não oficina mecânica.",
@@ -19129,9 +19129,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Trabalho e mensagens",
-    "frente": "Você precisa de ajuda de um colega com um documento?",
+    "frente": "Você precisa de ajuda de um colega com um documento. Como você pede?",
     "verso": "¿Puedes ayudarme con este documento? — Você pode me ajudar com este documento?",
-    "situacao": "Você precisa de ajuda de um colega com um documento?",
+    "situacao": "Você precisa de ajuda de um colega com um documento. Como você pede?",
     "frase": "¿Puedes ayudarme con este documento?",
     "traducao": "Você pode me ajudar com este documento?",
     "explicacao": "Pedido direto e cordial entre colegas.",
@@ -19154,9 +19154,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Trabalho e mensagens",
-    "frente": "A reunião foi remarcada e você avisa a equipe?",
+    "frente": "A reunião foi remarcada e você avisa a equipe. O que você diz?",
     "verso": "La reunión se cambió para el jueves. — A reunião foi mudada para quinta-feira.",
-    "situacao": "A reunião foi remarcada e você avisa a equipe?",
+    "situacao": "A reunião foi remarcada e você avisa a equipe. O que você diz?",
     "frase": "La reunión se cambió para el jueves.",
     "traducao": "A reunião foi mudada para quinta-feira.",
     "explicacao": "Use se cambió para avisar uma mudança de agenda.",
@@ -19179,9 +19179,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Trabalho e mensagens",
-    "frente": "Você está numa ligação e diz que retorna depois?",
+    "frente": "Você está numa ligação e diz que retorna depois. O que você diz?",
     "verso": "Estoy en una llamada, te llamo después. — Estou em uma ligação, te ligo depois.",
-    "situacao": "Você está numa ligação e diz que retorna depois?",
+    "situacao": "Você está numa ligação e diz que retorna depois. O que você diz?",
     "frase": "Estoy en una llamada, te llamo después.",
     "traducao": "Estou em uma ligação, te ligo depois.",
     "explicacao": "Llamada é ligação telefônica.",
@@ -19204,9 +19204,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Trabalho e mensagens",
-    "frente": "Você quer saber o horário de trabalho de um colega novo?",
+    "frente": "Você quer saber o horário de trabalho de um colega novo. Como você pergunta?",
     "verso": "¿Cuál es tu horario de trabajo? — Qual é o seu horário de trabalho?",
-    "situacao": "Você quer saber o horário de trabalho de um colega novo?",
+    "situacao": "Você quer saber o horário de trabalho de um colega novo. Como você pergunta?",
     "frase": "¿Cuál es tu horario de trabajo?",
     "traducao": "Qual é o seu horário de trabalho?",
     "explicacao": "Use cuál, não qué, para perguntar qual é um dado específico.",
@@ -19229,9 +19229,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Trabalho e mensagens",
-    "frente": "Você avisa que amanhã vai trabalhar de casa?",
+    "frente": "Você avisa que amanhã vai trabalhar de casa. O que você diz?",
     "verso": "Mañana trabajo desde casa. — Amanhã trabalho de casa.",
-    "situacao": "Você avisa que amanhã vai trabalhar de casa?",
+    "situacao": "Você avisa que amanhã vai trabalhar de casa. O que você diz?",
     "frase": "Mañana trabajo desde casa.",
     "traducao": "Amanhã trabalho de casa.",
     "explicacao": "Desde casa é a forma natural para home office.",
@@ -19254,9 +19254,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Trabalho e mensagens",
-    "frente": "Você chega a um lugar e precisa falar com a responsável?",
+    "frente": "Você chega a um lugar e precisa falar com a responsável. O que você diz?",
     "verso": "Necesito hablar con la encargada. — Preciso falar com a responsável.",
-    "situacao": "Você chega a um lugar e precisa falar com a responsável?",
+    "situacao": "Você chega a um lugar e precisa falar com a responsável. O que você diz?",
     "frase": "Necesito hablar con la encargada.",
     "traducao": "Preciso falar com a responsável.",
     "explicacao": "Encargada é a pessoa responsável pelo setor ou loja.",
@@ -19279,9 +19279,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Trabalho e mensagens",
-    "frente": "Você não sabe onde deixar uns papéis no escritório?",
+    "frente": "Você não sabe onde deixar uns papéis no escritório. Como você pergunta?",
     "verso": "¿Dónde dejo estos papeles? — Onde deixo estes papéis?",
-    "situacao": "Você não sabe onde deixar uns papéis no escritório?",
+    "situacao": "Você não sabe onde deixar uns papéis no escritório. Como você pergunta?",
     "frase": "¿Dónde dejo estos papeles?",
     "traducao": "Onde deixo estes papéis?",
     "explicacao": "Dejar é deixar algo em um lugar.",
@@ -19304,9 +19304,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Trabalho e mensagens",
-    "frente": "Você avisa que o chefe quer falar com a equipe às três?",
+    "frente": "Você avisa que o chefe quer falar com a equipe às três. O que você diz?",
     "verso": "El jefe quiere hablar con nosotros a las tres. — O chefe quer falar conosco às três.",
-    "situacao": "Você avisa que o chefe quer falar com a equipe às três?",
+    "situacao": "Você avisa que o chefe quer falar com a equipe às três. O que você diz?",
     "frase": "El jefe quiere hablar con nosotros a las tres.",
     "traducao": "O chefe quer falar conosco às três.",
     "explicacao": "Use nosotros para falar em nome da equipe.",
@@ -19354,9 +19354,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Trabalho e mensagens",
-    "frente": "Você pede para um colega revisar sua mensagem antes do envio?",
+    "frente": "Você pede para um colega revisar sua mensagem antes do envio. Como você pede?",
     "verso": "¿Puedes revisar este mensaje antes de enviarlo? — Você pode revisar esta mensagem antes de eu enviá-la?",
-    "situacao": "Você pede para um colega revisar sua mensagem antes do envio?",
+    "situacao": "Você pede para um colega revisar sua mensagem antes do envio. Como você pede?",
     "frase": "¿Puedes revisar este mensaje antes de enviarlo?",
     "traducao": "Você pode revisar esta mensagem antes de eu enviá-la?",
     "explicacao": "Use antes de + infinitivo para a ordem das ações.",
@@ -19379,9 +19379,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Trabalho e mensagens",
-    "frente": "Você conta que ontem falou com um cliente novo?",
+    "frente": "Você conta que ontem falou com um cliente novo. O que você diz?",
     "verso": "Ayer hablé con un cliente nuevo. — Ontem falei com um cliente novo.",
-    "situacao": "Você conta que ontem falou com um cliente novo?",
+    "situacao": "Você conta que ontem falou com um cliente novo. O que você diz?",
     "frase": "Ayer hablé con un cliente nuevo.",
     "traducao": "Ontem falei com um cliente novo.",
     "explicacao": "Passado simples para contar algo do trabalho já feito.",
@@ -19404,9 +19404,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Trabalho e mensagens",
-    "frente": "Você compara seu ritmo de trabalho nas sextas com os outros dias?",
+    "frente": "Você compara seu ritmo de trabalho nas sextas com os outros dias. O que você diz?",
     "verso": "Mi trabajo es más tranquilo los viernes. — Meu trabalho é mais tranquilo nas sextas-feiras.",
-    "situacao": "Você compara seu ritmo de trabalho nas sextas com os outros dias?",
+    "situacao": "Você compara seu ritmo de trabalho nas sextas com os outros dias. O que você diz?",
     "frase": "Mi trabajo es más tranquilo los viernes.",
     "traducao": "Meu trabalho é mais tranquilo nas sextas-feiras.",
     "explicacao": "Comparação simples para falar da rotina semanal.",
@@ -19429,9 +19429,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Trabalho e mensagens",
-    "frente": "Você quer saber quando são as férias de um colega?",
+    "frente": "Você quer saber quando são as férias de um colega. Como você pergunta?",
     "verso": "¿Cuándo son tus vacaciones? — Quando são as suas férias?",
-    "situacao": "Você quer saber quando são as férias de um colega?",
+    "situacao": "Você quer saber quando são as férias de um colega. Como você pergunta?",
     "frase": "¿Cuándo son tus vacaciones?",
     "traducao": "Quando são as suas férias?",
     "explicacao": "Vacaciones é sempre plural em espanhol.",
@@ -19454,9 +19454,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Trabalho e mensagens",
-    "frente": "Você avisa a que horas chega ao escritório?",
+    "frente": "Você avisa a que horas chega ao escritório. O que você diz?",
     "verso": "Voy a llegar a la oficina a las nueve. — Vou chegar ao escritório às nove.",
-    "situacao": "Você avisa a que horas chega ao escritório?",
+    "situacao": "Você avisa a que horas chega ao escritório. O que você diz?",
     "frase": "Voy a llegar a la oficina a las nueve.",
     "traducao": "Vou chegar ao escritório às nove.",
     "explicacao": "Ir a + infinitivo para um plano do dia.",
@@ -19504,9 +19504,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Ajuda e imprevistos",
-    "frente": "Você está na rua e procura a farmácia mais próxima?",
+    "frente": "Você está na rua e procura a farmácia mais próxima. Como você pergunta?",
     "verso": "Perdón, ¿dónde está la farmacia más cercana? — Com licença, onde fica a farmácia mais próxima?",
-    "situacao": "Você está na rua e procura a farmácia mais próxima?",
+    "situacao": "Você está na rua e procura a farmácia mais próxima. Como você pergunta?",
     "frase": "Perdón, ¿dónde está la farmacia más cercana?",
     "traducao": "Com licença, onde fica a farmácia mais próxima?",
     "explicacao": "Comece com perdón ao abordar um desconhecido na rua.",
@@ -19529,9 +19529,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Ajuda e imprevistos",
-    "frente": "Você precisa chegar à estação e pede o caminho?",
+    "frente": "Você precisa chegar à estação e pede o caminho. Como você pergunta?",
     "verso": "¿Cómo llego a la estación? — Como chego à estação?",
-    "situacao": "Você precisa chegar à estação e pede o caminho?",
+    "situacao": "Você precisa chegar à estação e pede o caminho. Como você pergunta?",
     "frase": "¿Cómo llego a la estación?",
     "traducao": "Como chego à estação?",
     "explicacao": "Pergunta padrão para pedir orientações.",
@@ -19554,9 +19554,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Ajuda e imprevistos",
-    "frente": "Você se perdeu numa cidade nova e pede ajuda?",
+    "frente": "Você se perdeu numa cidade nova e pede ajuda. Como você pede?",
     "verso": "Estoy perdido, ¿puede ayudarme? — Estou perdido, você pode me ajudar?",
-    "situacao": "Você se perdeu numa cidade nova e pede ajuda?",
+    "situacao": "Você se perdeu numa cidade nova e pede ajuda. Como você pede?",
     "frase": "Estoy perdido, ¿puede ayudarme?",
     "traducao": "Estou perdido, você pode me ajudar?",
     "explicacao": "Use puede, forma de usted, com desconhecidos.",
@@ -19567,7 +19567,7 @@
       ],
       [
         "Claro, ¿a dónde quiere ir?",
-        "Claro, para onde o senhor/a senhora quer ir?"
+        "Claro, para onde você quer ir?"
       ]
     ],
     "tom": "educado",
@@ -19579,9 +19579,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Ajuda e imprevistos",
-    "frente": "Você perdeu a carteira no ônibus e precisa explicar?",
+    "frente": "Você perdeu a carteira no ônibus e precisa explicar. O que você diz?",
     "verso": "Perdí mi billetera en el autobús. — Perdi minha carteira no ônibus.",
-    "situacao": "Você perdeu a carteira no ônibus e precisa explicar?",
+    "situacao": "Você perdeu a carteira no ônibus e precisa explicar. O que você diz?",
     "frase": "Perdí mi billetera en el autobús.",
     "traducao": "Perdi minha carteira no ônibus.",
     "explicacao": "Passado simples para contar um imprevisto recente.",
@@ -19604,9 +19604,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Ajuda e imprevistos",
-    "frente": "Você está com dor de cabeça desde ontem e conta ao médico?",
+    "frente": "Você está com dor de cabeça desde ontem e conta ao médico. O que você diz?",
     "verso": "Me duele la cabeza desde ayer. — Estou com dor de cabeça desde ontem.",
-    "situacao": "Você está com dor de cabeça desde ontem e conta ao médico?",
+    "situacao": "Você está com dor de cabeça desde ontem e conta ao médico. O que você diz?",
     "frase": "Me duele la cabeza desde ayer.",
     "traducao": "Estou com dor de cabeça desde ontem.",
     "explicacao": "Doler funciona como gustar: me duele + parte do corpo.",
@@ -19629,9 +19629,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Ajuda e imprevistos",
-    "frente": "Você ou alguém próximo precisa de atendimento médico urgente?",
+    "frente": "Você ou alguém próximo precisa de atendimento médico urgente. O que você diz?",
     "verso": "Necesito un médico, por favor. — Preciso de um médico, por favor.",
-    "situacao": "Você ou alguém próximo precisa de atendimento médico urgente?",
+    "situacao": "Você ou alguém próximo precisa de atendimento médico urgente. O que você diz?",
     "frase": "Necesito un médico, por favor.",
     "traducao": "Preciso de um médico, por favor.",
     "explicacao": "Frase direta para uma emergência de saúde.",
@@ -19654,9 +19654,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Ajuda e imprevistos",
-    "frente": "Você quer comprar o cartão do metrô e não sabe onde?",
+    "frente": "Você quer comprar o cartão do metrô e não sabe onde. Como você pergunta?",
     "verso": "¿Dónde puedo comprar una tarjeta para el metro? — Onde posso comprar um cartão para o metrô?",
-    "situacao": "Você quer comprar o cartão do metrô e não sabe onde?",
+    "situacao": "Você quer comprar o cartão do metrô e não sabe onde. Como você pergunta?",
     "frase": "¿Dónde puedo comprar una tarjeta para el metro?",
     "traducao": "Onde posso comprar um cartão para o metrô?",
     "explicacao": "Use dónde puedo para pedir um lugar de compra.",
@@ -19679,9 +19679,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Ajuda e imprevistos",
-    "frente": "Você explica o motivo do atraso: o ônibus não passou?",
+    "frente": "Você explica o motivo do atraso: o ônibus não passou. O que você diz?",
     "verso": "El autobús no pasó y llegué tarde. — O ônibus não passou e cheguei atrasado.",
-    "situacao": "Você explica o motivo do atraso: o ônibus não passou?",
+    "situacao": "Você explica o motivo do atraso: o ônibus não passou. O que você diz?",
     "frase": "El autobús no pasó y llegué tarde.",
     "traducao": "O ônibus não passou e cheguei atrasado.",
     "explicacao": "Use o passado para justificar um atraso já ocorrido.",
@@ -19697,16 +19697,16 @@
     ],
     "tom": "neutro",
     "alternativa": "",
-    "nota": "Tarde aqui é atrasado/tarde, conforme o contexto."
+    "nota": "Tarde aqui é atrasado (llegué tarde); como substantivo, la tarde é o período da tarde."
   },
   {
     "id": "es-a2-ajuda-09",
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Ajuda e imprevistos",
-    "frente": "A bateria do seu celular acabou no meio da rua?",
+    "frente": "A bateria do seu celular acabou no meio da rua. O que você diz?",
     "verso": "Se me acabó la batería del celular. — Acabou a bateria do meu celular.",
-    "situacao": "A bateria do seu celular acabou no meio da rua?",
+    "situacao": "A bateria do seu celular acabou no meio da rua. O que você diz?",
     "frase": "Se me acabó la batería del celular.",
     "traducao": "Acabou a bateria do meu celular.",
     "explicacao": "Se me acabó expressa algo que acabou sem você querer.",
@@ -19729,9 +19729,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Ajuda e imprevistos",
-    "frente": "Você pede para alguém chamar um táxi para você?",
+    "frente": "Você pede para alguém chamar um táxi para você. Como você pede?",
     "verso": "¿Puede llamarme un taxi, por favor? — Você pode chamar um táxi para mim, por favor?",
-    "situacao": "Você pede para alguém chamar um táxi para você?",
+    "situacao": "Você pede para alguém chamar um táxi para você. Como você pede?",
     "frase": "¿Puede llamarme un taxi, por favor?",
     "traducao": "Você pode chamar um táxi para mim, por favor?",
     "explicacao": "Pedido educado com puede, forma de usted.",
@@ -19754,9 +19754,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Ajuda e imprevistos",
-    "frente": "Você percebe que só tem cartão e nada de dinheiro vivo?",
+    "frente": "Você percebe que só tem cartão e nada de dinheiro vivo. O que você diz?",
     "verso": "No tengo efectivo, solo tarjeta. — Não tenho dinheiro em espécie, só cartão.",
-    "situacao": "Você percebe que só tem cartão e nada de dinheiro vivo?",
+    "situacao": "Você percebe que só tem cartão e nada de dinheiro vivo. O que você diz?",
     "frase": "No tengo efectivo, solo tarjeta.",
     "traducao": "Não tenho dinheiro em espécie, só cartão.",
     "explicacao": "Use para explicar sua forma de pagamento disponível.",
@@ -19779,9 +19779,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Ajuda e imprevistos",
-    "frente": "Você esqueceu as chaves dentro de casa e conta o problema?",
+    "frente": "Você esqueceu as chaves dentro de casa e conta o problema. O que você diz?",
     "verso": "Olvidé las llaves dentro de la casa. — Esqueci as chaves dentro de casa.",
-    "situacao": "Você esqueceu as chaves dentro de casa e conta o problema?",
+    "situacao": "Você esqueceu as chaves dentro de casa e conta o problema. O que você diz?",
     "frase": "Olvidé las llaves dentro de la casa.",
     "traducao": "Esqueci as chaves dentro de casa.",
     "explicacao": "Olvidé é o passado de olvidar, esquecer.",
@@ -19804,9 +19804,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Ajuda e imprevistos",
-    "frente": "Você procura um hospital perto de onde está?",
+    "frente": "Você procura um hospital perto de onde está. Como você pergunta?",
     "verso": "¿Hay un hospital cerca de aquí? — Há um hospital perto daqui?",
-    "situacao": "Você procura um hospital perto de onde está?",
+    "situacao": "Você procura um hospital perto de onde está. Como você pergunta?",
     "frase": "¿Hay un hospital cerca de aquí?",
     "traducao": "Há um hospital perto daqui?",
     "explicacao": "Use hay para perguntar se existe algo por perto.",
@@ -19829,9 +19829,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Ajuda e imprevistos",
-    "frente": "Você se sente mal e precisa sentar um pouco?",
+    "frente": "Você se sente mal e precisa sentar um pouco. O que você diz?",
     "verso": "Me siento mal, necesito sentarme un rato. — Estou me sentindo mal, preciso me sentar um pouco.",
-    "situacao": "Você se sente mal e precisa sentar um pouco?",
+    "situacao": "Você se sente mal e precisa sentar um pouco. O que você diz?",
     "frase": "Me siento mal, necesito sentarme un rato.",
     "traducao": "Estou me sentindo mal, preciso me sentar um pouco.",
     "explicacao": "Un rato é um momento curto, falso amigo importante.",
@@ -19854,9 +19854,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Ajuda e imprevistos",
-    "frente": "Você não anotou o endereço e pede para repetirem?",
+    "frente": "Você não anotou o endereço e pede para repetirem. Como você pede?",
     "verso": "¿Puede repetir la dirección, por favor? — Você pode repetir o endereço, por favor?",
-    "situacao": "Você não anotou o endereço e pede para repetirem?",
+    "situacao": "Você não anotou o endereço e pede para repetirem. Como você pede?",
     "frase": "¿Puede repetir la dirección, por favor?",
     "traducao": "Você pode repetir o endereço, por favor?",
     "explicacao": "Dirección é endereço, não apenas direção.",
@@ -19879,9 +19879,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Ajuda e imprevistos",
-    "frente": "Você percebe que pegou o ônibus errado?",
+    "frente": "Você percebe que pegou o ônibus errado. O que você diz?",
     "verso": "Tomé el autobús equivocado. — Peguei o ônibus errado.",
-    "situacao": "Você percebe que pegou o ônibus errado?",
+    "situacao": "Você percebe que pegou o ônibus errado. O que você diz?",
     "frase": "Tomé el autobús equivocado.",
     "traducao": "Peguei o ônibus errado.",
     "explicacao": "Tomar aqui é pegar um transporte.",
@@ -19904,9 +19904,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Ajuda e imprevistos",
-    "frente": "Você está dentro de um prédio e procura a saída?",
+    "frente": "Você está dentro de um prédio e procura a saída. Como você pergunta?",
     "verso": "¿Dónde está la salida? — Onde fica a saída?",
-    "situacao": "Você está dentro de um prédio e procura a saída?",
+    "situacao": "Você está dentro de um prédio e procura a saída. Como você pergunta?",
     "frase": "¿Dónde está la salida?",
     "traducao": "Onde fica a saída?",
     "explicacao": "Pergunta curta e essencial em lugares grandes.",
@@ -19929,9 +19929,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Ajuda e imprevistos",
-    "frente": "Você precisa trocar dinheiro e procura um banco?",
+    "frente": "Você precisa trocar dinheiro e procura um banco. Como você pergunta?",
     "verso": "Necesito cambiar dinero. ¿Dónde hay un banco? — Preciso trocar dinheiro. Onde há um banco?",
-    "situacao": "Você precisa trocar dinheiro e procura um banco?",
+    "situacao": "Você precisa trocar dinheiro e procura um banco. Como você pergunta?",
     "frase": "Necesito cambiar dinero. ¿Dónde hay un banco?",
     "traducao": "Preciso trocar dinheiro. Onde há um banco?",
     "explicacao": "Cambiar dinero é trocar moeda em viagens.",
@@ -19954,9 +19954,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Ajuda e imprevistos",
-    "frente": "Seu voo atrasou e você avisa quem te espera?",
+    "frente": "Seu voo atrasou e você avisa quem te espera. O que você diz?",
     "verso": "Mi vuelo se retrasó dos horas. — Meu voo atrasou duas horas.",
-    "situacao": "Seu voo atrasou e você avisa quem te espera?",
+    "situacao": "Seu voo atrasou e você avisa quem te espera. O que você diz?",
     "frase": "Mi vuelo se retrasó dos horas.",
     "traducao": "Meu voo atrasou duas horas.",
     "explicacao": "Retrasarse é atrasar-se para voos e transportes.",
@@ -19979,9 +19979,9 @@
     "idioma": "es",
     "nivel": "A2",
     "categoria": "Ajuda e imprevistos",
-    "frente": "Seu celular está sem bateria e você pede o carregador emprestado?",
+    "frente": "Seu celular está sem bateria e você pede o carregador emprestado. Como você pede?",
     "verso": "¿Puedo usar tu cargador un momento? — Posso usar seu carregador por um momento?",
-    "situacao": "Seu celular está sem bateria e você pede o carregador emprestado?",
+    "situacao": "Seu celular está sem bateria e você pede o carregador emprestado. Como você pede?",
     "frase": "¿Puedo usar tu cargador un momento?",
     "traducao": "Posso usar seu carregador por um momento?",
     "explicacao": "Pedido simples entre conhecidos; un momento é um instante.",
@@ -30467,7 +30467,7 @@
       ],
       [
         "네, 고마워요.",
-        "Obrigado, pode deixar."
+        "Certo, obrigado(a)."
       ]
     ],
     "tom": "educado",
@@ -31216,7 +31216,7 @@
         "Vou comer aqui."
       ],
       [
-        "네, 자리 앉으세요.",
+        "네, 자리에 앉으세요.",
         "Certo, pode se sentar."
       ]
     ],
@@ -31980,15 +31980,15 @@
     "nivel": "A1",
     "categoria": "Trabalho e mensagens",
     "frente": "Você avisa que amanhã estará presencialmente. Como dizer?",
-    "verso": "내일 출근해요. — Amanhã vou ao escritório trabalhar.",
+    "verso": "내일 출근해요. — Amanhã vou trabalhar presencialmente.",
     "situacao": "Você avisa que amanhã estará presencialmente. Como dizer?",
     "frase": "내일 출근해요.",
-    "traducao": "Amanhã vou ao escritório trabalhar.",
+    "traducao": "Amanhã vou trabalhar presencialmente.",
     "explicacao": "출근하다 é ir ao trabalho, sair para trabalhar.",
     "dialogo": [
       [
         "내일 출근해요.",
-        "Amanhã vou ao escritório trabalhar."
+        "Amanhã vou trabalhar presencialmente."
       ],
       [
         "네, 내일 봐요.",
@@ -32179,12 +32179,12 @@
     "idioma": "ko",
     "nivel": "A1",
     "categoria": "Ajuda e imprevistos",
-    "frente": "Você chegou ao destino de táxi ou ônibus. Como pedir para parar?",
+    "frente": "Você chegou ao destino de táxi. Como pedir para parar?",
     "verso": "여기서 세워 주세요. — Pare aqui, por favor.",
-    "situacao": "Você chegou ao destino de táxi ou ônibus. Como pedir para parar?",
+    "situacao": "Você chegou ao destino de táxi. Como pedir para parar?",
     "frase": "여기서 세워 주세요.",
     "traducao": "Pare aqui, por favor.",
-    "explicacao": "Frase útil em táxis e ônibus.",
+    "explicacao": "Frase útil em táxis e carros.",
     "dialogo": [
       [
         "여기서 세워 주세요.",
@@ -32447,7 +32447,7 @@
     ],
     "tom": "neutro",
     "alternativa": "",
-    "nota": "Pronúncia: waipai bimilbeonhoga mwoyeyo."
+    "nota": "Pronúncia: waipai bimilbeonheoga mwoyeyo."
   },
   {
     "id": "ko-a1-ajuda-19",
@@ -32917,7 +32917,7 @@
       ],
       [
         "네, 고마워요.",
-        "Obrigado, vou descansar."
+        "Certo, obrigado(a)."
       ]
     ],
     "tom": "educado",
@@ -33729,16 +33729,16 @@
     "idioma": "ko",
     "nivel": "A2",
     "categoria": "Comida, cafés e compras",
-    "frente": "Você vai pagar a conta de todos. Como avisar?",
-    "verso": "같이 계산할게요. — Vou pagar tudo junto.",
-    "situacao": "Você vai pagar a conta de todos. Como avisar?",
+    "frente": "Vocês vão pagar numa conta só, sem separar. Como avisar no caixa?",
+    "verso": "같이 계산할게요. — Vamos pagar numa conta só.",
+    "situacao": "Vocês vão pagar numa conta só, sem separar. Como avisar no caixa?",
     "frase": "같이 계산할게요.",
-    "traducao": "Vou pagar tudo junto.",
-    "explicacao": "Use quando uma pessoa paga tudo.",
+    "traducao": "Vamos pagar numa conta só.",
+    "explicacao": "Oposto de 따로 계산할게요 (pagar separado). Para dizer que você paga por todos, use 제가 낼게요.",
     "dialogo": [
       [
         "같이 계산할게요.",
-        "Vou pagar tudo junto."
+        "Vamos pagar numa conta só."
       ],
       [
         "감사합니다.",
@@ -34080,15 +34080,15 @@
     "nivel": "A2",
     "categoria": "Trabalho e mensagens",
     "frente": "Você garante a entrega ainda hoje. Como dizer?",
-    "verso": "오늘까지 끝낼 수 있어요. — Consigo terminar até hoje.",
+    "verso": "오늘까지 끝낼 수 있어요. — Consigo terminar ainda hoje.",
     "situacao": "Você garante a entrega ainda hoje. Como dizer?",
     "frase": "오늘까지 끝낼 수 있어요.",
-    "traducao": "Consigo terminar até hoje.",
+    "traducao": "Consigo terminar ainda hoje.",
     "explicacao": "Use para confirmar um prazo curto.",
     "dialogo": [
       [
         "오늘까지 끝낼 수 있어요.",
-        "Consigo terminar até hoje."
+        "Consigo terminar ainda hoje."
       ],
       [
         "좋아요. 부탁해요.",
@@ -34242,7 +34242,7 @@
       ],
       [
         "김 대리님이에요.",
-        "É o gerente Kim."
+        "É o Kim, assistente de gerência."
       ]
     ],
     "tom": "neutro",
@@ -34355,15 +34355,15 @@
     "nivel": "A2",
     "categoria": "Trabalho e mensagens",
     "frente": "A reunião será online e você precisa do link. Como pedir?",
-    "verso": "화상 회의 링크 보내 주세요. — Envie o link da videoconferência.",
+    "verso": "화상 회의 링크 보내 주세요. — Envie o link da videoconferência, por favor.",
     "situacao": "A reunião será online e você precisa do link. Como pedir?",
     "frase": "화상 회의 링크 보내 주세요.",
-    "traducao": "Envie o link da videoconferência.",
+    "traducao": "Envie o link da videoconferência, por favor.",
     "explicacao": "Pedido comum no trabalho remoto.",
     "dialogo": [
       [
         "화상 회의 링크 보내 주세요.",
-        "Envie o link da videoconferência."
+        "Envie o link da videoconferência, por favor."
       ],
       [
         "네, 바로 보낼게요.",
@@ -34584,7 +34584,7 @@
     "situacao": "Você avisa o motorista onde vai descer. Como dizer?",
     "frase": "다음 정류장에서 내릴게요.",
     "traducao": "Vou descer no próximo ponto.",
-    "explicacao": "Use em ônibus e táxis.",
+    "explicacao": "Use em ônibus, ao avisar onde vai descer.",
     "dialogo": [
       [
         "다음 정류장에서 내릴게요.",
@@ -34691,7 +34691,7 @@
         "Minha bagagem não chegou."
       ],
       [
-        "항공권 보여 주세요.",
+        "탑승권 보여 주세요.",
         "Mostre seu cartão de embarque, por favor."
       ]
     ],
@@ -34980,15 +34980,15 @@
     "nivel": "A2",
     "categoria": "Ajuda e imprevistos",
     "frente": "Você quer pedir ajuda de forma bem educada. Como dizer?",
-    "verso": "도움을 받을 수 있을까요? — Será que posso receber ajuda?",
+    "verso": "도움을 받을 수 있을까요? — Você poderia me ajudar?",
     "situacao": "Você quer pedir ajuda de forma bem educada. Como dizer?",
     "frase": "도움을 받을 수 있을까요?",
-    "traducao": "Será que posso receber ajuda?",
+    "traducao": "Você poderia me ajudar?",
     "explicacao": "Forma suave e educada de pedir ajuda.",
     "dialogo": [
       [
         "도움을 받을 수 있을까요?",
-        "Será que posso receber ajuda?"
+        "Você poderia me ajudar?"
       ],
       [
         "네, 말씀하세요.",

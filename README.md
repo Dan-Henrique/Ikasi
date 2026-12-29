@@ -14,6 +14,7 @@ Site publicado: https://dan-henrique.github.io/Ikasi/
 | Inglês | `ingles.html` |
 | Espanhol | `espanhol.html` |
 | Coreano | `coreano.html` |
+| Novidades | `novidades.html` |
 
 Cada idioma tem página, progresso, favoritos, revisões e cards pessoais separados.
 A página inicial apresenta o Ikasi, mostra o progresso resumido de cada idioma e
@@ -45,7 +46,15 @@ permite continuar de onde a pessoa parou.
   rápido de nível, sem bloquear níveis) e painel Hoje na página inicial com
   revisões vencidas, meta, sequência, progresso dos três idiomas e frase do dia.
 - Indicador de sincronização no topo: salvando, salvo na conta, offline ou erro.
-- Busca de frases, favoritos e botão para reportar erro em um card.
+- **Trilhas por objetivo** nas páginas de idioma: Viagem, Restaurante e
+  compras, Trabalho, Morar fora, Conversa do dia a dia e Imprevistos,
+  juntando cards oficiais pelo tema (quatro trilhas são uma categoria
+  inteira; Viagem e Morar fora usam palavras-chave na situação/tradução),
+  com progresso por trilha e fila que prioriza vencidos. Cards pessoais não
+  entram nas trilhas oficiais.
+- Busca de frases, favoritos e botão para reportar erro em um card, com envio
+  direto ao Firestore (`cardReports`, só criação por usuário logado e
+  verificado; leitura só no Firebase Console), sem exigir conta no GitHub.
 - Cards pessoais, backup privado do progresso e importação do backup.
 - Tema escuro por padrão, com tema claro opcional.
 - PWA: pode ser instalado na tela inicial e funciona offline depois da primeira visita.
@@ -67,6 +76,7 @@ assets/home.js             progresso resumido e painel Hoje da página inicial
 assets/firebase-config.js   configuração pública do Firebase
 assets/account.js          conta, login e sincronização
 privacidade.html           privacidade e uso dos dados
+novidades.html             página pública de novidades
 assets/language.js         lógica das páginas de idioma
 data/cards-en.json         600 cards de inglês
 data/cards-es.json         600 cards de espanhol
@@ -90,8 +100,8 @@ O `cards.json` completo é mantido como cópia de referência e compatibilidade.
 2. Copie **todos os arquivos e pastas** para a raiz do repositório, substituindo
    os arquivos antigos quando o sistema perguntar.
 3. Confira se `index.html`, `ingles.html`, `espanhol.html`, `coreano.html`,
-   `privacidade.html`, `assets`, `data`, `icons`, `manifest.webmanifest` e
-   `sw.js` ficaram na raiz.
+   `privacidade.html`, `novidades.html`, `assets`, `data`, `icons`,
+   `manifest.webmanifest` e `sw.js` ficaram na raiz.
 4. No GitHub Desktop, faça commit e depois **Push origin**.
 5. Aguarde o GitHub Pages atualizar e recarregue com **Ctrl+F5**.
 
@@ -152,6 +162,9 @@ Cloud Firestore. As senhas não são salvas no Firestore. O projeto configurado 
 `ikasi-b0f2e`, no plano Spark, com banco Standard `(default)` em São Paulo
 (`southamerica-east1`), domínios `dan-henrique.github.io` e `localhost`
 autorizados e regras de `firebase/firestore.rules` publicadas em 2026-12-28.
+Na fase 3 as regras ganharam a coleção `cardReports` (relatos de erro, só
+criação); **Danilo precisa colar e publicar as regras novas no Firebase
+Console para o envio direto de relatos funcionar**.
 Detalhes em `firebase/PLANO-FIREBASE.md`.
 
 ## Meta, lembrete e vozes

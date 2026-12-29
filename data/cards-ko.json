@@ -467,7 +467,7 @@
       ],
       [
         "네, 고마워요.",
-        "Obrigado, pode deixar."
+        "Certo, obrigado(a)."
       ]
     ],
     "tom": "educado",
@@ -1216,7 +1216,7 @@
         "Vou comer aqui."
       ],
       [
-        "네, 자리 앉으세요.",
+        "네, 자리에 앉으세요.",
         "Certo, pode se sentar."
       ]
     ],
@@ -1980,15 +1980,15 @@
     "nivel": "A1",
     "categoria": "Trabalho e mensagens",
     "frente": "Você avisa que amanhã estará presencialmente. Como dizer?",
-    "verso": "내일 출근해요. — Amanhã vou ao escritório trabalhar.",
+    "verso": "내일 출근해요. — Amanhã vou trabalhar presencialmente.",
     "situacao": "Você avisa que amanhã estará presencialmente. Como dizer?",
     "frase": "내일 출근해요.",
-    "traducao": "Amanhã vou ao escritório trabalhar.",
+    "traducao": "Amanhã vou trabalhar presencialmente.",
     "explicacao": "출근하다 é ir ao trabalho, sair para trabalhar.",
     "dialogo": [
       [
         "내일 출근해요.",
-        "Amanhã vou ao escritório trabalhar."
+        "Amanhã vou trabalhar presencialmente."
       ],
       [
         "네, 내일 봐요.",
@@ -2179,12 +2179,12 @@
     "idioma": "ko",
     "nivel": "A1",
     "categoria": "Ajuda e imprevistos",
-    "frente": "Você chegou ao destino de táxi ou ônibus. Como pedir para parar?",
+    "frente": "Você chegou ao destino de táxi. Como pedir para parar?",
     "verso": "여기서 세워 주세요. — Pare aqui, por favor.",
-    "situacao": "Você chegou ao destino de táxi ou ônibus. Como pedir para parar?",
+    "situacao": "Você chegou ao destino de táxi. Como pedir para parar?",
     "frase": "여기서 세워 주세요.",
     "traducao": "Pare aqui, por favor.",
-    "explicacao": "Frase útil em táxis e ônibus.",
+    "explicacao": "Frase útil em táxis e carros.",
     "dialogo": [
       [
         "여기서 세워 주세요.",
@@ -2447,7 +2447,7 @@
     ],
     "tom": "neutro",
     "alternativa": "",
-    "nota": "Pronúncia: waipai bimilbeonhoga mwoyeyo."
+    "nota": "Pronúncia: waipai bimilbeonheoga mwoyeyo."
   },
   {
     "id": "ko-a1-ajuda-19",
@@ -2917,7 +2917,7 @@
       ],
       [
         "네, 고마워요.",
-        "Obrigado, vou descansar."
+        "Certo, obrigado(a)."
       ]
     ],
     "tom": "educado",
@@ -3729,16 +3729,16 @@
     "idioma": "ko",
     "nivel": "A2",
     "categoria": "Comida, cafés e compras",
-    "frente": "Você vai pagar a conta de todos. Como avisar?",
-    "verso": "같이 계산할게요. — Vou pagar tudo junto.",
-    "situacao": "Você vai pagar a conta de todos. Como avisar?",
+    "frente": "Vocês vão pagar numa conta só, sem separar. Como avisar no caixa?",
+    "verso": "같이 계산할게요. — Vamos pagar numa conta só.",
+    "situacao": "Vocês vão pagar numa conta só, sem separar. Como avisar no caixa?",
     "frase": "같이 계산할게요.",
-    "traducao": "Vou pagar tudo junto.",
-    "explicacao": "Use quando uma pessoa paga tudo.",
+    "traducao": "Vamos pagar numa conta só.",
+    "explicacao": "Oposto de 따로 계산할게요 (pagar separado). Para dizer que você paga por todos, use 제가 낼게요.",
     "dialogo": [
       [
         "같이 계산할게요.",
-        "Vou pagar tudo junto."
+        "Vamos pagar numa conta só."
       ],
       [
         "감사합니다.",
@@ -4080,15 +4080,15 @@
     "nivel": "A2",
     "categoria": "Trabalho e mensagens",
     "frente": "Você garante a entrega ainda hoje. Como dizer?",
-    "verso": "오늘까지 끝낼 수 있어요. — Consigo terminar até hoje.",
+    "verso": "오늘까지 끝낼 수 있어요. — Consigo terminar ainda hoje.",
     "situacao": "Você garante a entrega ainda hoje. Como dizer?",
     "frase": "오늘까지 끝낼 수 있어요.",
-    "traducao": "Consigo terminar até hoje.",
+    "traducao": "Consigo terminar ainda hoje.",
     "explicacao": "Use para confirmar um prazo curto.",
     "dialogo": [
       [
         "오늘까지 끝낼 수 있어요.",
-        "Consigo terminar até hoje."
+        "Consigo terminar ainda hoje."
       ],
       [
         "좋아요. 부탁해요.",
@@ -4242,7 +4242,7 @@
       ],
       [
         "김 대리님이에요.",
-        "É o gerente Kim."
+        "É o Kim, assistente de gerência."
       ]
     ],
     "tom": "neutro",
@@ -4355,15 +4355,15 @@
     "nivel": "A2",
     "categoria": "Trabalho e mensagens",
     "frente": "A reunião será online e você precisa do link. Como pedir?",
-    "verso": "화상 회의 링크 보내 주세요. — Envie o link da videoconferência.",
+    "verso": "화상 회의 링크 보내 주세요. — Envie o link da videoconferência, por favor.",
     "situacao": "A reunião será online e você precisa do link. Como pedir?",
     "frase": "화상 회의 링크 보내 주세요.",
-    "traducao": "Envie o link da videoconferência.",
+    "traducao": "Envie o link da videoconferência, por favor.",
     "explicacao": "Pedido comum no trabalho remoto.",
     "dialogo": [
       [
         "화상 회의 링크 보내 주세요.",
-        "Envie o link da videoconferência."
+        "Envie o link da videoconferência, por favor."
       ],
       [
         "네, 바로 보낼게요.",
@@ -4584,7 +4584,7 @@
     "situacao": "Você avisa o motorista onde vai descer. Como dizer?",
     "frase": "다음 정류장에서 내릴게요.",
     "traducao": "Vou descer no próximo ponto.",
-    "explicacao": "Use em ônibus e táxis.",
+    "explicacao": "Use em ônibus, ao avisar onde vai descer.",
     "dialogo": [
       [
         "다음 정류장에서 내릴게요.",
@@ -4691,7 +4691,7 @@
         "Minha bagagem não chegou."
       ],
       [
-        "항공권 보여 주세요.",
+        "탑승권 보여 주세요.",
         "Mostre seu cartão de embarque, por favor."
       ]
     ],
@@ -4980,15 +4980,15 @@
     "nivel": "A2",
     "categoria": "Ajuda e imprevistos",
     "frente": "Você quer pedir ajuda de forma bem educada. Como dizer?",
-    "verso": "도움을 받을 수 있을까요? — Será que posso receber ajuda?",
+    "verso": "도움을 받을 수 있을까요? — Você poderia me ajudar?",
     "situacao": "Você quer pedir ajuda de forma bem educada. Como dizer?",
     "frase": "도움을 받을 수 있을까요?",
-    "traducao": "Será que posso receber ajuda?",
+    "traducao": "Você poderia me ajudar?",
     "explicacao": "Forma suave e educada de pedir ajuda.",
     "dialogo": [
       [
         "도움을 받을 수 있을까요?",
-        "Será que posso receber ajuda?"
+        "Você poderia me ajudar?"
       ],
       [
         "네, 말씀하세요.",

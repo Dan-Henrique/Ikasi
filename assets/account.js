@@ -116,7 +116,32 @@
     mergePrefs,
     get syncState(){ return syncState; },
     get user(){ return currentUser; },
-    syncNow: function(){ return syncNow(true); }
+    syncNow: function(){ return syncNow(true); },
+    sendCardReport: async function(report){
+      if(!configured || !db || !firebase){
+        const error = new Error("Firebase não configurado."); error.code = "ikasi/not-configured"; throw error;
+      }
+      if(!currentUser){
+        const error = new Error("Usuário não conectado."); error.code = "ikasi/not-signed-in"; throw error;
+      }
+      if(!currentUser.emailVerified){
+        const error = new Error("E-mail não confirmado."); error.code = "ikasi/email-not-verified"; throw error;
+      }
+      const clean = (value, max)=>String(value == null ? "" : value).trim().slice(0, max);
+      await firebase.addDoc(firebase.collection(db, "cardReports"), {
+        schemaVersion: 1,
+        uid: currentUser.uid,
+        cardId: clean(report.cardId, 80),
+        lang: clean(report.lang, 2),
+        phrase: clean(report.phrase, 300),
+        translation: clean(report.translation, 300),
+        level: clean(report.level, 2),
+        category: clean(report.category, 60),
+        reportType: clean(report.reportType, 30),
+        message: clean(report.message, 1000),
+        createdAt: firebase.serverTimestamp()
+      });
+    }
   };
 
   function readJSON(key, fallback){

@@ -34,6 +34,7 @@
       <a href="./ingles.html">Inglês</a>
       <a href="./espanhol.html" aria-current="page">Espanhol</a>
       <a href="./coreano.html">Coreano</a>
+      <a href="./novidades.html">Novidades</a>
     </nav>
     <div class="top-actions">
       <button class="btn ghost small account-button" type="button" data-account>Entrar</button>
@@ -120,6 +121,14 @@
       <p class="note">Seu progresso é sincronizado com sua conta e também fica em cache neste aparelho para uso offline.</p>
     </section>
 
+
+    <section class="panel" aria-labelledby="trailsTitle">
+      <h2 id="trailsTitle">Trilhas por objetivo</h2>
+      <p class="note">Estude só os cards de um objetivo, usando o modo e a quantidade escolhidos acima. As trilhas juntam cards oficiais de todos os níveis pelo tema; cards pessoais não entram nelas. A fila mostra primeiro o que venceu para revisar.</p>
+      <p class="note" id="trailGoalNote"></p>
+      <div class="trail-grid" id="trails"></div>
+    </section>
+
     <section class="panel" aria-labelledby="voiceTitle">
       <h2 id="voiceTitle">Voz de pronúncia</h2>
       <p class="note">O Ikasi prefere automaticamente vozes femininas naturais do seu aparelho ou navegador. A qualidade depende das vozes disponíveis; se houver uma voz melhor instalada, ela aparece primeiro na lista. A mesma voz vale para os cards do Ikasi e para os seus cards pessoais.</p>
@@ -171,7 +180,7 @@
     <div class="footer-grid">
       <div><strong>Ikasi · Espanhol</strong><br>600 cards práticos, do A1 ao C2.</div>
       <nav class="main-nav" aria-label="Rodapé">
-        <a href="./index.html">Início</a><a href="./ingles.html">Inglês</a><a href="./espanhol.html">Espanhol</a><a href="./coreano.html">Coreano</a><a href="./privacidade.html">Privacidade</a>
+        <a href="./index.html">Início</a><a href="./ingles.html">Inglês</a><a href="./espanhol.html">Espanhol</a><a href="./coreano.html">Coreano</a><a href="./novidades.html">Novidades</a><a href="./privacidade.html">Privacidade</a>
       </nav>
     </div>
     <details class="more">
@@ -273,13 +282,23 @@
       <button class="btn ghost small" id="closeReport" type="button">Fechar</button>
     </div>
     <p id="reportCardInfo"></p>
+    <label for="reportType">Tipo de problema</label>
+    <select id="reportType">
+      <option value="traducao">Tradução</option>
+      <option value="frase">Frase pouco natural</option>
+      <option value="pronuncia">Pronúncia ou áudio</option>
+      <option value="explicacao">Explicação ou diálogo</option>
+      <option value="outro">Outro</option>
+    </select>
     <label for="reportText">O que está errado ou poderia melhorar?</label>
-    <textarea id="reportText" placeholder="Ex.: a tradução está estranha; esta frase não é usada assim; a pronúncia está errada…"></textarea>
+    <textarea id="reportText" maxlength="1000" placeholder="Ex.: a tradução está estranha; esta frase não é usada assim; a pronúncia está errada…"></textarea>
+    <p class="report-status" id="reportStatus" role="status" aria-live="polite"></p>
     <div class="row" style="margin-top:14px">
-      <button class="btn" id="copyReport" type="button">Copiar relato</button>
-      <a class="btn ghost" id="githubReport" href="https://github.com/dan-henrique/Ikasi/issues/new" target="_blank" rel="noopener">Abrir sugestão no GitHub</a>
+      <button class="btn" id="sendReport" type="button">Enviar relato</button>
+      <button class="btn ghost" id="copyReport" type="button">Copiar relato</button>
+      <a class="btn ghost" id="githubReport" href="https://github.com/dan-henrique/Ikasi/issues/new" target="_blank" rel="noopener">Sugestão no GitHub</a>
     </div>
-    <p class="note">O GitHub pede uma conta gratuita para enviar a sugestão. Se preferir, copie o relato e envie por onde você já fala com o dono do site.</p>
+    <p class="note">O relato vai direto para o dono do Ikasi, sem precisar de conta no GitHub. Ele leva o código do card, a frase, a tradução e o seu texto; seu e-mail não vai junto. O GitHub continua como alternativa.</p>
   </div>
 </div>
 
