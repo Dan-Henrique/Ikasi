@@ -280,8 +280,8 @@ input[type=time]{width:100%;max-width:190px;padding:11px 14px;border:2px solid v
 .mode-grid{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
 .eval{grid-template-columns:repeat(4,1fr)}
 .eval button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:10px 8px;background:var(--surface);color:var(--ink)}
-.eval button strong{font-size:1.05rem}
-.eval button span{font-size:.86rem;font-weight:720}
+.eval button strong{display:block;font-size:1.05rem}
+.eval button span{display:block;font-size:.86rem;font-weight:720}
 .eval .grade-again{background:#fdeceb;border-color:#b42318;color:#8f1d13}
 .eval .grade-hard{background:#fff3df;border-color:#9a4b08;color:#7c3c06}
 .eval .grade-good{background:#e7f6ee;border-color:#0b7d57;color:#075f43}
