@@ -72,6 +72,7 @@
     return Math.floor((now - start) / 86400000);
   }
   let fraseAtual = null;
+  let verifiedUser = false;
   function renderHome(){
     const state = readState();
     const prefs = state.prefs;
@@ -81,16 +82,20 @@
       all[lang] = s;
       const el = document.querySelector(`[data-home-stats="${lang}"]`);
       if(el){
-        el.textContent = s.studied
+        el.textContent = verifiedUser && s.studied
           ? `${s.known} já sei · ${s.due} para revisar hoje · ${s.fav} favorito${s.fav===1?"":"s"}`
           : "600 cards · níveis A1 a C2 · 5 categorias";
       }
       const bar = document.querySelector(`[data-home-bar="${lang}"]`);
-      if(bar) bar.style.width = Math.min(100, Math.round(s.known/600*100)) + "%";
+      if(bar) bar.style.width = verifiedUser ? Math.min(100, Math.round(s.known/600*100)) + "%" : "0%";
     }
     const last = prefs.lastLang && LANGS[prefs.lastLang] ? prefs.lastLang : null;
     const continueBtn = document.getElementById("continueBtn");
-    if(continueBtn && last){
+    if(continueBtn && !verifiedUser){
+      continueBtn.href = "#idiomas";
+      continueBtn.textContent = "Escolher um idioma";
+    }
+    if(continueBtn && verifiedUser && last){
       const s = all[last];
       const p = prefs[last] || {};
       continueBtn.href = "./" + LANGS[last].page;
@@ -158,11 +163,12 @@
     const panel = document.getElementById("hoje");
     if(!panel) return;
     const verified = Boolean(event.detail && event.detail.signedIn && event.detail.verified);
+    verifiedUser = verified;
     panel.classList.toggle("hidden", !verified);
     if(verified){
       document.querySelectorAll("[data-goal-reminder]").forEach(el=>Ikasi.bindGoalReminder(el));
-      renderHome();
     }
+    renderHome();
   });
   document.addEventListener("ikasi:goal-changed", renderHome);
   document.addEventListener("ikasi:local-data-changed", event=>{

@@ -66,11 +66,11 @@ h3{font-size:1.16rem;margin:0 0 8px}
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
 .trust-line{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
 .pill{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 12px;font-weight:700;font-size:.9rem}
-.phrase-stack{position:relative;min-height:390px}
+.phrase-stack{position:relative;min-height:452px}
 .phrase-card{position:absolute;inset:auto 0;width:92%;background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:24px;box-shadow:var(--shadow)}
 .phrase-card:nth-child(1){top:0;left:0;transform:rotate(-3deg)}
-.phrase-card:nth-child(2){top:118px;right:0;left:auto;transform:rotate(2.5deg)}
-.phrase-card:nth-child(3){top:238px;left:4%;transform:rotate(-1.5deg)}
+.phrase-card:nth-child(2){top:150px;right:0;left:auto;transform:rotate(2.5deg)}
+.phrase-card:nth-child(3){top:300px;left:4%;transform:rotate(-1.5deg)}
 .phrase-card .lang{font-weight:850;color:var(--muted);font-size:.86rem;text-transform:uppercase;letter-spacing:.08em}
 .phrase-card .phrase{font-size:1.55rem;font-weight:850;line-height:1.18;margin:7px 0 5px}
 .phrase-card .translation{color:var(--muted)}
@@ -181,7 +181,7 @@ footer{color:var(--muted);border-top:1px solid var(--line);padding:28px 0 0;marg
 .footer-grid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 @media(max-width:900px){
   .hero,.language-hero{grid-template-columns:1fr}
-  .phrase-stack{min-height:360px}
+  .phrase-stack{min-height:430px}
   .language-grid,.steps,.feature-grid{grid-template-columns:1fr}
   .stats{grid-template-columns:repeat(2,1fr)}
   .setup-grid{grid-template-columns:1fr}

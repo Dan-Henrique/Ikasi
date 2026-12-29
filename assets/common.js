@@ -352,7 +352,7 @@ window.Ikasi = window.Ikasi || {};
       banner.querySelector("[data-reminder-dismiss]").addEventListener("click", ()=>banner.remove());
     }
     Ikasi.toast("Lembrete do Ikasi: sua meta de hoje ainda está aberta.");
-    if("Notification" in window && Notification.permission() === "granted"){
+    if("Notification" in window && Notification.permission === "granted"){
       try{ new Notification("Ikasi", {body:"Sua meta de estudo de hoje ainda está aberta. Que tal uma sessão curta?"}); }catch(e){}
     }
   }
@@ -515,10 +515,24 @@ window.Ikasi = window.Ikasi || {};
   });
   document.addEventListener("ikasi:auth-state", event=>{
     if(!(event.detail && event.detail.signedIn && event.detail.verified)) return;
-    if(location.pathname.endsWith("privacidade.html")) return;
+    const isHome = location.pathname.endsWith("/") || location.pathname.endsWith("index.html");
+    if(!isHome) return;
     setTimeout(()=>{
       const prefs = Ikasi.getPrefs();
       if(prefs.onboarding && prefs.onboarding.done) return;
+      const progress = Ikasi.loadJSON("ikasi_progress_v2", {});
+      const activity = Ikasi.loadJSON(ACTIVITY_KEY, {dates:{}, sessions:0});
+      const personal = Ikasi.loadJSON("flashcards_extra_v1", []);
+      const hasHistory = (progress && Object.keys(progress).length > 0) ||
+        (activity && (Number(activity.sessions || 0) > 0 ||
+          Object.values(activity.dates || {}).some(count=>Number(count) > 0))) ||
+        (Array.isArray(personal) && personal.length > 0);
+      if(hasHistory){
+        Ikasi.updatePrefs(p=>{
+          p.onboarding = Object.assign({}, p.onboarding || {}, {done:true, skipped:true, existingUser:true, updatedAt:Date.now()});
+        });
+        return;
+      }
       if(document.querySelector(".guided-overlay")) return;
       const openOverlay = [...document.querySelectorAll(".overlay")].some(el=>!el.classList.contains("hidden"));
       if(openOverlay) return;
