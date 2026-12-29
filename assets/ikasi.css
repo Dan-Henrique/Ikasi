@@ -275,3 +275,35 @@ input[type=time]{width:100%;max-width:190px;padding:11px 14px;border:2px solid v
 
 @media(max-width:900px){.top-actions{flex-wrap:wrap;justify-content:flex-end}}
 @media(max-width:700px){.top-actions{justify-content:stretch}}
+
+/* Fase 2: modos Digitar/Falar e revisão em quatro avaliações */
+.mode-grid{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.eval{grid-template-columns:repeat(4,1fr)}
+.eval button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:10px 8px;background:var(--surface);color:var(--ink)}
+.eval button strong{font-size:1.05rem}
+.eval button span{font-size:.86rem;font-weight:720}
+.eval .grade-again{background:#fdeceb;border-color:#b42318;color:#8f1d13}
+.eval .grade-hard{background:#fff3df;border-color:#9a4b08;color:#7c3c06}
+.eval .grade-good{background:#e7f6ee;border-color:#0b7d57;color:#075f43}
+.eval .grade-easy{background:#e2efff;border-color:#1d6fd1;color:#155aab}
+html[data-theme="dark"] .eval .grade-again{background:#3d1712;border-color:#ff9d8f;color:#ffb4a8}
+html[data-theme="dark"] .eval .grade-hard{background:#38270f;border-color:#ffc36b;color:#ffd08a}
+html[data-theme="dark"] .eval .grade-good{background:#123528;border-color:#65e0ae;color:#8ff0c2}
+html[data-theme="dark"] .eval .grade-easy{background:#173653;border-color:#8fc1ff;color:#b9d9ff}
+.eval button:hover{filter:brightness(.97)}
+html[data-theme="dark"] .eval button:hover{filter:brightness(1.18)}
+.type-input{font-size:1.12rem;padding:15px 16px}
+.feedback{border:2px solid var(--line);border-radius:18px;padding:16px 18px;margin:16px 0;background:var(--bg);color:var(--ink)}
+.feedback-good{border-color:#0b7d57;background:#e7f6ee;color:#17302a}
+.feedback-close{border-color:#9a4b08;background:#fff3df;color:#17302a}
+.feedback-different{border-color:#b42318;background:#fdeceb;color:#17302a}
+html[data-theme="dark"] .feedback-good{border-color:#65e0ae;background:#123528;color:#ecf5f0}
+html[data-theme="dark"] .feedback-close{border-color:#ffc36b;background:#38270f;color:#ecf5f0}
+html[data-theme="dark"] .feedback-different{border-color:#ff9d8f;background:#3d1712;color:#ecf5f0}
+.feedback .note{color:inherit;opacity:.85}
+.record-playback{width:100%;max-width:520px;display:block;margin:8px 0}
+@media(max-width:700px){
+  .eval{grid-template-columns:repeat(2,1fr)}
+  .eval button{min-height:58px}
+  .mode-grid{grid-template-columns:1fr}
+}

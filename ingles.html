@@ -104,6 +104,8 @@
         <button class="mode-card" type="button" data-mode="say" aria-pressed="true"><strong>Como dizer?</strong><span>Você vê a situação em português e tenta produzir a frase.</span></button>
         <button class="mode-card" type="button" data-mode="understand" aria-pressed="false"><strong>Entender o idioma</strong><span>Você vê a frase e tenta descobrir o significado.</span></button>
         <button class="mode-card" type="button" data-mode="listen" aria-pressed="false"><strong>Escutar</strong><span>Você ouve primeiro, sem ler, e treina o ouvido.</span></button>
+        <button class="mode-card" type="button" data-mode="type" aria-pressed="false"><strong>Digitar</strong><span>Você escreve a frase e confere na hora, sem punir acento ou pontuação.</span></button>
+        <button class="mode-card" type="button" data-mode="speak" aria-pressed="false"><strong>Falar</strong><span>Você fala a frase, compara com a resposta e ouve a voz de referência.</span></button>
       </div>
       <h3 style="margin-top:24px">Quantidade de cards</h3>
       <div class="chips" id="sizes">
@@ -154,11 +156,13 @@
     <div class="row center" style="margin-top:16px">
       <button class="btn accent" id="flipBtn" type="button">Ver resposta</button>
     </div>
-    <div class="eval hidden" id="evalBtns">
-      <button id="btnReview" type="button">Preciso revisar</button>
-      <button id="btnKnown" type="button">Já sei</button>
+    <div class="eval hidden" id="evalBtns" role="group" aria-label="Como foi neste card?">
+      <button class="grade-again" type="button" data-grade="again"><strong>Errei</strong><span data-grade-when>hoje de novo</span></button>
+      <button class="grade-hard" type="button" data-grade="hard"><strong>Difícil</strong><span data-grade-when>amanhã</span></button>
+      <button class="grade-good" type="button" data-grade="good"><strong>Bom</strong><span data-grade-when>em 3 dias</span></button>
+      <button class="grade-easy" type="button" data-grade="easy"><strong>Fácil</strong><span data-grade-when>em 7 dias</span></button>
     </div>
-    <p class="note" style="text-align:center">Teclado: <code>Espaço</code> mostra a resposta · <code>1</code> preciso revisar · <code>2</code> já sei · <code>U</code> desfaz</p>
+    <p class="note" style="text-align:center">Teclado: <code>Espaço</code> mostra a resposta · <code>1</code> errei · <code>2</code> difícil · <code>3</code> bom · <code>4</code> fácil · <code>U</code> desfaz</p>
   </section>
 
   <section id="summaryView" class="summary hidden" aria-live="polite"></section>
@@ -172,7 +176,7 @@
     </div>
     <details class="more">
       <summary>Detalhes técnicos e privacidade</summary>
-      <p>Esta página carrega só os cards deste idioma e guarda uma cópia no aparelho para uso offline. Depois do login, progresso, favoritos, preferências e cards pessoais são sincronizados no Firebase e também ficam em cache local para uso offline. O áudio usa a voz do seu aparelho ou navegador, com preferência por vozes femininas naturais; você pode testar e trocar a voz na parte “Voz de pronúncia”. A pronúncia pode variar conforme as vozes instaladas.</p>
+      <p>Esta página carrega só os cards deste idioma e guarda uma cópia no aparelho para uso offline. Depois do login, progresso, favoritos, preferências e cards pessoais são sincronizados no Firebase e também ficam em cache local para uso offline. O áudio usa a voz do seu aparelho ou navegador, com preferência por vozes femininas naturais; você pode testar e trocar a voz na parte “Voz de pronúncia”. A pronúncia pode variar conforme as vozes instaladas. No modo Falar, o reconhecimento de voz é do navegador/aparelho e pode enviar o áudio ao serviço do navegador para transcrever; o Ikasi não guarda gravações nem transcrições na sua conta, e o microfone só é pedido quando você toca em falar ou gravar.</p>
     </details>
   </footer>
 </main>

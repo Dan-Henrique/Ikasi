@@ -26,12 +26,19 @@ permite continuar de onde a pessoa parou.
   Comida, cafés e compras · Trabalho e mensagens · Ajuda e imprevistos.
 - Cada card tem situação prática, frase, tradução, explicação de uso,
   minidiálogo com tradução, tom, alternativa e observação quando úteis.
-- Três modos: **Como dizer?**, **Entender o idioma** e **Escutar**.
+- Cinco modos: **Como dizer?**, **Entender o idioma**, **Escutar**, **Digitar**
+  (escrever a frase com conferência tolerante a maiúsculas, acentos e
+  pontuação, aceitando a alternativa do card) e **Falar** (reconhecimento de
+  voz do navegador com comparação, ou gravar e ouvir a própria voz quando o
+  navegador não tiver reconhecimento).
 - Áudio em velocidade normal ou devagar, incluindo o minidiálogo, com
   preferência automática por vozes femininas naturais do aparelho e seletor
   de voz com teste em cada página de idioma (a mesma voz vale para cards
   pessoais). A qualidade depende das vozes instaladas no aparelho/navegador.
-- Revisão inteligente com intervalos crescentes e fila de “revisar hoje”.
+- Revisão inteligente com quatro avaliações — **Errei** (volta hoje e de novo
+  na sessão), **Difícil**, **Bom** e **Fácil** — cada botão mostrando quando o
+  card volta, intervalos crescentes a partir do progresso atual e fila de
+  “revisar hoje”. Progresso antigo continua válido sem migração destrutiva.
 - Desfazer avaliação, retomar sessão interrompida, sequência de dias e meta
   diária configurável (5, 10 ou 20 cards) com lembrete opcional com horário.
 - Início guiado após o cadastro (idioma, objetivo, tempo por dia e teste
@@ -160,3 +167,9 @@ femininas naturais conhecidas (por exemplo Aria/Jenny/Samantha em inglês,
 Dalia/Paloma/Sabina em espanhol e SunHi/Heami/Yuna em coreano, quando
 existirem). Decisão de Danilo em 2026-12-28: por enquanto, só melhorar a voz do
 aparelho. Nada de áudios pré-gerados nem de conta em serviço de voz agora.
+
+No modo **Falar**, o reconhecimento de voz é do navegador/aparelho
+(`SpeechRecognition`) e pode enviar o áudio ao serviço do navegador para
+transcrever. O Ikasi não guarda gravações nem transcrições na conta; a
+gravação de reserva (ouvir a própria voz) fica só na memória da página. O
+microfone só é pedido ao tocar em falar ou gravar.

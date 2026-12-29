@@ -32,7 +32,7 @@ let progress = migrateProgress();
 let state = Object.assign({level:"A1",category:"Todas",mode:"say",size:5}, prefsAll[LANG] || {});
 if(!LEVELS[state.level]) state.level="A1";
 if(state.category!=="Todas" && !CATEGORIES.includes(state.category)) state.category="Todas";
-if(!["say","understand","listen"].includes(state.mode)) state.mode="say";
+if(!["say","understand","listen","type","speak"].includes(state.mode)) state.mode="say";
 if(![5,10,20].includes(state.size)) state.size=5;
 
 function migrateProgress(){
@@ -167,7 +167,7 @@ function renderStats(){
   $("favoritesBtn").textContent=s.favorites?`Estudar ${Math.min(s.favorites,20)} favoritos`:"Sem favoritos ainda";
   updateQuickStart();
 }
-function modeName(mode){ return mode==="say"?"Como dizer?":mode==="understand"?"Entender":"Escutar"; }
+function modeName(mode){ return {say:"Como dizer?",understand:"Entender",listen:"Escutar",type:"Digitar",speak:"Falar"}[mode]||"Como dizer?"; }
 function updateQuickStart(){
   $("quickStart").textContent=`Começar: ${LANGS[LANG]} · ${state.level} · ${state.category} · ${state.size} cards`;
   $("quickStart").disabled=allCards.length===0;
@@ -227,7 +227,7 @@ function buildQueue(){
 function startSession(queueOverride,label){
   const queue=queueOverride||buildQueue();
   if(!queue.length){ Ikasi.toast("Não há cards para esta sessão."); return; }
-  session={queue,idx:0,known:0,review:0,reviewCards:[],revealed:false,history:[],label:label||`${LANGS[LANG]} · ${state.level} · ${state.category} · ${modeName(state.mode)}`,startedAt:Date.now()};
+  session={queue,idx:0,known:0,review:0,counts:{again:0,hard:0,good:0,easy:0},evaluated:0,requeued:{},attempt:null,reviewCards:[],revealed:false,history:[],label:label||`${LANGS[LANG]} · ${state.level} · ${state.category} · ${modeName(state.mode)}`,startedAt:Date.now()};
   saveSessionState(); showStudy(); showCard();
 }
 function showStudy(){
@@ -267,7 +267,8 @@ function showCard(keepRevealed=false){
   $("progressBarWrap").setAttribute("aria-valuenow",String(pct));
   $("undoBtn").disabled=session.history.length===0;
   if(!session.revealed){
-    $("evalBtns").classList.add("hidden"); $("flipBtn").classList.remove("hidden");
+    $("evalBtns").classList.add("hidden");
+    $("flipBtn").classList.toggle("hidden",state.mode==="type"||state.mode==="speak");
     let front="";
     if(state.mode==="say"){
       front=`${badges(c)}<p class="section-label">Situação</p><p class="front-text">${esc(c.situacao||c.frente)}</p>
@@ -278,6 +279,30 @@ function showCard(keepRevealed=false){
         ${c.idioma==="ko"&&c.nota?`<p class="romanization">${esc(c.nota.split("·")[0])}</p>`:""}
         <p class="note">Contexto: ${esc(c.categoria.toLowerCase())}. Tente entender antes de ver a resposta.</p>
         <div class="card-actions"><button class="btn ghost small" type="button" data-speak="normal">Ouvir</button>${favoriteButton(c)}</div>`;
+    }else if(state.mode==="type"){
+      front=`${badges(c)}<p class="section-label">Situação</p><p class="front-text">${esc(c.situacao||c.frente)}</p>
+        <label for="typeInput">Digite a frase em ${LANGS[LANG].toLowerCase()}</label>
+        <input class="type-input" id="typeInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Escreva do seu jeito; acentos e pontuação não precisam ser perfeitos">
+        <p class="note">Confira com Enter ou no botão. Se houver uma forma natural alternativa no card, ela também é aceita.</p>
+        <div class="card-actions"><button class="btn accent" type="button" data-check-type>Conferir</button>
+        <button class="btn ghost" type="button" data-show-answer>Não sei, ver resposta</button>${favoriteButton(c)}</div>
+        <p class="note" data-type-status role="status"></p>`;
+    }else if(state.mode==="speak"){
+      const srSupported=Boolean(window.SpeechRecognition||window.webkitSpeechRecognition);
+      const recordSupported=Boolean(window.MediaRecorder&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia);
+      front=`${badges(c)}<p class="section-label">Situação</p><p class="front-text">${esc(c.situacao||c.frente)}</p>
+        <p class="note">Fale a frase em ${LANGS[LANG].toLowerCase()} em voz alta. O microfone só é pedido quando você tocar em falar ou gravar.</p>
+        ${srSupported?`<div class="card-actions"><button class="btn accent" type="button" data-speak-start>Falar agora</button>
+        ${recordSupported?'<button class="btn ghost" type="button" data-record-start>Gravar e ouvir minha voz</button>':""}
+        <button class="btn ghost" type="button" data-show-answer>Ver resposta</button>${favoriteButton(c)}</div>`
+        :`<div class="feedback feedback-close"><strong>Este navegador não oferece reconhecimento de voz.</strong><br>Você ainda pode gravar e ouvir sua própria voz para comparar, ou continuar em outro modo sem travar a sessão.</div>
+        <div class="card-actions">${recordSupported?'<button class="btn accent" type="button" data-record-start>Gravar e ouvir minha voz</button>':""}
+        <button class="btn ghost" type="button" data-switch-mode="say">Continuar em Como dizer?</button>
+        <button class="btn ghost" type="button" data-switch-mode="type">Continuar em Digitar</button>
+        <button class="btn ghost" type="button" data-show-answer>Ver resposta</button>${favoriteButton(c)}</div>`}
+        <p class="note" data-speak-status role="status"></p>
+        <div data-record-area></div>
+        <p class="note">Privacidade: o reconhecimento de voz é do seu navegador/aparelho e pode enviar o áudio ao serviço do navegador para transcrever. O Ikasi não guarda gravações nem transcrições na sua conta.</p>`;
     }else{
       front=`${badges(c)}<p class="section-label">Escute e tente entender</p><p class="front-text">Ouça a frase sem ler.</p>
         <p class="note">Contexto: ${esc(c.categoria.toLowerCase())}. Você pode ouvir quantas vezes quiser.</p>
@@ -289,11 +314,13 @@ function showCard(keepRevealed=false){
     renderBack(c);
   }
   bindCardButtons(c);
+  bindAttemptControls(c);
 }
 function renderBack(c){
   $("flipBtn").classList.add("hidden"); $("evalBtns").classList.remove("hidden");
+  updateGradeButtons(c);
   const dialogue=c.dialogo.length?`<p class="section-label">Minidiálogo</p><div class="dialogue">${c.dialogo.map(d=>`<p>${esc(d[0])}<br><span class="tr">${esc(d[1]||"")}</span></p>`).join("")}</div>`:"";
-  $("cardBox").innerHTML=`${badges(c)}
+  $("cardBox").innerHTML=`${badges(c)}${feedbackHTML(c)}
     <p class="phrase-main">${esc(c.frase)}</p>
     ${c.idioma==="ko"&&c.nota?`<p class="romanization">${esc(c.nota.split("·")[0])}</p>`:""}
     ${c.traducao?`<p class="translation-main">${esc(c.traducao)}</p>`:""}
@@ -316,61 +343,403 @@ function renderBack(c){
 }
 function flip(){
   if(!session||session.revealed)return;
+  stopAttemptMedia();
+  session.attempt=null;
   session.revealed=true; showCard(true);
 }
-function nextInterval(previous,kind){
-  if(kind==="review") return 1;
-  const steps=[1,3,7,14,30,60];
-  const current=previous&&previous.interval?previous.interval:0;
-  return steps.find(step=>step>current)||60;
+
+/* ---------- Comparação tolerante (Digitar e Falar) ---------- */
+const CONTRACTIONS={
+  "i'm":"i am","you're":"you are","he's":"he is","she's":"she is","it's":"it is","we're":"we are","they're":"they are",
+  "i've":"i have","you've":"you have","we've":"we have","they've":"they have","i'll":"i will","you'll":"you will",
+  "we'll":"we will","they'll":"they will","i'd":"i would","you'd":"you would","we'd":"we would","they'd":"they would",
+  "don't":"do not","doesn't":"does not","didn't":"did not","can't":"cannot","couldn't":"could not","won't":"will not",
+  "wouldn't":"would not","shouldn't":"should not","isn't":"is not","aren't":"are not","wasn't":"was not","weren't":"were not",
+  "haven't":"have not","hasn't":"has not","hadn't":"had not","that's":"that is","there's":"there is","here's":"here is",
+  "what's":"what is","let's":"let us","ain't":"is not","gonna":"going to","wanna":"want to"
+};
+function normalizeAnswer(text){
+  let t=String(text||"").toLowerCase().replace(/[’‘]/g,"'");
+  t=t.normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  for(const [from,to] of Object.entries(CONTRACTIONS)){
+    t=t.replace(new RegExp("\\b"+from+"\\b","g"),to);
+    const bare=from.replace("'","");
+    if(bare!==from)t=t.replace(new RegExp("\\b"+bare+"\\b","g"),to);
+  }
+  t=t.replace(/[^\p{L}\p{N}\s]/gu," ").replace(/\s+/g," ").trim();
+  if(LANG==="ko")t=t.replace(/\s+/g,"");
+  return t;
 }
-function evaluate(kind){
-  if(!session||!session.revealed)return;
+function expectedAnswers(card){
+  const out=[];
+  for(const raw of [card.frase,card.alternativa]){
+    let value=String(raw||"").trim();
+    if(!value)continue;
+    if(card.traducao&&value.endsWith("— "+card.traducao))value=value.slice(0,-(card.traducao.length+2)).trim();
+    else if(card.traducao&&value.endsWith("- "+card.traducao))value=value.slice(0,-(card.traducao.length+2)).trim();
+    if(value&&!out.includes(value))out.push(value);
+  }
+  return out;
+}
+function editDistance(a,b){
+  const m=a.length,n=b.length;
+  if(!m)return n; if(!n)return m;
+  let prev=Array.from({length:n+1},(_,j)=>j);
+  for(let i=1;i<=m;i++){
+    const cur=[i];
+    for(let j=1;j<=n;j++){
+      cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));
+    }
+    prev=cur;
+  }
+  return prev[n];
+}
+function similarity(a,b){
+  if(!a||!b)return 0;
+  if(a===b)return 1;
+  const ratio=1-editDistance(a,b)/Math.max(a.length,b.length);
+  const tokensA=new Set(a.split(" ").filter(Boolean)),tokensB=new Set(b.split(" ").filter(Boolean));
+  let overlap=0;
+  if(LANG!=="ko"&&tokensA.size&&tokensB.size){
+    let hits=0; tokensA.forEach(t=>{if(tokensB.has(t))hits++;});
+    overlap=hits/Math.max(tokensA.size,tokensB.size);
+  }
+  return Math.max(ratio,overlap);
+}
+function compareAnswer(input,card){
+  const heard=normalizeAnswer(input);
+  const expected=expectedAnswers(card);
+  if(!heard)return {result:"empty",score:0,matched:null,alternative:false};
+  let best={result:"different",score:0,matched:expected[0]||"",alternative:false};
+  expected.forEach((candidate,index)=>{
+    const norm=normalizeAnswer(candidate);
+    const score=similarity(heard,norm);
+    if(heard===norm){
+      best={result:"exact",score:1,matched:candidate,alternative:index>0};
+    }else if(best.result!=="exact"&&score>best.score){
+      best={result:score>=0.8?"close":"different",score,matched:candidate,alternative:index>0};
+    }
+  });
+  return best;
+}
+function feedbackHTML(card){
+  const attempt=session&&session.attempt;
+  if(!attempt)return "";
+  if(attempt.kind==="record"){
+    return `<div class="feedback feedback-close"><strong>Ouça sua gravação e compare.</strong><br>
+      <span class="note">A frase de referência está logo abaixo; use o botão Ouvir para comparar com a voz escolhida. A gravação fica só nesta tela e some ao sair do card.</span></div>`;
+  }
+  const verb=attempt.kind==="speak"?"O navegador entendeu":"Você escreveu";
+  if(attempt.result==="exact"){
+    return `<div class="feedback feedback-good"><strong>Acertou.</strong> ${attempt.alternative?"Sua forma também é natural e está aceita neste card.":"É isso mesmo."}<br>
+      <span class="note">${verb}: “${esc(attempt.input)}”</span></div>`;
+  }
+  if(attempt.result==="close"){
+    return `<div class="feedback feedback-close"><strong>Quase lá.</strong> Compare com a frase abaixo e veja o detalhe que faltou; variação natural não é erro grave.<br>
+      <span class="note">${verb}: “${esc(attempt.input)}”</span></div>`;
+  }
+  return `<div class="feedback feedback-different"><strong>Compare com a frase.</strong> Sua tentativa foi um bom começo; veja a forma natural abaixo e tente de novo na revisão.<br>
+    <span class="note">${verb}: “${esc(attempt.input)}”</span></div>`;
+}
+function revealWithAttempt(attempt){
+  if(!session||session.revealed)return;
+  stopAttemptMedia();
+  session.attempt=attempt;
+  session.revealed=true;
+  showCard(true);
+}
+
+/* ---------- Falar: reconhecimento e gravação ---------- */
+let activeRecognition=null,activeRecorder=null,activeStream=null,activeAudioUrl=null;
+function stopAttemptMedia(){
+  if(activeRecognition){try{activeRecognition.abort();}catch(e){} activeRecognition=null;}
+  if(activeRecorder&&activeRecorder.state!=="inactive"){try{activeRecorder.stop();}catch(e){}}
+  activeRecorder=null;
+  if(activeStream){activeStream.getTracks().forEach(t=>t.stop());activeStream=null;}
+  if(activeAudioUrl){URL.revokeObjectURL(activeAudioUrl);activeAudioUrl=null;}
+}
+function recognitionLocale(){
+  return LANG==="es"?"es-MX":Ikasi.defaultLocale(LANG);
+}
+function bindAttemptControls(card){
+  if(!session||session.revealed)return;
+  const typeInput=$("typeInput");
+  if(typeInput){
+    const check=()=>{
+      const value=typeInput.value.trim();
+      if(!value){
+        const st=document.querySelector("[data-type-status]");
+        if(st)st.textContent="Digite uma tentativa ou toque em “Não sei, ver resposta”.";
+        typeInput.focus(); return;
+      }
+      const cmp=compareAnswer(value,card);
+      revealWithAttempt({kind:"type",input:value,result:cmp.result,alternative:cmp.alternative});
+    };
+    const btn=document.querySelector("[data-check-type]");
+    if(btn)btn.addEventListener("click",check);
+    typeInput.addEventListener("keydown",e=>{
+      if(e.key==="Enter"){e.preventDefault();check();}
+    });
+    setTimeout(()=>{if(document.contains(typeInput))typeInput.focus();},60);
+  }
+  document.querySelectorAll("[data-show-answer]").forEach(b=>b.addEventListener("click",flip));
+  document.querySelectorAll("[data-switch-mode]").forEach(b=>b.addEventListener("click",()=>{
+    state.mode=b.dataset.switchMode; savePrefs(); renderModes(); updatePoolInfo();
+    session.attempt=null; showCard(false);
+  }));
+  const speakBtn=document.querySelector("[data-speak-start]");
+  if(speakBtn)speakBtn.addEventListener("click",()=>startRecognition(card,speakBtn,false));
+  const recordBtn=document.querySelector("[data-record-start]");
+  if(recordBtn)recordBtn.addEventListener("click",()=>toggleRecording(card,recordBtn));
+}
+function startRecognition(card,button,retried){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  const status=document.querySelector("[data-speak-status]");
+  const setStatus=t=>{if(status)status.textContent=t;};
+  if(!SR){
+    setStatus("Este navegador não oferece reconhecimento de voz. Grave e ouça sua voz, ou continue em Como dizer?/Digitar.");
+    return;
+  }
+  if(activeRecognition){try{activeRecognition.stop();}catch(e){} return;}
+  let recognition;
+  try{recognition=new SR();}catch(e){
+    setStatus("Não consegui iniciar o reconhecimento de voz neste navegador. Grave e ouça sua voz, ou continue em outro modo.");
+    return;
+  }
+  activeRecognition=recognition;
+  recognition.lang=retried&&LANG==="es"?"es-419":recognitionLocale();
+  recognition.interimResults=true;
+  recognition.maxAlternatives=3;
+  recognition.continuous=false;
+  let finalText="",alternatives=[],settled=false,errored=false;
+  const original=button.textContent;
+  button.textContent="Ouvindo… toque para parar";
+  button.setAttribute("aria-pressed","true");
+  setStatus("Ouvindo. Fale a frase agora.");
+  recognition.onresult=event=>{
+    let interim="";
+    for(let i=event.resultIndex;i<event.results.length;i++){
+      const result=event.results[i];
+      if(result.isFinal){
+        finalText+=result[0].transcript;
+        for(let j=0;j<result.length;j++)alternatives.push(result[j].transcript);
+      }else interim+=result[0].transcript;
+    }
+    if(interim)setStatus("Ouvindo: “"+interim+"”");
+  };
+  recognition.onerror=event=>{
+    errored=true;
+    const code=event.error||"";
+    if(code==="language-not-supported"&&LANG==="es"&&!retried){
+      activeRecognition=null;
+      button.textContent=original; button.removeAttribute("aria-pressed");
+      startRecognition(card,button,true);
+      return;
+    }
+    const messages={
+      "not-allowed":"O microfone foi bloqueado. Permita o microfone nas configurações do navegador ou grave/continue em outro modo.",
+      "service-not-allowed":"O navegador bloqueou o reconhecimento de voz. Grave e ouça sua voz, ou continue em Como dizer?/Digitar.",
+      "no-speech":"Não ouvi nada. Toque em Falar agora e tente de novo, um pouco mais perto do microfone.",
+      "audio-capture":"Não encontrei um microfone disponível. Confira o aparelho ou continue em outro modo.",
+      "network":"O reconhecimento de voz precisa de internet neste navegador e a conexão falhou. Grave e ouça sua voz, ou continue em outro modo.",
+      "aborted":"Reconhecimento interrompido. Toque em Falar agora para tentar de novo."
+    };
+    setStatus(messages[code]||"O reconhecimento de voz falhou agora. Grave e ouça sua voz, ou continue em Como dizer?/Digitar.");
+  };
+  recognition.onend=()=>{
+    if(activeRecognition===recognition)activeRecognition=null;
+    button.textContent=original; button.removeAttribute("aria-pressed");
+    if(settled)return; settled=true;
+    const candidates=[finalText,...alternatives].map(t=>String(t||"").trim()).filter(Boolean);
+    if(candidates.length){
+      let best=null;
+      for(const candidate of candidates){
+        const cmp=compareAnswer(candidate,card);
+        if(!best||cmp.score>best.cmp.score)best={candidate,cmp};
+      }
+      revealWithAttempt({kind:"speak",input:best.candidate,result:best.cmp.result,alternative:best.cmp.alternative});
+    }else if(!errored){
+      setStatus("Não ouvi uma frase completa. Toque em Falar agora e tente de novo, ou grave e ouça sua voz.");
+    }
+  };
+  try{recognition.start();}
+  catch(e){
+    activeRecognition=null;
+    button.textContent=original; button.removeAttribute("aria-pressed");
+    setStatus("Não consegui iniciar o reconhecimento de voz. Grave e ouça sua voz, ou continue em outro modo.");
+  }
+}
+async function toggleRecording(card,button){
+  const status=document.querySelector("[data-speak-status]");
+  const area=document.querySelector("[data-record-area]");
+  const setStatus=t=>{if(status)status.textContent=t;};
+  if(activeRecorder&&activeRecorder.state!=="inactive"){
+    activeRecorder.stop();
+    return;
+  }
+  if(!window.MediaRecorder||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+    setStatus("Este navegador não oferece gravação de voz aqui. Continue em Como dizer? ou Digitar.");
+    return;
+  }
+  let stream;
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({audio:true});
+  }catch(e){
+    setStatus("O microfone foi bloqueado ou não está disponível. Permita o microfone nas configurações do navegador ou continue em Como dizer?/Digitar.");
+    return;
+  }
+  activeStream=stream;
+  const chunks=[];
+  let recorder;
+  try{recorder=new MediaRecorder(stream);}
+  catch(e){
+    stream.getTracks().forEach(t=>t.stop()); activeStream=null;
+    setStatus("Não consegui gravar neste navegador. Continue em Como dizer? ou Digitar.");
+    return;
+  }
+  activeRecorder=recorder;
+  const original=button.textContent;
+  button.textContent="Parar gravação";
+  button.setAttribute("aria-pressed","true");
+  setStatus("Gravando. Fale a frase e toque em Parar gravação.");
+  recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};
+  recorder.onstop=()=>{
+    button.textContent=original; button.removeAttribute("aria-pressed");
+    if(activeStream){activeStream.getTracks().forEach(t=>t.stop());activeStream=null;}
+    if(activeRecorder===recorder)activeRecorder=null;
+    if(!area||!document.contains(area))return;
+    if(activeAudioUrl)URL.revokeObjectURL(activeAudioUrl);
+    activeAudioUrl=URL.createObjectURL(new Blob(chunks,{type:recorder.mimeType||"audio/webm"}));
+    area.innerHTML=`<p class="section-label">Sua voz</p>
+      <audio class="record-playback" controls src="${activeAudioUrl}"></audio>
+      <div class="card-actions"><button class="btn accent" type="button" data-record-compare>Ver resposta e comparar</button></div>`;
+    const compareBtn=area.querySelector("[data-record-compare]");
+    if(compareBtn)compareBtn.addEventListener("click",()=>{
+      const url=activeAudioUrl; activeAudioUrl=null;
+      revealWithAttempt({kind:"record",input:"",result:"recorded",alternative:false});
+      const box=$("cardBox");
+      if(box&&url){
+        const div=document.createElement("div");
+        div.innerHTML=`<p class="section-label">Sua gravação</p><audio class="record-playback" controls src="${url}"></audio>`;
+        box.appendChild(div);
+        activeAudioUrl=url;
+      }
+    });
+    setStatus("Gravação pronta. Ouça sua voz e depois compare com a resposta.");
+  };
+  recorder.start();
+}
+
+/* ---------- Revisão em quatro avaliações ---------- */
+const GRADES=["again","hard","good","easy"];
+const GRADE_LABELS={again:"Errei",hard:"Difícil",good:"Bom",easy:"Fácil"};
+function scheduleFor(previous,grade){
+  const cur=previous&&Number(previous.interval)>0?Number(previous.interval):0;
+  if(grade==="again")return 0;
+  if(grade==="hard"){
+    if(cur<=1)return 1;
+    return Math.min(60,Math.max(2,Math.round(cur*1.2)));
+  }
+  const steps=[1,3,7,14,30,60];
+  let good=steps.find(step=>step>cur);
+  if(good===undefined)good=Math.min(90,Math.round(cur*1.5));
+  if(!previous||cur===0)good=3;
+  if(grade==="good")return good;
+  return Math.min(120,Math.max(good+1,Math.round(cur*2.5),previous&&cur>0?0:7));
+}
+function gradeWhenLabel(interval){
+  if(interval<=0)return "hoje de novo";
+  if(interval===1)return "amanhã";
+  return "em "+interval+" dias";
+}
+function updateGradeButtons(card){
+  document.querySelectorAll("[data-grade]").forEach(btn=>{
+    const grade=btn.dataset.grade;
+    const when=btn.querySelector("[data-grade-when]");
+    if(when)when.textContent=gradeWhenLabel(scheduleFor(progress[card.id]||null,grade));
+  });
+}
+window.IkasiLanguageTest={normalizeAnswer,compareAnswer,scheduleFor,gradeWhenLabel,expectedAnswers};
+
+function evaluate(grade){
+  if(!session||!session.revealed||!GRADES.includes(grade))return;
+  stopAttemptMedia();
   const c=session.queue[session.idx];
   const previous=progress[c.id]?Object.assign({},progress[c.id]):null;
-  session.history.push({idx:session.idx,known:session.known,review:session.review,reviewIds:session.reviewCards.map(x=>x.id),cardId:c.id,previous,date:todayKey()});
-  const interval=nextInterval(previous,kind); const now=Date.now();
+  session.history.push({
+    idx:session.idx,known:session.known,review:session.review,
+    counts:Object.assign({},session.counts),evaluated:session.evaluated,
+    queueIds:session.queue.map(x=>x.id),requeued:Object.assign({},session.requeued),
+    reviewIds:session.reviewCards.map(x=>x.id),cardId:c.id,previous,date:todayKey(),
+    attempt:session.attempt?Object.assign({},session.attempt):null
+  });
+  const interval=scheduleFor(previous,grade); const now=Date.now();
   progress[c.id]={
-    status:kind,
+    status:(grade==="good"||grade==="easy")?"known":"review",
+    grade,
     reps:(previous&&previous.reps?previous.reps:0)+1,
-    lapses:(previous&&previous.lapses?previous.lapses:0)+(kind==="review"?1:0),
-    interval,last:now,due:now+interval*DAY
+    lapses:(previous&&previous.lapses?previous.lapses:0)+(grade==="again"?1:0),
+    interval,last:now,due:grade==="again"?now+10*60*1000:now+interval*DAY
   };
   saveProgress();
   activity.dates[todayKey()]=(activity.dates[todayKey()]||0)+1;
   Ikasi.saveJSON(KEYS.activity,activity);
-  if(kind==="known")session.known++; else{session.review++;session.reviewCards.push(c);}
-  session.idx++; saveSessionState(); renderStats();
+  session.counts[grade]++;
+  session.evaluated++;
+  if(grade==="good"||grade==="easy")session.known++;
+  else{
+    session.review++;
+    if(!session.reviewCards.some(x=>x.id===c.id))session.reviewCards.push(c);
+  }
+  session.attempt=null;
+  session.idx++;
+  if(grade==="again"&&!session.requeued[c.id]){
+    session.requeued[c.id]=1;
+    const insertAt=Math.min(session.queue.length,session.idx+3);
+    session.queue.splice(insertAt,0,c);
+  }
+  saveSessionState(); renderStats();
   if(session.idx>=session.queue.length)endSession(); else showCard();
 }
 function undo(){
   if(!session||!session.history.length)return;
+  stopAttemptMedia();
   const snap=session.history.pop();
   if(snap.previous)progress[snap.cardId]=snap.previous; else delete progress[snap.cardId];
   saveProgress();
   if(activity.dates[snap.date]>0)activity.dates[snap.date]--;
   Ikasi.saveJSON(KEYS.activity,activity);
   const byId=new Map(allCards.map(c=>[c.id,c]));
+  if(Array.isArray(snap.queueIds)){
+    const queue=snap.queueIds.map(id=>byId.get(id)).filter(Boolean);
+    if(queue.length)session.queue=queue;
+  }
   session.idx=snap.idx; session.known=snap.known; session.review=snap.review;
+  session.counts=snap.counts||{again:snap.review||0,hard:0,good:snap.known||0,easy:0};
+  session.evaluated=typeof snap.evaluated==="number"?snap.evaluated:(snap.known||0)+(snap.review||0);
+  session.requeued=snap.requeued||{};
+  session.attempt=snap.attempt||null;
   session.reviewCards=snap.reviewIds.map(id=>byId.get(id)).filter(Boolean);
   saveSessionState(); renderStats(); showCard(true);
   Ikasi.toast("Avaliação desfeita.");
 }
 function endSession(){
+  stopAttemptMedia();
   try{localStorage.removeItem(KEYS.session);}catch(e){}
   activity.sessions=(activity.sessions||0)+1; Ikasi.saveJSON(KEYS.activity,activity);
   $("studyView").classList.add("hidden");
   const s=$("summaryView"); s.classList.remove("hidden");
-  const total=session.queue.length; const minutes=Math.max(1,Math.round((Date.now()-session.startedAt)/60000));
+  const total=session.evaluated||session.queue.length; const minutes=Math.max(1,Math.round((Date.now()-session.startedAt)/60000));
+  const counts=session.counts||{again:session.review||0,hard:0,good:session.known||0,easy:0};
   const recommendation=session.review===0
-    ? "Você acertou tudo nesta sessão. Que tal tentar outra categoria ou o próximo nível?"
+    ? "Você foi bem em tudo nesta sessão. Que tal tentar outra categoria, o próximo nível ou os modos Digitar e Falar?"
     : session.review>=Math.ceil(total/2)
-      ? "Vale repetir os cards de revisão agora, enquanto eles estão frescos na memória."
-      : "Bom ritmo. Os cards marcados para revisar voltarão na data certa.";
+      ? "Vale repetir os cards marcados como Errei ou Difícil agora, enquanto eles estão frescos na memória."
+      : "Bom ritmo. Cada card volta na data combinada com a sua avaliação: Errei hoje, Difícil mais cedo, Bom e Fácil mais espaçados.";
   const goal=Ikasi.dailyGoal?Ikasi.dailyGoal():10; const todayCount=activity.dates[todayKey()]||0;
   s.innerHTML=`<h2 tabindex="-1" id="summaryTitle">Sessão concluída</h2>
     <p class="note">Meta de hoje: ${Math.min(todayCount,goal)} de ${goal} cards${todayCount>=goal?" · meta batida":""} · sequência de ${streak()} dia${streak()===1?"":"s"}.</p>
-    <div class="nums"><div class="num"><b>${total}</b>estudados</div><div class="num"><b>${session.known}</b>já sei</div><div class="num"><b>${session.review}</b>revisar</div><div class="num"><b>${minutes}</b>min aprox.</div></div>
+    <div class="nums"><div class="num"><b>${total}</b>estudados</div><div class="num"><b>${counts.again}</b>errei</div><div class="num"><b>${counts.hard}</b>difícil</div><div class="num"><b>${counts.good}</b>bom</div><div class="num"><b>${counts.easy}</b>fácil</div><div class="num"><b>${minutes}</b>min aprox.</div></div>
     <p>${recommendation}</p>
     ${session.reviewCards.length?`<h3>Para revisar desta sessão</h3><div class="review-list">${session.reviewCards.map(c=>`<div><strong>${esc(c.frase)}</strong><br><span class="note">${esc(c.traducao)} · ${esc(c.nivel)} · ${esc(c.categoria)}</span></div>`).join("")}</div>`:""}
     <div class="row">
@@ -386,6 +755,7 @@ function endSession(){
   const title=$("summaryTitle"); if(title)title.focus({preventScroll:true});
 }
 function goHome(){
+  stopAttemptMedia();
   session=null;
   $("studyView").classList.add("hidden"); $("summaryView").classList.add("hidden"); $("homeView").classList.remove("hidden");
   renderAll(); renderResume(); window.scrollTo({top:0,behavior:"smooth"});
@@ -394,6 +764,7 @@ function saveSessionState(){
   if(!session)return;
   Ikasi.saveJSON(KEYS.session,{
     ids:session.queue.map(c=>c.id),idx:session.idx,known:session.known,review:session.review,
+    counts:session.counts,evaluated:session.evaluated,requeued:session.requeued,
     reviewIds:session.reviewCards.map(c=>c.id),label:session.label,
     level:state.level,category:state.category,mode:state.mode,size:state.size
   });
@@ -417,10 +788,16 @@ function renderResume(){
     if(!queue.length||saved.idx>=queue.length){try{localStorage.removeItem(KEYS.session);}catch(e){}renderResume();return;}
     if(saved.level&&LEVELS[saved.level])state.level=saved.level;
     if(saved.category)state.category=saved.category;
-    if(saved.mode)state.mode=saved.mode;
+    if(saved.mode&&["say","understand","listen","type","speak"].includes(saved.mode))state.mode=saved.mode;
     if(saved.size)state.size=saved.size;
     savePrefs(); renderAll();
-    session={queue,idx:saved.idx,known:saved.known||0,review:saved.review||0,reviewCards:(saved.reviewIds||[]).map(id=>byId.get(id)).filter(Boolean),revealed:false,history:[],label:saved.label||LANGS[LANG],startedAt:Date.now()};
+    const savedCounts=saved.counts&&typeof saved.counts==="object"
+      ? {again:Number(saved.counts.again||0),hard:Number(saved.counts.hard||0),good:Number(saved.counts.good||0),easy:Number(saved.counts.easy||0)}
+      : {again:saved.review||0,hard:0,good:saved.known||0,easy:0};
+    session={queue,idx:saved.idx,known:saved.known||0,review:saved.review||0,counts:savedCounts,
+      evaluated:typeof saved.evaluated==="number"?saved.evaluated:(saved.known||0)+(saved.review||0),
+      requeued:saved.requeued&&typeof saved.requeued==="object"?saved.requeued:{},attempt:null,
+      reviewCards:(saved.reviewIds||[]).map(id=>byId.get(id)).filter(Boolean),revealed:false,history:[],label:saved.label||LANGS[LANG],startedAt:Date.now()};
     showStudy(); showCard();
   });
   $("discardBtn").addEventListener("click",()=>{try{localStorage.removeItem(KEYS.session);}catch(e){}renderResume();});
@@ -431,8 +808,7 @@ $("dueBtn").addEventListener("click",()=>startSession(dueCards().slice(0,20),`${
 $("favoritesBtn").addEventListener("click",()=>startSession(shuffle(allCards.filter(c=>favorites.has(c.id))).slice(0,20),`${LANGS[LANG]} · favoritos`));
 $("quitBtn").addEventListener("click",goHome);
 $("flipBtn").addEventListener("click",flip);
-$("btnReview").addEventListener("click",()=>evaluate("review"));
-$("btnKnown").addEventListener("click",()=>evaluate("known"));
+document.querySelectorAll("[data-grade]").forEach(btn=>btn.addEventListener("click",()=>evaluate(btn.dataset.grade)));
 $("undoBtn").addEventListener("click",undo);
 $("retryLoad").addEventListener("click",loadCards);
 document.addEventListener("ikasi:goal-changed",()=>renderStats());
@@ -441,9 +817,11 @@ document.addEventListener("keydown",e=>{
   const typing=["INPUT","TEXTAREA","SELECT"].includes(tag);
   if(e.key==="Escape"){ closeModal($("addOverlay")); closeModal($("reportOverlay")); return; }
   if($("studyView").classList.contains("hidden")||typing)return;
-  if((e.key===" "||e.key==="Enter")&&tag!=="BUTTON"){e.preventDefault();flip();}
-  else if(e.key==="1")evaluate("review");
-  else if(e.key==="2")evaluate("known");
+  if((e.key===" "||e.key==="Enter")&&tag!=="BUTTON"&&state.mode!=="type"&&state.mode!=="speak"){e.preventDefault();flip();}
+  else if(e.key==="1")evaluate("again");
+  else if(e.key==="2")evaluate("hard");
+  else if(e.key==="3")evaluate("good");
+  else if(e.key==="4")evaluate("easy");
   else if(e.key.toLowerCase()==="u"||e.key==="Backspace"){e.preventDefault();undo();}
 });
 
