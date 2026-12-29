@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "ikasi-v8-mobile-2026-12-28";
+const CACHE = "ikasi-v9-fase1-2026-12-28";
 const CORE = [
   "./", "./index.html", "./ingles.html", "./espanhol.html", "./coreano.html", "./privacidade.html",
   "./assets/ikasi.css", "./assets/ikasi-logo.svg", "./assets/common.js", "./assets/firebase-config.js",

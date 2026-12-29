@@ -82,6 +82,8 @@
     <div class="panel" style="padding:18px 22px">
       <div class="row spread"><strong id="goalText">Meta de hoje: 0 de 10 cards</strong><span class="note">Poucos minutos por dia vencem uma maratona rara.</span></div>
       <div class="bar" id="goalBarWrap" role="progressbar" aria-label="Meta diária" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><i id="goalBar" style="width:0%"></i></div>
+      <p class="note" data-sync-status role="status"></p>
+      <div data-goal-reminder></div>
     </div>
 
     <section class="panel" aria-labelledby="levelTitle">
@@ -114,6 +116,19 @@
         <button class="btn accent" id="startBtn" type="button">Começar a estudar</button>
       </div>
       <p class="note">Seu progresso é sincronizado com sua conta e também fica em cache neste aparelho para uso offline.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="voiceTitle">
+      <h2 id="voiceTitle">Voz de pronúncia</h2>
+      <p class="note">O Ikasi prefere automaticamente vozes femininas naturais do seu aparelho ou navegador. A qualidade depende das vozes disponíveis; se houver uma voz melhor instalada, ela aparece primeiro na lista. A mesma voz vale para os cards do Ikasi e para os seus cards pessoais.</p>
+      <div class="voice-row">
+        <div>
+          <label for="voiceSelect">Voz de Inglês neste aparelho</label>
+          <select id="voiceSelect"></select>
+        </div>
+        <button class="btn ghost" id="voiceTest" type="button">Testar voz</button>
+      </div>
+      <p class="note" id="voiceNote" role="status"></p>
     </section>
 
     <section class="panel" aria-labelledby="searchTitle">
@@ -157,7 +172,7 @@
     </div>
     <details class="more">
       <summary>Detalhes técnicos e privacidade</summary>
-      <p>Esta página carrega só os cards deste idioma e guarda uma cópia no aparelho para uso offline. Depois do login, progresso, favoritos, preferências e cards pessoais são sincronizados no Firebase e também ficam em cache local para uso offline. O áudio usa a voz disponível no seu aparelho, por isso a pronúncia pode variar.</p>
+      <p>Esta página carrega só os cards deste idioma e guarda uma cópia no aparelho para uso offline. Depois do login, progresso, favoritos, preferências e cards pessoais são sincronizados no Firebase e também ficam em cache local para uso offline. O áudio usa a voz do seu aparelho ou navegador, com preferência por vozes femininas naturais; você pode testar e trocar a voz na parte “Voz de pronúncia”. A pronúncia pode variar conforme as vozes instaladas.</p>
     </details>
   </footer>
 </main>

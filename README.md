@@ -27,9 +27,17 @@ permite continuar de onde a pessoa parou.
 - Cada card tem situação prática, frase, tradução, explicação de uso,
   minidiálogo com tradução, tom, alternativa e observação quando úteis.
 - Três modos: **Como dizer?**, **Entender o idioma** e **Escutar**.
-- Áudio em velocidade normal ou devagar, incluindo o minidiálogo.
+- Áudio em velocidade normal ou devagar, incluindo o minidiálogo, com
+  preferência automática por vozes femininas naturais do aparelho e seletor
+  de voz com teste em cada página de idioma (a mesma voz vale para cards
+  pessoais). A qualidade depende das vozes instaladas no aparelho/navegador.
 - Revisão inteligente com intervalos crescentes e fila de “revisar hoje”.
-- Desfazer avaliação, retomar sessão interrompida, meta diária e sequência de dias.
+- Desfazer avaliação, retomar sessão interrompida, sequência de dias e meta
+  diária configurável (5, 10 ou 20 cards) com lembrete opcional com horário.
+- Início guiado após o cadastro (idioma, objetivo, tempo por dia e teste
+  rápido de nível, sem bloquear níveis) e painel Hoje na página inicial com
+  revisões vencidas, meta, sequência, progresso dos três idiomas e frase do dia.
+- Indicador de sincronização no topo: salvando, salvo na conta, offline ou erro.
 - Busca de frases, favoritos e botão para reportar erro em um card.
 - Cards pessoais, backup privado do progresso e importação do backup.
 - Tema escuro por padrão, com tema claro opcional.
@@ -46,8 +54,9 @@ espanhol.html              página de espanhol
 coreano.html               página de coreano
 assets/ikasi.css           visual compartilhado
 assets/ikasi-logo.svg      logo “Arcos trilíngues”
-assets/common.js           tema, compartilhar, instalação e offline
-assets/home.js             progresso resumido da página inicial
+assets/common.js           tema, compartilhar, instalação, offline, meta/
+                           lembrete, vozes, sincronização e início guiado
+assets/home.js             progresso resumido e painel Hoje da página inicial
 assets/firebase-config.js   configuração pública do Firebase
 assets/account.js          conta, login e sincronização
 privacidade.html           privacidade e uso dos dados
@@ -137,3 +146,17 @@ Cloud Firestore. As senhas não são salvas no Firestore. O projeto configurado 
 (`southamerica-east1`), domínios `dan-henrique.github.io` e `localhost`
 autorizados e regras de `firebase/firestore.rules` publicadas em 2026-12-28.
 Detalhes em `firebase/PLANO-FIREBASE.md`.
+
+## Meta, lembrete e vozes
+
+A meta diária (5, 10 ou 20 cards), o lembrete, o início guiado e a voz
+escolhida ficam nas preferências sincronizadas da conta. O lembrete aparece
+dentro do Ikasi quando ele está aberto ou instalado e, com permissão, também
+como notificação do navegador. Sem um servidor de notificações push, o aviso
+não é garantido com o site totalmente fechado.
+
+A pronúncia usa a síntese de voz do aparelho/navegador, preferindo vozes
+femininas naturais conhecidas (por exemplo Aria/Jenny/Samantha em inglês,
+Dalia/Paloma/Sabina em espanhol e SunHi/Heami/Yuna em coreano, quando
+existirem). Decisão de Danilo em 2026-12-28: por enquanto, só melhorar a voz do
+aparelho. Nada de áudios pré-gerados nem de conta em serviço de voz agora.

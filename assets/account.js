@@ -25,6 +25,7 @@
   let syncing = false;
   let pendingSyncKeys = new Set();
   let intendedDestination = null;
+  let syncState = null;
   let modal = null;
   let lastFocus = null;
 
@@ -68,13 +69,37 @@
     }
     return [...byId.values()];
   }
+  function mergePrefs(localPrefs, cloudPrefs){
+    const local = localPrefs && typeof localPrefs === "object" ? localPrefs : {};
+    const cloud = cloudPrefs && typeof cloudPrefs === "object" ? cloudPrefs : {};
+    const merged = Object.assign({}, cloud, local);
+    for(const lang of LANGS){
+      if(cloud[lang] || local[lang]) merged[lang] = Object.assign({}, cloud[lang] || {}, local[lang] || {});
+    }
+    if(cloud.voices || local.voices){
+      merged.voices = Object.assign({}, cloud.voices || {}, local.voices || {});
+    }
+    const pickNewer = (a, b)=>{
+      if(!a) return b; if(!b) return a;
+      return Number(a.updatedAt || 0) >= Number(b.updatedAt || 0) ? a : b;
+    };
+    const onboarding = pickNewer(local.onboarding, cloud.onboarding);
+    if(onboarding) merged.onboarding = clone(onboarding);
+    const reminder = pickNewer(local.reminder, cloud.reminder);
+    if(reminder) merged.reminder = clone(reminder);
+    if(local.dailyGoal == null && cloud.dailyGoal != null) merged.dailyGoal = cloud.dailyGoal;
+    else if(local.dailyGoal != null && cloud.dailyGoal != null &&
+      Number(cloud.dailyGoalUpdatedAt || 0) > Number(local.dailyGoalUpdatedAt || 0)){
+      merged.dailyGoal = cloud.dailyGoal;
+      merged.dailyGoalUpdatedAt = cloud.dailyGoalUpdatedAt;
+    }
+    return merged;
+  }
   function mergeState(local, cloud){
-    const cloudPrefs = cloud && cloud.prefs && typeof cloud.prefs === "object" ? cloud.prefs : {};
-    const localPrefs = local && local.prefs && typeof local.prefs === "object" ? local.prefs : {};
     return {
       progress: mergeProgress(local && local.progress, cloud && cloud.progress),
       favorites: [...new Set([...(cloud && cloud.favorites || []), ...(local && local.favorites || [])])],
-      prefs: Object.assign({}, cloudPrefs, localPrefs),
+      prefs: mergePrefs(local && local.prefs, cloud && cloud.prefs),
       activity: mergeActivity(local && local.activity, cloud && cloud.activity),
       personalCards: mergePersonal(local && local.personalCards, cloud && cloud.personalCards),
       theme: (local && local.theme) || (cloud && cloud.theme) || "dark",
@@ -88,6 +113,8 @@
     mergeActivity,
     mergePersonal,
     mergeState,
+    mergePrefs,
+    get syncState(){ return syncState; },
     get user(){ return currentUser; },
     syncNow: function(){ return syncNow(true); }
   };
@@ -175,8 +202,17 @@
       btn.setAttribute("aria-label", currentUser ? `Minha conta: ${currentUser.email || label}` : "Entrar ou criar conta");
     });
   }
-  function setSyncStatus(text){
+  function setSyncStatus(text, state){
     document.querySelectorAll("[data-sync-status]").forEach(el=>{ el.textContent = text; });
+    if(state){
+      syncState = state;
+      document.dispatchEvent(new CustomEvent("ikasi:sync-state", {detail:{state, message:text}}));
+    }
+  }
+  function emitAuthState(){
+    document.dispatchEvent(new CustomEvent("ikasi:auth-state", {
+      detail:{signedIn:Boolean(currentUser), verified:Boolean(currentUser && currentUser.emailVerified)}
+    }));
   }
   function escapeHTML(value){
     return String(value == null ? "" : value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -510,7 +546,7 @@
   }
   async function initialSync(){
     if(!currentUser || !currentUser.emailVerified) return;
-    setSyncStatus("Sincronizando seu progresso...");
+    setSyncStatus("Sincronizando seu progresso...", navigator.onLine ? "saving" : "offline");
     const local = readLocalState();
     const cloud = await loadCloudState(currentUser.uid);
     const merged = mergeState(local, cloud);
@@ -523,7 +559,7 @@
     const after = comparable(merged);
     writeLocalState(merged);
     if(comparable(cloud) !== after) await uploadState(merged, null);
-    setSyncStatus("Progresso sincronizado com sua conta.");
+    setSyncStatus("Progresso sincronizado com sua conta.", "saved");
     if(before !== after){
       const flag = `ikasi_cloud_reloaded_${currentUser.uid}_${location.pathname}`;
       if(!sessionStorage.getItem(flag)){
@@ -538,13 +574,13 @@
     const keys = new Set(pendingSyncKeys);
     pendingSyncKeys.clear();
     syncing = true;
-    setSyncStatus("Sincronizando...");
+    setSyncStatus("Sincronizando...", navigator.onLine ? "saving" : "offline");
     try{
       await uploadState(readLocalState(), force ? null : keys);
-      setSyncStatus("Progresso sincronizado com sua conta.");
+      setSyncStatus("Progresso sincronizado com sua conta.", "saved");
     }catch(error){
       keys.forEach(key=>pendingSyncKeys.add(key));
-      setSyncStatus("Sem sincronização agora. O progresso está salvo neste aparelho.");
+      setSyncStatus("Sem sincronização agora. O progresso está salvo neste aparelho.", navigator.onLine ? "error" : "offline");
       throw error;
     }finally{ syncing = false; }
   }
@@ -553,6 +589,7 @@
     const syncKeys = [KEYS.progress, KEYS.favorites, KEYS.prefs, KEYS.activity, KEYS.extra, KEYS.theme];
     if(key && !syncKeys.includes(key)) return;
     if(key) pendingSyncKeys.add(key);
+    setSyncStatus(navigator.onLine ? "Salvando..." : "Offline. O progresso está salvo neste aparelho.", navigator.onLine ? "saving" : "offline");
     clearTimeout(syncTimer);
     syncTimer = setTimeout(()=>syncNow(false).catch(()=>{}), 900);
   }
@@ -560,6 +597,7 @@
   async function handleUser(user, forceRender){
     currentUser = user || null;
     setAccountButtons();
+    if(!currentUser || !currentUser.emailVerified) emitAuthState();
     if(!configured) return;
     if(isLanguagePage && (!currentUser || !currentUser.emailVerified)){
       lockGate(true);
@@ -569,7 +607,7 @@
     lockGate(false);
     if(currentUser && currentUser.emailVerified){
       try{ await initialSync(); }
-      catch(error){ setSyncStatus("Não consegui sincronizar agora. O progresso local continua disponível."); }
+      catch(error){ setSyncStatus("Não consegui sincronizar agora. O progresso local continua disponível.", navigator.onLine ? "error" : "offline"); }
       if(!intendedDestination) intendedDestination = sessionStorage.getItem("ikasi_intended_destination");
       if(intendedDestination){
         const destination = intendedDestination;
@@ -578,6 +616,7 @@
         location.href = destination;
         return;
       }
+      emitAuthState();
       if(modal && !modal.classList.contains("hidden")) renderAccount("account");
     }else if(forceRender && modal && !modal.classList.contains("hidden")){
       renderAccount(currentUser ? "account" : "login");
@@ -606,6 +645,11 @@
     scheduleSync(event.detail && event.detail.key);
   });
   window.addEventListener("online", ()=>scheduleSync(null));
+  window.addEventListener("offline", ()=>{
+    if(currentUser && currentUser.emailVerified){
+      setSyncStatus("Offline. O progresso está salvo neste aparelho.", "offline");
+    }
+  });
   document.addEventListener("visibilitychange", ()=>{
     if(document.visibilityState === "hidden") syncNow(false).catch(()=>{});
   });

@@ -50,6 +50,8 @@ function migrateProgress(){
 function saveProgress(){ Ikasi.saveJSON(KEYS.progress,progress); }
 function saveFavorites(){ Ikasi.saveJSON(KEYS.favorites,[...favorites]); }
 function savePrefs(){
+  prefsAll=Ikasi.loadJSON(KEYS.prefs,{});
+  if(!prefsAll||typeof prefsAll!=="object")prefsAll={};
   prefsAll[LANG]={level:state.level,category:state.category,mode:state.mode,size:state.size};
   prefsAll.lastLang=LANG;
   Ikasi.saveJSON(KEYS.prefs,prefsAll);
@@ -98,8 +100,29 @@ async function loadCards(){
     el.classList.remove("hidden"); $("retryWrap").classList.remove("hidden");
     el.innerHTML="<strong>Não consegui carregar os cards agora.</strong> Confira sua conexão e tente de novo. Seus cards pessoais e seu progresso continuam salvos neste navegador.";
   }
-  mergeCards(); renderAll(); renderResume();
+  cardsReady=true;
+  mergeCards(); renderAll(); renderResume(); maybeAutoStart();
 }
+let cardsReady=false, authReady=false, autoStartDone=false;
+function maybeAutoStart(){
+  if(autoStartDone||!cardsReady||!authReady||!allCards.length)return;
+  const params=new URLSearchParams(location.search);
+  const guided=params.get("inicio")==="guiado";
+  const review=params.get("revisar")==="hoje";
+  if(!guided&&!review)return;
+  autoStartDone=true;
+  history.replaceState(null,"",location.pathname+location.hash);
+  if(review){
+    const due=dueCards().slice(0,20);
+    if(due.length){startSession(due,`${LANGS[LANG]} · revisar hoje`);return;}
+    Ikasi.toast("Nada vencido para revisar agora. Começando uma sessão normal.");
+  }
+  startSession();
+}
+document.addEventListener("ikasi:auth-state",event=>{
+  authReady=Boolean(event.detail&&event.detail.signedIn&&event.detail.verified);
+  maybeAutoStart();
+});
 function cardsFor(level,category){
   return allCards.filter(c=>(!level||c.nivel===level)&&(!category||category==="Todas"||c.categoria===category));
 }
@@ -129,13 +152,14 @@ function renderAll(){
   renderStats(); renderLevels(); renderCategories(); renderModes(); renderSizes(); updatePoolInfo(); renderPersonal(); renderSearch();
 }
 function renderStats(){
-  const s=languageStats(); const today=activity.dates[todayKey()]||0; const goal=10;
+  const s=languageStats(); const today=activity.dates[todayKey()]||0; const goal=Ikasi.dailyGoal?Ikasi.dailyGoal():10;
   $("statDue").textContent=s.due;
   $("statKnown").textContent=s.known;
   $("statStudied").textContent=s.studied;
   $("statStreak").textContent=streak();
   $("goalText").textContent=`Meta de hoje: ${Math.min(today,goal)} de ${goal} cards`;
   $("goalBar").style.width=Math.min(100,today/goal*100)+"%";
+  $("goalBarWrap").setAttribute("aria-valuemax",String(goal));
   $("goalBarWrap").setAttribute("aria-valuenow",String(Math.min(today,goal)));
   $("dueBtn").disabled=s.due===0;
   $("dueBtn").textContent=s.due?`Revisar ${Math.min(s.due,20)} de hoje`:"Nada para revisar hoje";
@@ -343,7 +367,9 @@ function endSession(){
     : session.review>=Math.ceil(total/2)
       ? "Vale repetir os cards de revisão agora, enquanto eles estão frescos na memória."
       : "Bom ritmo. Os cards marcados para revisar voltarão na data certa.";
+  const goal=Ikasi.dailyGoal?Ikasi.dailyGoal():10; const todayCount=activity.dates[todayKey()]||0;
   s.innerHTML=`<h2 tabindex="-1" id="summaryTitle">Sessão concluída</h2>
+    <p class="note">Meta de hoje: ${Math.min(todayCount,goal)} de ${goal} cards${todayCount>=goal?" · meta batida":""} · sequência de ${streak()} dia${streak()===1?"":"s"}.</p>
     <div class="nums"><div class="num"><b>${total}</b>estudados</div><div class="num"><b>${session.known}</b>já sei</div><div class="num"><b>${session.review}</b>revisar</div><div class="num"><b>${minutes}</b>min aprox.</div></div>
     <p>${recommendation}</p>
     ${session.reviewCards.length?`<h3>Para revisar desta sessão</h3><div class="review-list">${session.reviewCards.map(c=>`<div><strong>${esc(c.frase)}</strong><br><span class="note">${esc(c.traducao)} · ${esc(c.nivel)} · ${esc(c.categoria)}</span></div>`).join("")}</div>`:""}
@@ -409,6 +435,7 @@ $("btnReview").addEventListener("click",()=>evaluate("review"));
 $("btnKnown").addEventListener("click",()=>evaluate("known"));
 $("undoBtn").addEventListener("click",undo);
 $("retryLoad").addEventListener("click",loadCards);
+document.addEventListener("ikasi:goal-changed",()=>renderStats());
 document.addEventListener("keydown",e=>{
   const tag=document.activeElement&&document.activeElement.tagName;
   const typing=["INPUT","TEXTAREA","SELECT"].includes(tag);
@@ -423,14 +450,36 @@ document.addEventListener("keydown",e=>{
 /* ---------- Áudio ---------- */
 let speakingButton=null;
 function chooseVoice(){
-  if(!("speechSynthesis" in window))return null;
-  const voices=speechSynthesis.getVoices();
-  const preferences=LANG==="es"?["es-419","es-MX","es-US","es-CO","es-AR","es-ES"]:LANG==="ko"?["ko-KR","ko"]:["en-US","en"];
-  for(const pref of preferences){
-    const voice=voices.find(v=>v.lang&&v.lang.toLowerCase()===pref.toLowerCase())||voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith(pref.toLowerCase()));
-    if(voice)return voice;
+  return Ikasi.chooseVoice(LANG);
+}
+const VOICE_TEST_PHRASES={
+  en:"Hi! This is the voice you will hear while you study.",
+  es:"Hola. Esta es la voz que vas a escuchar mientras estudias.",
+  ko:"안녕하세요. 공부할 때 듣게 될 목소리예요."
+};
+function renderVoiceSelector(){
+  const select=$("voiceSelect"); if(!select)return;
+  const voices=Ikasi.listVoices(LANG);
+  const chosen=chooseVoice();
+  if(!voices.length){
+    select.innerHTML='<option value="">Nenhuma voz deste idioma encontrada neste aparelho</option>';
+    select.disabled=true;
+    $("voiceTest").disabled=true;
+    $("voiceNote").textContent="Este aparelho ou navegador não ofereceu uma voz de "+LANGS[LANG].toLowerCase()+" agora. Tente outro navegador ou instale uma voz deste idioma nas configurações do aparelho.";
+    return;
   }
-  return voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith(LANG))||null;
+  select.disabled=false;
+  $("voiceTest").disabled=false;
+  select.innerHTML=voices.map((voice,index)=>{
+    const tags=[];
+    if(index===0)tags.push("recomendada");
+    if(/natural|neural|online|premium|enhanced/i.test(voice.name))tags.push("natural");
+    const label=voice.name+" · "+voice.lang+(tags.length?" · "+tags.join(" · "):"");
+    return `<option value="${esc(voice.voiceURI||voice.name)}"${chosen&&(voice.voiceURI===chosen.voiceURI||voice.name===chosen.name)?" selected":""}>${esc(label)}</option>`;
+  }).join("");
+  $("voiceNote").textContent=chosen
+    ? "Voz atual: "+chosen.name+" ("+chosen.lang+"). A lista coloca primeiro as vozes femininas e naturais conhecidas."
+    : "";
 }
 function speakCard(card,kind,button){
   if(!("speechSynthesis" in window)||typeof SpeechSynthesisUtterance==="undefined"){
@@ -443,9 +492,11 @@ function speakCard(card,kind,button){
   const text=kind==="dialogue"?card.dialogo.map(d=>d[0]).join(" "):card.frase;
   if(!text){Ikasi.toast("Este card não tem texto para ouvir.");return;}
   const utterance=new SpeechSynthesisUtterance(text);
-  utterance.lang=LANG==="es"?"es-419":LANG==="ko"?"ko-KR":"en-US";
+  const voice=chooseVoice();
+  if(voice){utterance.voice=voice;utterance.lang=voice.lang;}
+  else utterance.lang=Ikasi.defaultLocale(LANG);
   utterance.rate=kind==="slow"?0.62:0.92;
-  const voice=chooseVoice(); if(voice)utterance.voice=voice;
+  utterance.pitch=1;
   speakingButton=button;
   const original=button.textContent;
   button.dataset.originalText=original;
@@ -462,7 +513,23 @@ function resetSpeakButton(){
   speakingButton.removeAttribute("aria-pressed");
   speakingButton=null;
 }
-if("speechSynthesis" in window)speechSynthesis.getVoices();
+if("speechSynthesis" in window){
+  speechSynthesis.getVoices();
+  speechSynthesis.addEventListener("voiceschanged",renderVoiceSelector);
+}
+if($("voiceSelect"))$("voiceSelect").addEventListener("change",event=>{
+  const value=event.target.value;
+  Ikasi.updatePrefs(prefs=>{
+    prefs.voices=Object.assign({},prefs.voices||{});
+    if(value)prefs.voices[LANG]=value; else delete prefs.voices[LANG];
+  });
+  renderVoiceSelector();
+  Ikasi.toast("Voz de "+LANGS[LANG].toLowerCase()+" salva na sua conta.");
+});
+if($("voiceTest"))$("voiceTest").addEventListener("click",event=>{
+  Ikasi.speakText(VOICE_TEST_PHRASES[LANG],LANG);
+});
+renderVoiceSelector();
 
 /* ---------- Busca, favoritos e reportar ---------- */
 let favoritesOnly=false;

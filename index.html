@@ -80,6 +80,46 @@
     </div>
   </section>
 
+
+  <section class="section hoje hidden" id="hoje" aria-labelledby="hojeTitle">
+    <div class="section-head">
+      <p class="eyebrow">Painel Hoje</p>
+      <h2 id="hojeTitle">Seu estudo de hoje</h2>
+      <p class="lead">Revisões, meta e frase do dia em um lugar só, com os dados da sua conta neste aparelho.</p>
+      <p class="note" data-sync-status role="status"></p>
+    </div>
+    <div class="hoje-grid">
+      <article class="hoje-card">
+        <h3>Revisões vencidas</h3>
+        <p class="hoje-big" id="hojeDue">0</p>
+        <p class="note" id="hojeDueDetail">Nada vencido agora.</p>
+        <a class="btn blue" id="hojeReviewBtn" href="./ingles.html">Revisar agora</a>
+      </article>
+      <article class="hoje-card">
+        <h3>Meta do dia</h3>
+        <p class="hoje-big" id="hojeGoal">0 de 10</p>
+        <div class="bar" id="hojeGoalBarWrap" role="progressbar" aria-label="Meta diária" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><i id="hojeGoalBar" style="width:0%"></i></div>
+        <p class="note" id="hojeStreak">Sequência: 0 dias</p>
+        <a class="btn" id="hojeContinueBtn" href="./ingles.html">Continuar estudando</a>
+      </article>
+      <article class="hoje-card frase-dia">
+        <h3>Frase do dia</h3>
+        <p class="note" id="fraseDiaLang">US · Inglês</p>
+        <p class="frase-dia-texto" id="fraseDiaTexto"></p>
+        <p class="note" id="fraseDiaTraducao"></p>
+        <button class="btn ghost" type="button" id="fraseDiaOuvir">Ouvir a frase</button>
+      </article>
+    </div>
+    <div class="panel hoje-progresso">
+      <h3>Progresso nos três idiomas</h3>
+      <div id="hojeLangs"></div>
+      <div data-goal-reminder></div>
+      <div class="row" style="margin-top:16px">
+        <button class="btn ghost" type="button" data-guided-start>Refazer início guiado</button>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="idiomas">
     <div class="section-head">
       <h2>Escolha seu idioma</h2>
@@ -177,6 +217,8 @@
     <details><summary>Por qual nível devo começar?</summary><p>Se você está começando do zero, vá de A1. Se já consegue se virar em situações simples, experimente A2 ou B1. Nenhum nível fica bloqueado, então você pode testar e ajustar.</p></details>
     <details><summary>Posso estudar os três idiomas?</summary><p>Pode. Cada idioma tem página, progresso, favoritos e revisões próprios.</p></details>
     <details><summary>O Ikasi substitui um curso completo?</summary><p>Ele é um complemento prático para ganhar frases úteis e manter contato diário com o idioma. Para fluência completa, combine com conversação, escuta, leitura e estudo de gramática.</p></details>
+    <details><summary>Como ajusto minha meta e o lembrete?</summary><p>Depois de entrar, o painel Hoje na página inicial deixa você escolher meta de 5, 10 ou 20 cards e ativar um lembrete com horário. O lembrete aparece dentro do Ikasi aberto ou instalado; sem servidor de notificações, ele não é garantido com o site totalmente fechado.</p></details>
+    <details><summary>Posso escolher a voz da pronúncia?</summary><p>Pode. Em cada página de idioma, na parte “Voz de pronúncia”, o Ikasi prefere automaticamente vozes femininas naturais do seu aparelho e deixa você testar e trocar. A qualidade depende das vozes instaladas no aparelho ou navegador.</p></details>
     <details><summary>Encontrei um erro em um card. O que faço?</summary><p>Use o botão “Reportar erro” no próprio card. Você pode copiar o relato ou abrir uma sugestão no GitHub com o código do card já preenchido.</p></details>
   </section>
 
