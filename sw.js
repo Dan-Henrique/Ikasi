@@ -1,9 +1,9 @@
 "use strict";
-const CACHE = "ikasi-v15-menu-mobile-2026-12-30";
+const CACHE = "ikasi-v16-botoes-avaliacao-2026-12-30";
 const CORE = [
   "./", "./index.html", "./ingles.html", "./espanhol.html", "./coreano.html", "./privacidade.html", "./novidades.html", "./exemplos.html", "./exemplos-ingles.html", "./exemplos-espanhol.html", "./exemplos-coreano.html",
-  "./assets/ikasi.css?v=menu-mobile-20261230", "./assets/ikasi-logo.svg", "./assets/common.js?v=menu-mobile-20261230", "./assets/firebase-config.js?v=menu-mobile-20261230",
-  "./assets/account.js?v=menu-mobile-20261230", "./assets/home.js?v=menu-mobile-20261230", "./assets/language.js?v=menu-mobile-20261230",
+  "./assets/ikasi.css?v=botoes-avaliacao-20261230", "./assets/ikasi-logo.svg", "./assets/common.js?v=botoes-avaliacao-20261230", "./assets/firebase-config.js?v=botoes-avaliacao-20261230",
+  "./assets/account.js?v=botoes-avaliacao-20261230", "./assets/home.js?v=botoes-avaliacao-20261230", "./assets/language.js?v=botoes-avaliacao-20261230",
   "./data/cards-en.json", "./data/cards-es.json", "./data/cards-ko.json",
   "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./og-image.png"
 ];

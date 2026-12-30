@@ -191,7 +191,7 @@ footer{color:var(--muted);border-top:1px solid var(--line);padding:28px 0 0;marg
   .main-nav{order:3;width:100%}.topbar-inner{flex-wrap:wrap}.top-actions{margin-left:auto}
   .hero{padding-top:34px}.levels{grid-template-columns:repeat(2,1fr)}
   .level{min-height:142px;padding:14px}.mode-grid{grid-template-columns:1fr}
-  .eval{position:sticky;bottom:10px;z-index:20}.eval button{box-shadow:var(--shadow)}
+  /* Avaliação no fluxo normal, logo abaixo do card: nunca flutua sobre o conteúdo ao rolar. */
   .grid2{grid-template-columns:1fr}.search-row{grid-template-columns:1fr}
   .study-card{min-height:320px;padding:24px 20px}
   .phrase-card{width:96%}.phrase-card .phrase{font-size:1.32rem}
