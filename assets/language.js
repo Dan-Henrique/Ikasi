@@ -1136,7 +1136,7 @@ function updateGithubReport(){
   if(!reportCard)return;
   const title=encodeURIComponent(`[Ikasi] Erro no card ${reportCard.id}`);
   const body=encodeURIComponent(reportBody());
-  $("githubReport").href=`https://github.com/dan-henrique/Ikasi/issues/new?title=${title}&body=${body}`;
+  $("githubReport").href=`https://github.com/ikasi-flashcards/Ikasi/issues/new?title=${title}&body=${body}`;
 }
 $("reportText").addEventListener("input",updateGithubReport);
 if($("sendReport"))$("sendReport").addEventListener("click",sendReport);

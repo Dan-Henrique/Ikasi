@@ -6,7 +6,7 @@ Site estático de flashcards para brasileiros aprenderem inglês, espanhol e cor
 natural e útil, organizado pelos níveis A1–C2. Os níveis são estimativas
 pedagógicas para organizar o estudo, sem certificação oficial.
 
-Site publicado: https://dan-henrique.github.io/Ikasi/
+Site publicado: https://ikasi-flashcards.github.io/Ikasi/
 
 ## Páginas
 
@@ -177,7 +177,7 @@ apenas para quem quiser publicar cards pessoais no site.
 O login usa Firebase Authentication (e-mail/senha e Google) e o progresso usa
 Cloud Firestore. As senhas não são salvas no Firestore. O projeto configurado é
 `ikasi-b0f2e`, no plano Spark, com banco Standard `(default)` em São Paulo
-(`southamerica-east1`), domínios `dan-henrique.github.io` e `localhost`
+(`southamerica-east1`), domínios `ikasi-flashcards.github.io` e `localhost`
 autorizados e regras de `firebase/firestore.rules` publicadas em 2026-12-28.
 Na fase 3 as regras ganharam a coleção `cardReports` (relatos de erro, só
 criação); **Danilo precisa colar e publicar as regras novas no Firebase
