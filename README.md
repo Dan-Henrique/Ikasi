@@ -15,6 +15,7 @@ Site publicado: https://dan-henrique.github.io/Ikasi/
 | Espanhol | `espanhol.html` |
 | Coreano | `coreano.html` |
 | Novidades | `novidades.html` |
+| Exemplos públicos | `exemplos.html`, `exemplos-ingles.html`, `exemplos-espanhol.html`, `exemplos-coreano.html` |
 
 Cada idioma tem página, progresso, favoritos, revisões e cards pessoais separados.
 A página inicial apresenta o Ikasi, mostra o progresso resumido de cada idioma e
@@ -25,6 +26,10 @@ permite continuar de onde a pessoa parou.
 - **1.800 cards**: 600 por idioma, 100 por nível e 20 por categoria em cada nível.
 - Categorias: Conversas do dia a dia · Planos e compromissos ·
   Comida, cafés e compras · Trabalho e mensagens · Ajuda e imprevistos.
+- Frente do card: nos modos de produção (Como dizer?, Digitar, Falar), a
+  situação vem com a tradução direta do que dizer (“Diga: …”), usando o campo
+  de tradução de cada card; em Entender o idioma e Escutar, a tradução fica
+  numa dica opcional para não entregar a resposta.
 - Cada card tem situação prática, frase, tradução, explicação de uso,
   minidiálogo com tradução, tom, alternativa e observação quando úteis.
 - Cinco modos: **Como dizer?**, **Entender o idioma**, **Escutar**, **Digitar**
@@ -56,7 +61,12 @@ permite continuar de onde a pessoa parou.
   direto ao Firestore (`cardReports`, só criação por usuário logado e
   verificado; leitura só no Firebase Console), sem exigir conta no GitHub.
 - Cards pessoais, backup privado do progresso e importação do backup.
-- Tema escuro por padrão, com tema claro opcional.
+- Tema escuro por padrão, com tema claro opcional e tamanho da fonte
+  ajustável (padrão/grande/muito grande), salvo nas preferências da conta.
+- Na área da conta: trocar nome de exibição e senha (com reautenticação
+  quando o Firebase exige; conta só com Google é orientada sem erro confuso).
+- Páginas públicas de exemplos por idioma para busca e divulgação, sem
+  liberar o estudo sem cadastro.
 - PWA: pode ser instalado na tela inicial e funciona offline depois da primeira visita.
 - Cadastro obrigatório para estudar, com e-mail/senha ou Google via Firebase.
 - Progresso, favoritos, preferências e cards pessoais sincronizados no Firestore.
@@ -77,6 +87,7 @@ assets/firebase-config.js   configuração pública do Firebase
 assets/account.js          conta, login e sincronização
 privacidade.html           privacidade e uso dos dados
 novidades.html             página pública de novidades
+exemplos*.html             páginas públicas de exemplos por idioma
 assets/language.js         lógica das páginas de idioma
 data/cards-en.json         600 cards de inglês
 data/cards-es.json         600 cards de espanhol
@@ -100,7 +111,9 @@ O `cards.json` completo é mantido como cópia de referência e compatibilidade.
 2. Copie **todos os arquivos e pastas** para a raiz do repositório, substituindo
    os arquivos antigos quando o sistema perguntar.
 3. Confira se `index.html`, `ingles.html`, `espanhol.html`, `coreano.html`,
-   `privacidade.html`, `novidades.html`, `assets`, `data`, `icons`,
+   `privacidade.html`, `novidades.html`, `exemplos.html`,
+   `exemplos-ingles.html`, `exemplos-espanhol.html`, `exemplos-coreano.html`,
+   `assets`, `data`, `icons`,
    `manifest.webmanifest` e `sw.js` ficaram na raiz.
 4. No GitHub Desktop, faça commit e depois **Push origin**.
 5. Aguarde o GitHub Pages atualizar e recarregue com **Ctrl+F5**.

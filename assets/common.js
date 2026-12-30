@@ -109,6 +109,43 @@ window.Ikasi = window.Ikasi || {};
     Ikasi.saveJSON(PREFS_KEY, prefs);
     return prefs;
   };
+  const FONT_SIZES = ["normal","large","xlarge"];
+  Ikasi.fontSize = function(prefs){
+    const size = (prefs || Ikasi.getPrefs()).fontSize;
+    return FONT_SIZES.includes(size) ? size : "normal";
+  };
+  Ikasi.applyFontSize = function(){
+    const size = Ikasi.fontSize();
+    if(size === "normal") delete document.documentElement.dataset.fontSize;
+    else document.documentElement.dataset.fontSize = size;
+    document.querySelectorAll("[data-font-size-choice]").forEach(btn=>{
+      btn.setAttribute("aria-pressed", String(btn.dataset.fontSizeChoice === size));
+    });
+    return size;
+  };
+  Ikasi.bindFontSizeControls = function(root){
+    (root || document).querySelectorAll("[data-font-size-control]").forEach(box=>{
+      if(box.dataset.bound) return;
+      box.dataset.bound = "1";
+      box.innerHTML = '<span class="font-label">Tamanho da fonte</span> ' +
+        '<button type="button" data-font-size-choice="normal" aria-pressed="false">Padrão</button> ' +
+        '<button type="button" data-font-size-choice="large" aria-pressed="false">Grande</button> ' +
+        '<button type="button" data-font-size-choice="xlarge" aria-pressed="false">Muito grande</button>';
+      box.querySelectorAll("[data-font-size-choice]").forEach(btn=>{
+        btn.addEventListener("click", ()=>{
+          Ikasi.updatePrefs(prefs=>{
+            prefs.fontSize = btn.dataset.fontSizeChoice;
+            prefs.fontSizeUpdatedAt = Date.now();
+          });
+          Ikasi.applyFontSize();
+        });
+      });
+    });
+    Ikasi.applyFontSize();
+  };
+  document.addEventListener("ikasi:local-data-changed", event=>{
+    if(event.detail && event.detail.key === PREFS_KEY) Ikasi.applyFontSize();
+  });
   Ikasi.dailyGoal = function(prefs){
     const goal = Number((prefs || Ikasi.getPrefs()).dailyGoal);
     return [5,10,20].includes(goal) ? goal : 10;
@@ -540,3 +577,5 @@ window.Ikasi = window.Ikasi || {};
     }, 700);
   });
 })();
+
+(function(){ if(window.Ikasi && Ikasi.bindFontSizeControls) Ikasi.bindFontSizeControls(document); })();

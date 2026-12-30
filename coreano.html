@@ -21,8 +21,8 @@
 <meta property="og:image:alt" content="Logo do Ikasi, com arcos azul, laranja e violeta ao redor da letra i">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://dan-henrique.github.io/Ikasi/og-image.png?v=2">
-<script>try{var t=localStorage.getItem("ikasi_theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
-<link rel="stylesheet" href="./assets/ikasi.css">
+<script>try{var t=localStorage.getItem("ikasi_theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;var p=JSON.parse(localStorage.getItem("ikasi_prefs_v1")||"{}");if(p.fontSize==="large"||p.fontSize==="xlarge")document.documentElement.dataset.fontSize=p.fontSize;}catch(e){}</script>
+<link rel="stylesheet" href="./assets/ikasi.css?v=fase4-20261230">
 </head>
 <body data-lang="ko">
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -130,7 +130,8 @@
     </section>
 
     <section class="panel" aria-labelledby="voiceTitle">
-      <h2 id="voiceTitle">Voz de pronúncia</h2>
+      <h2 id="voiceTitle">Voz de pronúncia e leitura</h2>
+      <div class="font-size-control" data-font-size-control></div>
       <p class="note">O Ikasi prefere automaticamente vozes femininas naturais do seu aparelho ou navegador. A qualidade depende das vozes disponíveis; se houver uma voz melhor instalada, ela aparece primeiro na lista. A mesma voz vale para os cards do Ikasi e para os seus cards pessoais.</p>
       <div class="voice-row">
         <div>
@@ -180,7 +181,7 @@
     <div class="footer-grid">
       <div><strong>Ikasi · Coreano</strong><br>600 cards práticos, do A1 ao C2.</div>
       <nav class="main-nav" aria-label="Rodapé">
-        <a href="./index.html">Início</a><a href="./ingles.html">Inglês</a><a href="./espanhol.html">Espanhol</a><a href="./coreano.html">Coreano</a><a href="./novidades.html">Novidades</a><a href="./privacidade.html">Privacidade</a>
+        <a href="./index.html">Início</a><a href="./ingles.html">Inglês</a><a href="./espanhol.html">Espanhol</a><a href="./coreano.html">Coreano</a><a href="./exemplos.html">Exemplos</a><a href="./novidades.html">Novidades</a><a href="./privacidade.html">Privacidade</a>
       </nav>
     </div>
     <details class="more">
@@ -215,7 +216,7 @@
       <input type="text" id="fFront">
       <label for="fBack">Frase em Coreano</label>
       <input type="text" id="fBack">
-      <label for="fTranslation">Tradução em português</label>
+      <label for="fTranslation">Tradução em português (aparece na frente do card como “Diga”)</label>
       <input type="text" id="fTranslation">
       <label for="fExplain">Explicação de uso (opcional)</label>
       <input type="text" id="fExplain">
@@ -302,9 +303,9 @@
   </div>
 </div>
 
-<script src="./assets/common.js"></script>
-<script src="./assets/firebase-config.js"></script>
-<script src="./assets/account.js"></script>
-<script src="./assets/language.js"></script>
+<script src="./assets/common.js?v=fase4-20261230"></script>
+<script src="./assets/firebase-config.js?v=fase4-20261230"></script>
+<script src="./assets/account.js?v=fase4-20261230"></script>
+<script src="./assets/language.js?v=fase4-20261230"></script>
 </body>
 </html>

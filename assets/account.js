@@ -87,6 +87,12 @@
     if(onboarding) merged.onboarding = clone(onboarding);
     const reminder = pickNewer(local.reminder, cloud.reminder);
     if(reminder) merged.reminder = clone(reminder);
+    if(local.fontSize == null && cloud.fontSize != null){ merged.fontSize = cloud.fontSize; merged.fontSizeUpdatedAt = cloud.fontSizeUpdatedAt; }
+    else if(local.fontSize != null && cloud.fontSize != null &&
+      Number(cloud.fontSizeUpdatedAt || 0) > Number(local.fontSizeUpdatedAt || 0)){
+      merged.fontSize = cloud.fontSize;
+      merged.fontSizeUpdatedAt = cloud.fontSizeUpdatedAt;
+    }
     if(local.dailyGoal == null && cloud.dailyGoal != null) merged.dailyGoal = cloud.dailyGoal;
     else if(local.dailyGoal != null && cloud.dailyGoal != null &&
       Number(cloud.dailyGoalUpdatedAt || 0) > Number(local.dailyGoalUpdatedAt || 0)){
@@ -107,7 +113,19 @@
     };
   }
 
+  function providerIds(user){
+    return (user && user.providerData || []).map(p=>p && p.providerId).filter(Boolean);
+  }
+  function hasPasswordProvider(user){ return providerIds(user).includes("password"); }
+  function validateNewPassword(password, confirmation){
+    if(String(password || "").length < 8) return "Use uma senha com pelo menos 8 caracteres.";
+    if(password !== confirmation) return "A confirmação não é igual à nova senha.";
+    return "";
+  }
   window.IkasiAccount = {
+    providerIds,
+    hasPasswordProvider,
+    validateNewPassword,
     configured,
     mergeProgress,
     mergeActivity,
@@ -313,7 +331,9 @@
       "auth/popup-blocked": "O navegador bloqueou a janela do Google. Vou tentar pelo redirecionamento.",
       "auth/unauthorized-domain": "Este domínio ainda não foi autorizado no Firebase Authentication.",
       "auth/operation-not-allowed": "Este método de login ainda não foi ativado no Firebase.",
-      "auth/requires-recent-login": "Por segurança, saia, entre de novo e repita a exclusão."
+      "auth/requires-recent-login": "Por segurança, confirme sua identidade e tente de novo.",
+      "auth/credential-already-in-use": "Esta credencial já está ligada a outra conta.",
+      "auth/user-mismatch": "A confirmação não corresponde à conta conectada."
     };
     return messages[code] || "Não consegui concluir agora. Tente de novo em alguns instantes.";
   }
@@ -361,6 +381,32 @@
           <button class="btn" type="button" data-account-sync>Sincronizar agora</button>
           <button class="btn ghost" type="button" data-account-export>Exportar meus dados</button>
           <button class="btn ghost" type="button" data-account-signout>Sair</button>
+        </div>
+        <div class="account-settings">
+          <h3>Nome de exibição</h3>
+          <form data-account-name-form>
+            <label for="accountDisplayName">Nome que aparece no Ikasi</label>
+            <input id="accountDisplayName" name="displayName" type="text" autocomplete="name" maxlength="80" value="${escapeHTML(currentUser.displayName || "")}">
+            <button class="btn ghost account-submit" type="submit">Salvar nome</button>
+          </form>
+          <h3>Senha</h3>
+          ${hasPasswordProvider(currentUser) ? `
+          <form data-account-password-form>
+            <label for="accountNewPassword">Nova senha</label>
+            <input id="accountNewPassword" name="newPassword" type="password" autocomplete="new-password" minlength="8" required>
+            <label for="accountNewPasswordConfirm">Confirme a nova senha</label>
+            <input id="accountNewPasswordConfirm" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" required>
+            <div class="hidden" data-reauth-box>
+              <p class="note">Por segurança, confirme sua senha atual para concluir a troca.</p>
+              <label for="accountCurrentPassword">Senha atual</label>
+              <input id="accountCurrentPassword" name="currentPassword" type="password" autocomplete="current-password">
+            </div>
+            <button class="btn ghost account-submit" type="submit">Trocar senha</button>
+          </form>` : `
+          <p class="note">Sua conta entra com o Google e não tem senha do Ikasi para trocar. Para mudar a senha, use as configurações da sua conta Google. Se um dia você também criar uma senha aqui pelo link “Esqueci minha senha”, a troca passa a aparecer nesta tela.</p>`}
+          <h3>Leitura</h3>
+          <div class="font-size-control" data-font-size-control></div>
+          <p class="note">O tamanho da fonte fica salvo nas suas preferências e acompanha sua conta.</p>
         </div>
         <details class="more">
           <summary>Excluir conta e dados</summary>
@@ -452,6 +498,66 @@
     }catch(error){ setMessage(authError(error)); }
     finally{ setBusy(false); }
   }
+
+  async function changeDisplayName(form){
+    const name = String(new FormData(form).get("displayName") || "").trim().slice(0,80);
+    setBusy(true); setMessage("");
+    try{
+      await firebase.updateProfile(currentUser, {displayName:name || null});
+      currentUser = auth.currentUser;
+      setAccountButtons();
+      await syncNow(true).catch(()=>{});
+      renderAccount("account");
+      setMessage(name ? "Nome atualizado." : "Nome removido. O botão da conta mostra seu e-mail.", true);
+    }catch(error){ setMessage(authError(error)); }
+    finally{ setBusy(false); }
+  }
+  async function reauthenticate(currentPassword){
+    if(hasPasswordProvider(currentUser)){
+      if(!currentPassword) return false;
+      const credential = firebase.EmailAuthProvider.credential(currentUser.email, currentPassword);
+      await firebase.reauthenticateWithCredential(currentUser, credential);
+      return true;
+    }
+    const provider = new firebase.GoogleAuthProvider();
+    provider.setCustomParameters({prompt:"select_account"});
+    await firebase.reauthenticateWithPopup(currentUser, provider);
+    return true;
+  }
+  async function changePassword(form){
+    const data = new FormData(form);
+    const password = String(data.get("newPassword") || "");
+    const confirmation = String(data.get("confirmPassword") || "");
+    const currentPassword = String(data.get("currentPassword") || "");
+    const problem = validateNewPassword(password, confirmation);
+    if(problem){ setMessage(problem); return; }
+    if(!hasPasswordProvider(currentUser)){
+      setMessage("Sua conta entra com o Google e não tem senha do Ikasi para trocar.");
+      return;
+    }
+    setBusy(true); setMessage("");
+    try{
+      try{
+        await firebase.updatePassword(currentUser, password);
+      }catch(error){
+        if(!error || error.code !== "auth/requires-recent-login") throw error;
+        const box = modal.querySelector("[data-reauth-box]");
+        if(!currentPassword){
+          if(box) box.classList.remove("hidden");
+          const input = modal.querySelector("#accountCurrentPassword");
+          if(input) input.focus();
+          setMessage("Por segurança, confirme sua senha atual e toque em Trocar senha de novo.");
+          return;
+        }
+        await reauthenticate(currentPassword);
+        currentUser = auth.currentUser;
+        await firebase.updatePassword(currentUser, password);
+      }
+      form.reset();
+      setMessage("Senha trocada. Use a nova senha na próxima vez que entrar.", true);
+    }catch(error){ setMessage(authError(error)); }
+    finally{ setBusy(false); }
+  }
   function bindAccountActions(){
     const on = (selector, handler)=>{
       const el = modal.querySelector(selector);
@@ -486,6 +592,11 @@
     });
     on("[data-account-export]", exportData);
     on("[data-account-delete]", deleteAccount);
+    const nameForm = modal.querySelector("[data-account-name-form]");
+    if(nameForm) nameForm.addEventListener("submit", event=>{ event.preventDefault(); changeDisplayName(event.currentTarget); });
+    const passwordForm = modal.querySelector("[data-account-password-form]");
+    if(passwordForm) passwordForm.addEventListener("submit", event=>{ event.preventDefault(); changePassword(event.currentTarget); });
+    if(window.Ikasi && Ikasi.bindFontSizeControls) Ikasi.bindFontSizeControls(modal);
   }
   function exportData(){
     const state = readLocalState();

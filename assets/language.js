@@ -320,6 +320,14 @@ function showStudy(){
 function badges(c){
   return `<div class="badges"><span class="badge accent">${esc(c.nivel)}</span><span class="badge">${esc(c.categoria)}</span><span class="badge">${esc(LANGS[c.idioma])}</span>${c.pessoal?'<span class="badge personal">Card pessoal</span>':""}${isDue(c)?'<span class="badge">Revisão de hoje</span>':""}</div>`;
 }
+function sayThis(c){
+  if(!c.traducao)return "";
+  return `<div class="say-this"><span class="say-label">Diga</span> <span class="say-text">${esc(c.traducao)}</span></div>`;
+}
+function translationHint(c){
+  if(!c.traducao)return "";
+  return `<div class="hint-translation"><button class="btn ghost small" type="button" data-hint aria-expanded="false">Ver tradução (dica)</button><div class="hidden" data-hint-text>${sayThis(c)}</div></div>`;
+}
 function favoriteButton(c){
   const fav=favorites.has(c.id);
   return `<button class="btn ghost small" type="button" data-favorite="${esc(c.id)}" aria-pressed="${fav}">${fav?"Favorito":"Favoritar"}</button>`;
@@ -331,6 +339,7 @@ function bindCardButtons(card){
     renderStats(); renderSearch();
   }));
   document.querySelectorAll("[data-report]").forEach(btn=>btn.addEventListener("click",()=>openReport(card)));
+  document.querySelectorAll("[data-hint]").forEach(btn=>btn.addEventListener("click",()=>{const box=btn.parentElement.querySelector("[data-hint-text]");const open=box.classList.toggle("hidden")===false;btn.setAttribute("aria-expanded",String(open));btn.textContent=open?"Esconder tradução":"Ver tradução (dica)";}));
   document.querySelectorAll("[data-speak]").forEach(btn=>btn.addEventListener("click",()=>speakCard(card,btn.dataset.speak,btn)));
 }
 function toggleFavorite(id){
@@ -354,15 +363,18 @@ function showCard(keepRevealed=false){
     let front="";
     if(state.mode==="say"){
       front=`${badges(c)}<p class="section-label">Situação</p><p class="front-text">${esc(c.situacao||c.frente)}</p>
+        ${sayThis(c)}
         <p class="note">Pense ou fale em voz alta como você diria isso em ${LANGS[LANG].toLowerCase()}. Depois veja a resposta.</p>
         <div class="card-actions">${favoriteButton(c)}</div>`;
     }else if(state.mode==="understand"){
       front=`${badges(c)}<p class="section-label">O que isso significa?</p><p class="phrase-main">${esc(c.frase)}</p>
         ${c.idioma==="ko"&&c.nota?`<p class="romanization">${esc(c.nota.split("·")[0])}</p>`:""}
-        <p class="note">Contexto: ${esc(c.categoria.toLowerCase())}. Tente entender antes de ver a resposta.</p>
+        <p class="note">Contexto: ${esc(c.categoria.toLowerCase())}. Tente entender antes de ver a resposta. Se travar, use a dica.</p>
+        ${translationHint(c)}
         <div class="card-actions"><button class="btn ghost small" type="button" data-speak="normal">Ouvir</button>${favoriteButton(c)}</div>`;
     }else if(state.mode==="type"){
       front=`${badges(c)}<p class="section-label">Situação</p><p class="front-text">${esc(c.situacao||c.frente)}</p>
+        ${sayThis(c)}
         <label for="typeInput">Digite a frase em ${LANGS[LANG].toLowerCase()}</label>
         <input class="type-input" id="typeInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Escreva do seu jeito; acentos e pontuação não precisam ser perfeitos">
         <p class="note">Confira com Enter ou no botão. Se houver uma forma natural alternativa no card, ela também é aceita.</p>
@@ -373,6 +385,7 @@ function showCard(keepRevealed=false){
       const srSupported=Boolean(window.SpeechRecognition||window.webkitSpeechRecognition);
       const recordSupported=Boolean(window.MediaRecorder&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia);
       front=`${badges(c)}<p class="section-label">Situação</p><p class="front-text">${esc(c.situacao||c.frente)}</p>
+        ${sayThis(c)}
         <p class="note">Fale a frase em ${LANGS[LANG].toLowerCase()} em voz alta. O microfone só é pedido quando você tocar em falar ou gravar.</p>
         ${srSupported?`<div class="card-actions"><button class="btn accent" type="button" data-speak-start>Falar agora</button>
         ${recordSupported?'<button class="btn ghost" type="button" data-record-start>Gravar e ouvir minha voz</button>':""}
@@ -387,7 +400,8 @@ function showCard(keepRevealed=false){
         <p class="note">Privacidade: o reconhecimento de voz é do seu navegador/aparelho e pode enviar o áudio ao serviço do navegador para transcrever. O Ikasi não guarda gravações nem transcrições na sua conta.</p>`;
     }else{
       front=`${badges(c)}<p class="section-label">Escute e tente entender</p><p class="front-text">Ouça a frase sem ler.</p>
-        <p class="note">Contexto: ${esc(c.categoria.toLowerCase())}. Você pode ouvir quantas vezes quiser.</p>
+        <p class="note">Contexto: ${esc(c.categoria.toLowerCase())}. Você pode ouvir quantas vezes quiser. Se travar, use a dica.</p>
+        ${translationHint(c)}
         <div class="card-actions"><button class="btn accent" type="button" data-speak="normal">Ouvir frase</button>
         <button class="btn ghost" type="button" data-speak="slow">Ouvir devagar</button>${favoriteButton(c)}</div>`;
     }
