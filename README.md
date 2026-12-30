@@ -1,4 +1,6 @@
-# Ikasi — Flashcards de inglês, espanhol e coreano
+# Ikasi — Sua nova vida fala outro idioma.
+
+Flashcards de inglês, espanhol e coreano para brasileiros.
 
 Site estático de flashcards para brasileiros aprenderem inglês, espanhol e coreano
 natural e útil, organizado pelos níveis A1–C2. Os níveis são estimativas

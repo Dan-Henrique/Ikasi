@@ -79,7 +79,7 @@ window.Ikasi = window.Ikasi || {};
 
   document.querySelectorAll("[data-share]").forEach(btn=>{
     btn.addEventListener("click", async ()=>{
-      const data = {title:document.title, text:"Estude inglês, espanhol e coreano com flashcards práticos no Ikasi.", url:location.href.split("#")[0]};
+      const data = {title:document.title, text:"Sua nova vida fala outro idioma. Estude inglês, espanhol e coreano com flashcards práticos no Ikasi.", url:location.href.split("#")[0]};
       try{
         if(navigator.share){ await navigator.share(data); }
         else if(navigator.clipboard){ await navigator.clipboard.writeText(data.url); toast("Link copiado. É só colar onde quiser compartilhar."); }
