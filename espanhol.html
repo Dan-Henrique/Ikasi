@@ -22,13 +22,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://dan-henrique.github.io/Ikasi/og-image.png?v=2">
 <script>try{var t=localStorage.getItem("ikasi_theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;var p=JSON.parse(localStorage.getItem("ikasi_prefs_v1")||"{}");if(p.fontSize==="large"||p.fontSize==="xlarge")document.documentElement.dataset.fontSize=p.fontSize;}catch(e){}</script>
-<link rel="stylesheet" href="./assets/ikasi.css?v=fase4-20261230">
+<link rel="stylesheet" href="./assets/ikasi.css?v=menu-mobile-20261230">
 </head>
 <body data-lang="es">
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 <header class="topbar">
   <div class="topbar-inner">
     <a class="logo" href="./index.html" aria-label="Ikasi, página inicial"><img src="./assets/ikasi-logo.svg" alt="" width="38" height="38" aria-hidden="true"><span class="logo-word">Ika<span>si</span></span></a>
+    <button class="menu-button" type="button" data-menu-button aria-expanded="false" aria-controls="menuTopo" aria-label="Abrir menu"><span class="menu-lines" aria-hidden="true"><span></span> <span></span> <span></span></span> Menu</button>
     <nav class="main-nav" aria-label="Idiomas">
       <a href="./index.html">Início</a>
       <a href="./ingles.html">Inglês</a>
@@ -36,8 +37,9 @@
       <a href="./coreano.html">Coreano</a>
       <a href="./novidades.html">Novidades</a>
     </nav>
-    <div class="top-actions">
+    <div class="top-actions" id="menuTopo">
       <button class="btn ghost small account-button" type="button" data-account>Entrar</button>
+      <a class="btn ghost small menu-novidades" href="./novidades.html">Novidades</a>
       <button class="btn ghost small hidden" type="button" data-install>Instalar</button>
       <button class="btn ghost small" type="button" data-share>Compartilhar</button>
       <button class="btn ghost small" type="button" data-theme-toggle>☀️ Tema claro</button>
@@ -303,9 +305,9 @@
   </div>
 </div>
 
-<script src="./assets/common.js?v=fase4-20261230"></script>
-<script src="./assets/firebase-config.js?v=fase4-20261230"></script>
-<script src="./assets/account.js?v=fase4-20261230"></script>
-<script src="./assets/language.js?v=fase4-20261230"></script>
+<script src="./assets/common.js?v=menu-mobile-20261230"></script>
+<script src="./assets/firebase-config.js?v=menu-mobile-20261230"></script>
+<script src="./assets/account.js?v=menu-mobile-20261230"></script>
+<script src="./assets/language.js?v=menu-mobile-20261230"></script>
 </body>
 </html>

@@ -51,6 +51,8 @@ permite continuar de onde a pessoa parou.
   rápido de nível, sem bloquear níveis) e painel Hoje na página inicial com
   revisões vencidas, meta, sequência, progresso dos três idiomas e frase do dia.
 - Indicador de sincronização no topo: salvando, salvo na conta, offline ou erro.
+  O topo é compacto em qualquer largura (logo, botão Menu e idiomas); conta,
+  Novidades, tema, compartilhar, instalar e sincronização ficam no menu.
 - **Trilhas por objetivo** nas páginas de idioma: Viagem, Restaurante e
   compras, Trabalho, Morar fora, Conversa do dia a dia e Imprevistos,
   juntando cards oficiais pelo tema (quatro trilhas são uma categoria

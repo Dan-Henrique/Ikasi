@@ -47,6 +47,36 @@ window.Ikasi = window.Ikasi || {};
   });
   syncTheme();
 
+  /* Menu do topo no celular: conta, novidades, tema, compartilhar,
+     instalar e sincronização ficam no painel; idiomas seguem visíveis. */
+  (function(){
+    const btn = document.querySelector("[data-menu-button]");
+    const topbar = document.querySelector(".topbar");
+    const panel = document.getElementById("menuTopo");
+    if(!btn || !topbar || !panel) return;
+    function setOpen(open){
+      topbar.classList.toggle("menu-open", open);
+      btn.setAttribute("aria-expanded", String(open));
+      btn.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+    }
+    btn.addEventListener("click", ()=>{
+      setOpen(!topbar.classList.contains("menu-open"));
+    });
+    document.addEventListener("click", event=>{
+      if(!topbar.classList.contains("menu-open")) return;
+      if(!topbar.contains(event.target)) setOpen(false);
+    });
+    document.addEventListener("keydown", event=>{
+      if(event.key === "Escape" && topbar.classList.contains("menu-open")){
+        setOpen(false);
+        setTimeout(()=>btn.focus(), 0);
+      }
+    });
+    panel.addEventListener("click", event=>{
+      if(event.target.closest("a, button")) setOpen(false);
+    });
+  })();
+
   document.querySelectorAll("[data-share]").forEach(btn=>{
     btn.addEventListener("click", async ()=>{
       const data = {title:document.title, text:"Estude inglês, espanhol e coreano com flashcards práticos no Ikasi.", url:location.href.split("#")[0]};

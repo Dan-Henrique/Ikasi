@@ -370,3 +370,32 @@ body[data-lang="en"] .say-this .say-label{color:#0b4f8a}
 body[data-lang="es"] .say-this .say-label{color:#8a3408}
 body[data-lang="ko"] .say-this .say-label{color:#51379e}
 html[data-theme="dark"] .say-this .say-label{color:#8ff0c2}
+
+/* Menu de 3 traços em todas as larguras: topo compacto, ações no painel */
+.topbar-inner{position:relative;display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:center;column-gap:14px;row-gap:6px}
+.logo{grid-column:1;grid-row:1;min-width:0}
+.menu-button{grid-column:2;grid-row:1;display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:10px 16px;border:2px solid var(--accent);border-radius:999px;background:var(--surface);color:var(--accent);font-weight:850;cursor:pointer}
+html[data-theme="dark"] .menu-button{color:#65e0ae;border-color:#65e0ae;background:var(--surface)}
+.menu-button:hover{background:var(--accent-soft)}
+.menu-lines{display:inline-flex;flex-direction:column;gap:5px}
+.menu-lines span{display:block;width:22px;height:3px;border-radius:2px;background:currentColor}
+.main-nav{grid-column:3;grid-row:1;order:initial;width:auto;flex-wrap:wrap;gap:4px;justify-content:flex-end}
+.main-nav a[href="./novidades.html"]{display:none}
+.top-actions{display:none}
+.topbar.menu-open .top-actions{position:absolute;top:calc(100% + 8px);right:18px;z-index:60;width:min(320px,calc(100vw - 36px));display:flex;flex-direction:column;align-items:stretch;gap:8px;margin-left:0;padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+.topbar.menu-open .top-actions .btn,.topbar.menu-open .top-actions .menu-novidades{display:flex;justify-content:flex-start;min-height:52px;padding:12px 18px;font-size:1rem;text-align:left}
+.topbar.menu-open .top-actions .btn.hidden{display:none!important}
+.top-actions .account-button{order:1;max-width:none}
+.top-actions .menu-novidades{order:2}
+.top-actions [data-theme-toggle]{order:3}
+.top-actions [data-share]{order:4}
+.top-actions [data-install]{order:5}
+.top-actions .sync-pill{order:6;align-self:flex-start}
+@media(max-width:700px){
+  .topbar-inner{grid-template-columns:minmax(0,1fr) auto;padding:8px 14px}
+  .logo{grid-column:1;grid-row:1}
+  .menu-button{grid-column:2;grid-row:1}
+  .main-nav{grid-column:1/-1;grid-row:2;justify-content:flex-start}
+  .main-nav a{padding:7px 10px;font-size:.95rem}
+  .topbar.menu-open .top-actions{position:static;grid-column:1/-1;grid-row:3;width:auto;padding:6px 0 8px;background:transparent;border:0;box-shadow:none}
+}
