@@ -1,6 +1,4 @@
-
-
-# Ikasi — Sua nova vida fala outro idioma.
+# Izuna — Sua nova vida fala outro idioma.
 
 Flashcards de inglês, espanhol e coreano para brasileiros.
 
@@ -8,7 +6,7 @@ Site estático de flashcards para brasileiros aprenderem inglês, espanhol e cor
 natural e útil, organizado pelos níveis A1–C2. Os níveis são estimativas
 pedagógicas para organizar o estudo, sem certificação oficial.
 
-Site publicado: https://ikasi-flashcards.github.io/Ikasi/
+Site publicado: https://izuna-flashcards.vercel.app/
 
 ## Páginas
 
@@ -22,7 +20,7 @@ Site publicado: https://ikasi-flashcards.github.io/Ikasi/
 | Exemplos públicos | `exemplos.html`, `exemplos-ingles.html`, `exemplos-espanhol.html`, `exemplos-coreano.html` |
 
 Cada idioma tem página, progresso, favoritos, revisões e cards pessoais separados.
-A página inicial apresenta o Ikasi, mostra o progresso resumido de cada idioma e
+A página inicial apresenta o Izuna, mostra o progresso resumido de cada idioma e
 permite continuar de onde a pessoa parou.
 
 ## Conteúdo e recursos
@@ -113,7 +111,7 @@ O `cards.json` completo é mantido como cópia de referência e compatibilidade.
 
 ## Publicar ou atualizar no GitHub Pages
 
-1. Extraia o `ikasi-site.zip`.
+1. Extraia o `izuna-site.zip`.
 2. Copie **todos os arquivos e pastas** para a raiz do repositório, substituindo
    os arquivos antigos quando o sistema perguntar.
 3. Confira se `index.html`, `ingles.html`, `espanhol.html`, `coreano.html`,
@@ -179,8 +177,9 @@ apenas para quem quiser publicar cards pessoais no site.
 O login usa Firebase Authentication (e-mail/senha e Google) e o progresso usa
 Cloud Firestore. As senhas não são salvas no Firestore. O projeto configurado é
 `ikasi-b0f2e`, no plano Spark, com banco Standard `(default)` em São Paulo
-(`southamerica-east1`), domínios `ikasi-flashcards.github.io` e `localhost`
-autorizados e regras de `firebase/firestore.rules` publicadas em 2026-12-28.
+(`southamerica-east1`), domínios `izuna-flashcards.vercel.app`,
+`ikasi-flashcards.github.io` e `localhost` autorizados e regras de
+`firebase/firestore.rules` publicadas em 2026-12-28.
 Na fase 3 as regras ganharam a coleção `cardReports` (relatos de erro, só
 criação); **Danilo precisa colar e publicar as regras novas no Firebase
 Console para o envio direto de relatos funcionar**.
@@ -190,7 +189,7 @@ Detalhes em `firebase/PLANO-FIREBASE.md`.
 
 A meta diária (5, 10 ou 20 cards), o lembrete, o início guiado e a voz
 escolhida ficam nas preferências sincronizadas da conta. O lembrete aparece
-dentro do Ikasi quando ele está aberto ou instalado e, com permissão, também
+dentro do Izuna quando ele está aberto ou instalado e, com permissão, também
 como notificação do navegador. Sem um servidor de notificações push, o aviso
 não é garantido com o site totalmente fechado.
 
@@ -202,6 +201,6 @@ aparelho. Nada de áudios pré-gerados nem de conta em serviço de voz agora.
 
 No modo **Falar**, o reconhecimento de voz é do navegador/aparelho
 (`SpeechRecognition`) e pode enviar o áudio ao serviço do navegador para
-transcrever. O Ikasi não guarda gravações nem transcrições na conta; a
+transcrever. O Izuna não guarda gravações nem transcrições na conta; a
 gravação de reserva (ouvir a própria voz) fica só na memória da página. O
 microfone só é pedido ao tocar em falar ou gravar.

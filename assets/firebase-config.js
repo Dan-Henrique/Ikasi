@@ -1,6 +1,6 @@
 "use strict";
 /*
-  Configuração pública do app Web do Firebase do Ikasi.
+  Configuração pública do app Web do Firebase do Izuna.
   Authentication, Firestore, domínio autorizado e regras já configurados.
   Nunca coloque chave privada aqui.
 */

@@ -1,9 +1,9 @@
 "use strict";
-const CACHE = "ikasi-v18-endereco-2026-12-30";
+const CACHE = "izuna-v19-renomeacao-2026-12-31";
 const CORE = [
   "./", "./index.html", "./ingles.html", "./espanhol.html", "./coreano.html", "./privacidade.html", "./novidades.html", "./exemplos.html", "./exemplos-ingles.html", "./exemplos-espanhol.html", "./exemplos-coreano.html",
-  "./assets/ikasi.css?v=endereco-20261230", "./assets/ikasi-logo.svg", "./assets/common.js?v=endereco-20261230", "./assets/firebase-config.js?v=endereco-20261230",
-  "./assets/account.js?v=endereco-20261230", "./assets/home.js?v=endereco-20261230", "./assets/language.js?v=endereco-20261230",
+  "./assets/ikasi.css?v=izuna-20261231", "./assets/ikasi-logo.svg", "./assets/common.js?v=izuna-20261231", "./assets/firebase-config.js?v=izuna-20261231",
+  "./assets/account.js?v=izuna-20261231", "./assets/home.js?v=izuna-20261231", "./assets/language.js?v=izuna-20261231",
   "./data/cards-en.json", "./data/cards-es.json", "./data/cards-ko.json",
   "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./og-image.png"
 ];

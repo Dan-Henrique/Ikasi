@@ -79,7 +79,7 @@ window.Ikasi = window.Ikasi || {};
 
   document.querySelectorAll("[data-share]").forEach(btn=>{
     btn.addEventListener("click", async ()=>{
-      const data = {title:document.title, text:"Sua nova vida fala outro idioma. Estude inglês, espanhol e coreano com flashcards práticos no Ikasi.", url:location.href.split("#")[0]};
+      const data = {title:document.title, text:"Sua nova vida fala outro idioma. Estude inglês, espanhol e coreano com flashcards práticos no Izuna.", url:location.href.split("#")[0]};
       try{
         if(navigator.share){ await navigator.share(data); }
         else if(navigator.clipboard){ await navigator.clipboard.writeText(data.url); toast("Link copiado. É só colar onde quiser compartilhar."); }
@@ -112,7 +112,7 @@ window.Ikasi = window.Ikasi || {};
           if(!worker) return;
           worker.addEventListener("statechange",()=>{
             if(worker.state === "installed" && navigator.serviceWorker.controller){
-              toast("Nova versão do Ikasi disponível. Recarregue a página para atualizar.");
+              toast("Nova versão do Izuna disponível. Recarregue a página para atualizar.");
             }
           });
         });
@@ -352,7 +352,7 @@ window.Ikasi = window.Ikasi || {};
     const note = root.querySelector("[data-reminder-note]");
     function renderNote(){
       const current = Ikasi.getPrefs().reminder || {};
-      let text = "O lembrete aparece dentro do Ikasi quando ele estiver aberto ou instalado neste aparelho. Sem um servidor de notificações, não prometemos aviso com o site totalmente fechado.";
+      let text = "O lembrete aparece dentro do Izuna quando ele estiver aberto ou instalado neste aparelho. Sem um servidor de notificações, não prometemos aviso com o site totalmente fechado.";
       if(current.enabled && notifSupported && permission() === "granted") text += " Notificações do navegador permitidas: também avisaremos por elas quando o navegador deixar.";
       else if(current.enabled && notifSupported && permission() === "denied") text += " As notificações do navegador estão bloqueadas, então o aviso fica só dentro do site.";
       else if(current.enabled && !notifSupported) text += " Este navegador não oferece notificações, então o aviso fica só dentro do site.";
@@ -418,9 +418,9 @@ window.Ikasi = window.Ikasi || {};
       main.insertBefore(banner, main.firstChild);
       banner.querySelector("[data-reminder-dismiss]").addEventListener("click", ()=>banner.remove());
     }
-    Ikasi.toast("Lembrete do Ikasi: sua meta de hoje ainda está aberta.");
+    Ikasi.toast("Lembrete do Izuna: sua meta de hoje ainda está aberta.");
     if("Notification" in window && Notification.permission === "granted"){
-      try{ new Notification("Ikasi", {body:"Sua meta de estudo de hoje ainda está aberta. Que tal uma sessão curta?"}); }catch(e){}
+      try{ new Notification("Izuna", {body:"Sua meta de estudo de hoje ainda está aberta. Que tal uma sessão curta?"}); }catch(e){}
     }
   }
   setTimeout(checkReminder, 1500);

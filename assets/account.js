@@ -269,7 +269,7 @@
     modal.innerHTML = `
       <div class="modal account-modal" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
         <div class="row spread">
-          <h2 id="accountTitle">Sua conta no Ikasi</h2>
+          <h2 id="accountTitle">Sua conta no Izuna</h2>
           <button class="btn ghost small" type="button" data-account-close>Fechar</button>
         </div>
         <div data-account-body></div>
@@ -354,8 +354,8 @@
     if(!configured){
       body.innerHTML = `
         <p class="lead">O cadastro está quase pronto.</p>
-        <p>Falta conectar o projeto Firebase do Ikasi. Assim que a configuração pública for adicionada, esta tela permitirá entrar com e-mail/senha ou Google e sincronizar o progresso.</p>
-        <p class="note">Nenhuma senha é salva no banco de dados do Ikasi.</p>`;
+        <p>Falta conectar o projeto Firebase do Izuna. Assim que a configuração pública for adicionada, esta tela permitirá entrar com e-mail/senha ou Google e sincronizar o progresso.</p>
+        <p class="note">Nenhuma senha é salva no banco de dados do Izuna.</p>`;
       return;
     }
     if(currentUser && !currentUser.emailVerified){
@@ -385,7 +385,7 @@
         <div class="account-settings">
           <h3>Nome de exibição</h3>
           <form data-account-name-form>
-            <label for="accountDisplayName">Nome que aparece no Ikasi</label>
+            <label for="accountDisplayName">Nome que aparece no Izuna</label>
             <input id="accountDisplayName" name="displayName" type="text" autocomplete="name" maxlength="80" value="${escapeHTML(currentUser.displayName || "")}">
             <button class="btn ghost account-submit" type="submit">Salvar nome</button>
           </form>
@@ -403,7 +403,7 @@
             </div>
             <button class="btn ghost account-submit" type="submit">Trocar senha</button>
           </form>` : `
-          <p class="note">Sua conta entra com o Google e não tem senha do Ikasi para trocar. Para mudar a senha, use as configurações da sua conta Google. Se um dia você também criar uma senha aqui pelo link “Esqueci minha senha”, a troca passa a aparecer nesta tela.</p>`}
+          <p class="note">Sua conta entra com o Google e não tem senha do Izuna para trocar. Para mudar a senha, use as configurações da sua conta Google. Se um dia você também criar uma senha aqui pelo link “Esqueci minha senha”, a troca passa a aparecer nesta tela.</p>`}
           <h3>Leitura</h3>
           <div class="font-size-control" data-font-size-control></div>
           <p class="note">O tamanho da fonte fica salvo nas suas preferências e acompanha sua conta.</p>
@@ -436,7 +436,7 @@
       <div class="account-divider"><span>ou</span></div>
       <button class="btn ghost account-submit" type="button" data-account-google>Continuar com Google</button>
       ${signup ? "" : `<p class="note" style="text-align:center"><button class="link-button" type="button" data-account-reset>Esqueci minha senha</button></p>`}
-      <p class="note">Ao continuar, você concorda com o uso dos dados descrito na <a href="./privacidade.html">página de privacidade</a>. Sua senha fica sob responsabilidade do Firebase Authentication e não é salva no banco do Ikasi.</p>`;
+      <p class="note">Ao continuar, você concorda com o uso dos dados descrito na <a href="./privacidade.html">página de privacidade</a>. Sua senha fica sob responsabilidade do Firebase Authentication e não é salva no banco do Izuna.</p>`;
     body.querySelectorAll("[data-account-tab]").forEach(btn=>{
       btn.addEventListener("click", ()=>renderAccount(btn.dataset.accountTab));
     });
@@ -532,7 +532,7 @@
     const problem = validateNewPassword(password, confirmation);
     if(problem){ setMessage(problem); return; }
     if(!hasPasswordProvider(currentUser)){
-      setMessage("Sua conta entra com o Google e não tem senha do Ikasi para trocar.");
+      setMessage("Sua conta entra com o Google e não tem senha do Izuna para trocar.");
       return;
     }
     setBusy(true); setMessage("");
@@ -601,7 +601,7 @@
   function exportData(){
     const state = readLocalState();
     const backup = {
-      app:"Ikasi", version:3, exportedAt:new Date().toISOString(),
+      app:"Izuna", version:3, exportedAt:new Date().toISOString(),
       account:{email:currentUser && currentUser.email || "", displayName:currentUser && currentUser.displayName || ""},
       progress:state.progress, favorites:state.favorites, personalCards:state.personalCards,
       prefs:state.prefs, activity:state.activity, theme:state.theme
@@ -609,12 +609,12 @@
     const blob = new Blob([JSON.stringify(backup, null, 2)], {type:"application/json"});
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "ikasi-meus-dados.json";
+    a.download = "izuna-meus-dados.json";
     a.click();
     setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
   }
   async function deleteAccount(){
-    if(!confirm("Excluir sua conta e todos os dados do Ikasi? Isso não pode ser desfeito.")) return;
+    if(!confirm("Excluir sua conta e todos os dados do Izuna? Isso não pode ser desfeito.")) return;
     if(!confirm("Tem certeza? Seu progresso, favoritos e cards pessoais serão apagados.")) return;
     const lastSignIn = Date.parse(currentUser.metadata && currentUser.metadata.lastSignInTime || "");
     if(!lastSignIn || Date.now() - lastSignIn > 5 * 60 * 1000){

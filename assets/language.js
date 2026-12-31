@@ -397,7 +397,7 @@ function showCard(keepRevealed=false){
         <button class="btn ghost" type="button" data-show-answer>Ver resposta</button>${favoriteButton(c)}</div>`}
         <p class="note" data-speak-status role="status"></p>
         <div data-record-area></div>
-        <p class="note">Privacidade: o reconhecimento de voz é do seu navegador/aparelho e pode enviar o áudio ao serviço do navegador para transcrever. O Ikasi não guarda gravações nem transcrições na sua conta.</p>`;
+        <p class="note">Privacidade: o reconhecimento de voz é do seu navegador/aparelho e pode enviar o áudio ao serviço do navegador para transcrever. O Izuna não guarda gravações nem transcrições na sua conta.</p>`;
     }else{
       front=`${badges(c)}<p class="section-label">Escute e tente entender</p><p class="front-text">Ouça a frase sem ler.</p>
         <p class="note">Contexto: ${esc(c.categoria.toLowerCase())}. Você pode ouvir quantas vezes quiser. Se travar, use a dica.</p>
@@ -1109,7 +1109,7 @@ async function sendReport(){
       message:message.slice(0,1000)
     });
     registerReportSent();
-    setReportStatus("Relato enviado. Obrigado por ajudar a melhorar o Ikasi.","success");
+    setReportStatus("Relato enviado. Obrigado por ajudar a melhorar o Izuna.","success");
     Ikasi.toast("Relato enviado. Obrigado.");
     $("reportText").value="";
     updateGithubReport();
@@ -1118,7 +1118,7 @@ async function sendReport(){
     if(code==="ikasi/not-signed-in"||code==="ikasi/email-not-verified"){
       setReportStatus("Para enviar direto, entre na sua conta com o e-mail confirmado. Você também pode copiar o relato.","error");
     }else if(code.includes("permission-denied")){
-      setReportStatus("O envio direto ainda não foi liberado no servidor do Ikasi. Copie o relato ou use a sugestão no GitHub por enquanto.","error");
+      setReportStatus("O envio direto ainda não foi liberado no servidor do Izuna. Copie o relato ou use a sugestão no GitHub por enquanto.","error");
     }else if(code.includes("unavailable")||code.includes("network")){
       setReportStatus("A conexão falhou no envio. Seu texto continua aqui: tente de novo ou copie o relato.","error");
     }else{
@@ -1134,7 +1134,7 @@ function reportBody(){
 }
 function updateGithubReport(){
   if(!reportCard)return;
-  const title=encodeURIComponent(`[Ikasi] Erro no card ${reportCard.id}`);
+  const title=encodeURIComponent(`[Izuna] Erro no card ${reportCard.id}`);
   const body=encodeURIComponent(reportBody());
   $("githubReport").href=`https://github.com/ikasi-flashcards/Ikasi/issues/new?title=${title}&body=${body}`;
 }
@@ -1281,7 +1281,7 @@ function renderPersonal(){
   $("deleteAllPersonal").disabled=mine.length===0;
   $("deleteAllNote").textContent=mine.length===0
     ?"O botão fica desativado porque você ainda não tem cards pessoais neste idioma."
-    :"Apaga os cards pessoais deste idioma da sua conta. Os cards do Ikasi continuam no site.";
+    :"Apaga os cards pessoais deste idioma da sua conta. Os cards do Izuna continuam no site.";
   $("personalList").innerHTML=mine.length?mine.map(c=>`<div class="personal-item"><div><strong>${esc(c.frente)}</strong><br>
     <span class="note">${esc(c.verso)} · ${esc(c.nivel)} · ${esc(c.categoria)}</span></div>
     <div class="acts"><button class="btn ghost small" data-edit="${esc(c.id)}" type="button">Editar</button>
@@ -1313,14 +1313,14 @@ $("downloadTemplate").addEventListener("click",()=>{
   const ex=EXAMPLES[LANG];
   const csv="frente;verso;categoria;nivel;idioma\n"+
     `"${ex.front}";"${ex.phrase} — ${ex.translation}";Planos e compromissos;A1;${LANG}\n`;
-  downloadBlob(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}),`modelo-cards-ikasi-${LANG}.csv`);
+  downloadBlob(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}),`modelo-cards-izuna-${LANG}.csv`);
 });
 function downloadBlob(blob,filename){
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=filename;a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
 function updateDownloadInfo(){
-  $("downloadInfo").textContent=`O arquivo público terá os 1.800 cards do Ikasi mais ${extraCards.length} card(s) pessoal(is) da sua conta, sem duplicados. Use isto só se quiser publicar os cards pessoais no site.`;
+  $("downloadInfo").textContent=`O arquivo público terá os 1.800 cards do Izuna mais ${extraCards.length} card(s) pessoal(is) da sua conta, sem duplicados. Use isto só se quiser publicar os cards pessoais no site.`;
 }
 $("downloadJson").addEventListener("click",async()=>{
   try{
@@ -1339,11 +1339,11 @@ $("downloadJson").addEventListener("click",async()=>{
 });
 $("exportBackup").addEventListener("click",()=>{
   const backup={
-    app:"Ikasi",version:2,exportedAt:new Date().toISOString(),
+    app:"Izuna",version:2,exportedAt:new Date().toISOString(),
     progress,favorites:[...favorites],personalCards:extraCards,prefs:prefsAll,activity,
     theme:document.documentElement.dataset.theme
   };
-  downloadBlob(new Blob([JSON.stringify(backup,null,2)],{type:"application/json"}),`ikasi-backup-${todayKey()}.json`);
+  downloadBlob(new Blob([JSON.stringify(backup,null,2)],{type:"application/json"}),`izuna-backup-${todayKey()}.json`);
   addMsg("<strong>Backup exportado</strong>. Guarde o arquivo em um lugar seguro.",true);
 });
 $("importBackupBtn").addEventListener("click",()=>$("importBackupFile").click());
@@ -1351,7 +1351,7 @@ $("importBackupFile").addEventListener("change",async event=>{
   const file=event.target.files&&event.target.files[0];if(!file)return;
   try{
     const data=JSON.parse(await file.text());
-    if(!data||data.app!=="Ikasi"||typeof data.progress!=="object")throw new Error("formato");
+    if(!data||(data.app!=="Izuna"&&data.app!=="Ikasi")||typeof data.progress!=="object")throw new Error("formato");
     if(!confirm("Importar este backup vai substituir o progresso, favoritos e cards pessoais atuais da sua conta. Continuar?"))return;
     progress=data.progress||{};favorites=new Set(Array.isArray(data.favorites)?data.favorites:[]);
     extraCards=Array.isArray(data.personalCards)?data.personalCards:[];
@@ -1366,7 +1366,7 @@ $("importBackupFile").addEventListener("change",async event=>{
     }
     mergeCards();renderAll();renderResume();
     addMsg("<strong>Backup importado</strong>. Seu progresso foi restaurado.",true);
-  }catch(e){addMsg("<strong>Não consegui importar.</strong> Confira se o arquivo é um backup do Ikasi.",false);}
+  }catch(e){addMsg("<strong>Não consegui importar.</strong> Confira se o arquivo é um backup do Izuna.",false);}
   event.target.value="";
 });
 $("resetLangProgress").addEventListener("click",()=>{
@@ -1377,12 +1377,12 @@ $("resetLangProgress").addEventListener("click",()=>{
   renderAll();renderResume();addMsg(`Progresso de ${LANGS[LANG].toLowerCase()} <strong>apagado</strong>.`,true);
 });
 $("resetAllData").addEventListener("click",()=>{
-  if(!confirm("Apagar todos os dados de estudo do Ikasi da sua conta? Isso inclui progresso, favoritos, cards pessoais, preferências e sessões em andamento neste aparelho."))return;
+  if(!confirm("Apagar todos os dados de estudo do Izuna da sua conta? Isso inclui progresso, favoritos, cards pessoais, preferências e sessões em andamento neste aparelho."))return;
   progress={};favorites=new Set();extraCards=[];prefsAll={};activity={dates:{},sessions:0};
   saveProgress();saveFavorites();Ikasi.saveJSON(KEYS.extra,extraCards);
   Ikasi.saveJSON(KEYS.prefs,prefsAll);Ikasi.saveJSON(KEYS.activity,activity);
   for(const lang of Object.keys(LANGS))try{localStorage.removeItem("ikasi_session_"+lang+"_v2");}catch(e){}
-  mergeCards();renderAll();renderResume();addMsg("Todos os dados de estudo do Ikasi foram <strong>apagados</strong>.",true);
+  mergeCards();renderAll();renderResume();addMsg("Todos os dados de estudo do Izuna foram <strong>apagados</strong>.",true);
 });
 
 /* ---------- Início ---------- */
